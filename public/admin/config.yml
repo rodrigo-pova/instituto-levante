@@ -6,6 +6,8 @@ backend:
   auth_endpoint: oauth/authorize
 media_folder: public/uploads
 public_folder: /uploads
+output:
+  omit_empty_optional_fields: true
 i18n:
   structure: multiple_folders
   locales:

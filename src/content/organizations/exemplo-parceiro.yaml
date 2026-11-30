@@ -1,7 +1,5 @@
-name: Patrocinador Exemplo [Editar no CMS]
+name: Parceiro Exemplo [Editar no CMS]
 logo: /uploads/logos/exemplo-parceiro.svg
-url: ''
-category: sponsor
-tier: cota_01
+category: institutional_partner
 active: true
 order: 1
