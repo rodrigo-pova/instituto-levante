@@ -14,6 +14,28 @@ export interface Props {
 const { locale } = Astro.props;
 const pageEntry = await getPage('about', locale);
 const data = pageEntry.data;
+
+const routineThemes = [
+  {
+    card: 'scrap-card-sun scrap-shape-1',
+    stamp: '--stamp-bg: var(--color-coral-600); color: #ffffff;',
+  },
+  {
+    card: 'scrap-card-mint scrap-shape-2',
+    stamp: '--stamp-bg: var(--color-ink); color: #ffffff;',
+  },
+  {
+    card: 'scrap-card-lilac scrap-shape-3',
+    stamp: '--stamp-bg: var(--color-coral-600); color: #ffffff;',
+  },
+];
+
+const valueThemes = [
+  'scrap-card-coral scrap-shape-1 text-white',
+  'scrap-card-mint scrap-shape-2 text-ink',
+  'scrap-card-sun scrap-shape-3 text-ink',
+  'scrap-card-lilac scrap-shape-4 text-ink',
+];
 ---
 
 <BaseLayout
@@ -33,44 +55,59 @@ const data = pageEntry.data;
   <!-- History & Story -->
   <Section bg="white">
     <div class="mx-auto max-w-3xl">
-      <h2 class="text-ink text-2xl font-extrabold tracking-tight sm:text-3xl">
+      <h2
+        class="text-coral-600 scrap-underline text-2xl font-black tracking-tight sm:text-3xl"
+      >
         {data.story.title}
       </h2>
-      <div class="mt-6">
+      <div class="mt-7">
         <Markdown content={data.story.body} />
       </div>
     </div>
   </Section>
 
-  <!-- Weekly Routine on the Beach -->
+  <!-- Weekly Routine on the Beach (Solid torn-paper cutouts) -->
   <Section
     tag={locale === 'pt-br' ? 'Metodologia na Prática' : 'Our Methodology'}
     title={data.routine.title}
     intro={data.routine.intro}
-    bg="mint"
+    bg="warm"
   >
-    <div class="grid gap-6 md:grid-cols-3">
+    <div class="grid gap-7 md:grid-cols-3">
       {
-        data.routine.steps.map((step, index) => (
-          <div class="border-mint-400/40 bg-surface flex flex-col justify-between rounded-2xl border p-6 shadow-xs">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="bg-coral-500 inline-flex h-9 w-9 items-center justify-center rounded-xl text-xs font-extrabold text-white">
-                  0{index + 1}
-                </span>
-                {step.time && (
-                  <span class="bg-mint-50 text-mint-800 rounded-full px-3 py-1 text-xs font-extrabold">
-                    {step.time}
+        data.routine.steps.map((step, index) => {
+          const theme = routineThemes[index % routineThemes.length];
+          return (
+            <div
+              class:list={[
+                'scrap-card scrap-card-interactive flex flex-col justify-between p-6 sm:p-7',
+                theme.card,
+              ]}
+            >
+              <span class="scrap-bg" aria-hidden="true" />
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span
+                    class="scrap-stamp h-10 w-10 text-xs font-black"
+                    style={theme.stamp}
+                  >
+                    0{index + 1}
                   </span>
-                )}
+                  {step.time && (
+                    <span class="scrap-tag scrap-tag-paper px-3 py-1 text-[11px]">
+                      <span class="scrap-bg" aria-hidden="true" />
+                      {step.time}
+                    </span>
+                  )}
+                </div>
+                <h3 class="text-ink mt-5 text-lg font-black">{step.title}</h3>
+                <p class="text-ink/90 mt-2.5 text-sm leading-relaxed font-semibold">
+                  {step.description}
+                </p>
               </div>
-              <h3 class="text-ink mt-4 text-lg font-extrabold">{step.title}</h3>
-              <p class="text-ink-muted mt-2 text-sm leading-relaxed">
-                {step.description}
-              </p>
             </div>
-          </div>
-        ))
+          );
+        })
       }
     </div>
   </Section>
@@ -80,24 +117,32 @@ const data = pageEntry.data;
     title={locale === 'pt-br' ? 'Nossos Valores' : 'Our Core Values'}
     bg="white"
   >
-    <div class="grid gap-6 sm:grid-cols-2">
+    <div class="grid gap-7 sm:grid-cols-2">
       {
         data.values.map((val, idx) => {
-          const borders = [
-            'border-l-coral-500',
-            'border-l-mint-400',
-            'border-l-sun-400',
-            'border-l-lilac-400',
-          ];
+          const isCoral = idx % 4 === 0;
           return (
             <div
               class:list={[
-                'border-ink/10 bg-surface-warm rounded-2xl border border-l-4 p-6',
-                borders[idx % borders.length],
+                'scrap-card p-6 sm:p-7',
+                valueThemes[idx % valueThemes.length],
               ]}
             >
-              <h3 class="text-ink text-lg font-extrabold">{val.title}</h3>
-              <p class="text-ink-muted mt-2 text-sm leading-relaxed">
+              <span class="scrap-bg" aria-hidden="true" />
+              <h3
+                class:list={[
+                  'text-lg font-black',
+                  isCoral ? 'text-white' : 'text-ink',
+                ]}
+              >
+                {val.title}
+              </h3>
+              <p
+                class:list={[
+                  'mt-2.5 text-sm leading-relaxed font-semibold',
+                  isCoral ? 'text-white/95' : 'text-ink/90',
+                ]}
+              >
                 {val.description}
               </p>
             </div>
@@ -106,20 +151,20 @@ const data = pageEntry.data;
       }
     </div>
 
-    <div class="mt-12 flex flex-wrap justify-center gap-4">
+    <div class="mt-14 flex flex-wrap justify-center gap-5">
       <a
         href={path('team', locale)}
-        class="bg-coral-600 hover:bg-coral-700 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-extrabold text-white transition-colors"
-      >
-        <span
-          >{locale === 'pt-br' ? 'Conheça Nossa Equipe' : 'Meet Our Team'}</span
-        >
+        class="scrap-btn scrap-btn-coral px-7 py-3.5 text-sm"
+        ><span class="scrap-bg" aria-hidden="true"></span>
+        <span>
+          {locale === 'pt-br' ? 'Conheça Nossa Equipe' : 'Meet Our Team'}
+        </span>
         <span aria-hidden="true">→</span>
       </a>
       <a
         href={path('transparency', locale)}
-        class="border-ink/20 bg-surface text-ink hover:bg-surface-warm inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-extrabold transition-colors"
-      >
+        class="scrap-btn scrap-btn-mint scrap-btn-alt px-7 py-3.5 text-sm"
+        ><span class="scrap-bg" aria-hidden="true"></span>
         <span>
           {
             locale === 'pt-br'

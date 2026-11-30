@@ -14,46 +14,60 @@ const { pillars } = Astro.props;
 
 const cardThemes = [
   {
-    badgeBg: 'bg-coral-500 text-white',
-    pillBg: 'bg-coral-50 text-coral-700 border-coral-100',
-    border: 'hover:border-coral-500/50',
+    card: 'scrap-card-coral scrap-shape-1',
+    stamp: '--stamp-bg: var(--color-sun-400);',
+    stampText: 'text-ink',
+    tag: 'scrap-tag-paper',
+    titleText: 'text-white',
+    bodyText: 'text-white/95',
   },
   {
-    badgeBg: 'bg-mint-400 text-ink',
-    pillBg: 'bg-mint-50 text-mint-800 border-mint-100',
-    border: 'hover:border-mint-400',
+    card: 'scrap-card-mint scrap-shape-2',
+    stamp: '--stamp-bg: #ffffff;',
+    stampText: 'text-mint-800',
+    tag: 'scrap-tag-ink',
+    titleText: 'text-ink',
+    bodyText: 'text-ink/90',
   },
   {
-    badgeBg: 'bg-sun-400 text-ink',
-    pillBg: 'bg-sun-100 text-ink border-sun-400/40',
-    border: 'hover:border-sun-400',
+    card: 'scrap-card-sun scrap-shape-3',
+    stamp: '--stamp-bg: var(--color-coral-600);',
+    stampText: 'text-white',
+    tag: 'scrap-tag-paper',
+    titleText: 'text-ink',
+    bodyText: 'text-ink/90',
   },
   {
-    badgeBg: 'bg-lilac-400 text-ink',
-    pillBg: 'bg-lilac-50 text-lilac-800 border-lilac-100',
-    border: 'hover:border-lilac-400',
+    card: 'scrap-card-lilac scrap-shape-4',
+    stamp: '--stamp-bg: #ffffff;',
+    stampText: 'text-lilac-800',
+    tag: 'scrap-tag-sun',
+    titleText: 'text-ink',
+    bodyText: 'text-ink/90',
   },
 ];
 ---
 
-<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+<div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
   {
     pillars.map((pillar, index) => {
       const theme = cardThemes[index % cardThemes.length];
       return (
         <article
           class:list={[
-            'border-ink/10 bg-surface flex flex-col justify-between rounded-2xl border p-6 shadow-xs transition-all',
-            theme.border,
+            'scrap-card scrap-card-interactive flex flex-col justify-between p-6 sm:p-7',
+            theme.card,
           ]}
         >
+          <span class="scrap-bg" aria-hidden="true" />
           <div>
             <div class="flex items-center justify-between gap-2">
               <span
                 class:list={[
-                  'inline-flex h-12 w-12 items-center justify-center rounded-xl font-bold shadow-2xs',
-                  theme.badgeBg,
+                  'scrap-stamp h-13 w-13 font-bold',
+                  theme.stampText,
                 ]}
+                style={theme.stamp}
                 aria-hidden="true"
               >
                 {pillar.icon === 'volleyball' && (
@@ -62,7 +76,7 @@ const cardThemes = [
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
-                    stroke-width="2"
+                    stroke-width="2.2"
                   >
                     <circle cx="12" cy="12" r="9" />
                     <path d="M12 3a9 9 0 0 1 6.36 15.36M3.6 9h16.8M3.6 15h16.8" />
@@ -74,7 +88,7 @@ const cardThemes = [
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
-                    stroke-width="2"
+                    stroke-width="2.2"
                   >
                     <path
                       stroke-linecap="round"
@@ -90,7 +104,7 @@ const cardThemes = [
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
-                    stroke-width="2"
+                    stroke-width="2.2"
                   >
                     <path
                       stroke-linecap="round"
@@ -107,7 +121,7 @@ const cardThemes = [
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
-                      stroke-width="2"
+                      stroke-width="2.2"
                     >
                       <path
                         stroke-linecap="round"
@@ -120,18 +134,23 @@ const cardThemes = [
 
               {pillar.highlight && (
                 <span
-                  class:list={[
-                    'rounded-full border px-2.5 py-0.5 text-xs font-bold',
-                    theme.pillBg,
-                  ]}
+                  class:list={['scrap-tag px-3 py-1 text-[11px]', theme.tag]}
                 >
+                  <span class="scrap-bg" aria-hidden="true" />
                   {pillar.highlight}
                 </span>
               )}
             </div>
 
-            <h3 class="text-ink mt-5 text-lg font-extrabold">{pillar.title}</h3>
-            <p class="text-ink-muted mt-2.5 text-sm leading-relaxed">
+            <h3 class:list={['mt-5 text-lg font-black', theme.titleText]}>
+              {pillar.title}
+            </h3>
+            <p
+              class:list={[
+                'mt-2.5 text-sm leading-relaxed font-medium',
+                theme.bodyText,
+              ]}
+            >
               {pillar.description}
             </p>
           </div>

@@ -13,21 +13,28 @@ const {
   tag,
   title,
   intro,
-  bg = 'white',
+  bg = 'warm',
   class: className = '',
 } = Astro.props;
 
+/* Unified Warm Craft Paper canvas (#F5EFE4) for all light sections so pure white
+   cut-paper cards (#FFFFFF) always pop cleanly with visible torn edges. */
 const bgClassMap: Record<NonNullable<Props['bg']>, string> = {
-  white: 'bg-surface text-ink',
-  warm: 'bg-surface-warm text-ink border-y border-ink/5',
-  mint: 'bg-mint-50 text-ink border-y border-mint-400/25',
-  lilac: 'bg-lilac-50 text-ink border-y border-lilac-400/25',
+  white: 'bg-surface-warm text-ink',
+  warm: 'bg-surface-warm text-ink',
+  mint: 'bg-mint-50 text-ink',
+  lilac: 'bg-lilac-50 text-ink',
   coral: 'bg-coral-500 text-white',
   ink: 'bg-ink text-white',
 };
+
+const isDark = bg === 'coral' || bg === 'ink';
 ---
 
-<section id={id} class:list={['py-14 sm:py-20', bgClassMap[bg], className]}>
+<section
+  id={id}
+  class:list={['relative py-14 sm:py-20', bgClassMap[bg], className]}
+>
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     {
       (tag || title || intro) && (
@@ -35,20 +42,19 @@ const bgClassMap: Record<NonNullable<Props['bg']>, string> = {
           {tag && (
             <span
               class:list={[
-                'inline-block rounded-full px-3.5 py-1 text-xs font-extrabold tracking-wider uppercase',
-                bg === 'coral' || bg === 'ink'
-                  ? 'bg-sun-400 text-ink'
-                  : 'bg-mint-400/25 text-mint-800',
+                'scrap-tag px-4 py-1.5 text-xs',
+                isDark ? 'scrap-tag-paper' : 'scrap-tag-sun',
               ]}
             >
+              <span class="scrap-bg" aria-hidden="true" />
               {tag}
             </span>
           )}
           {title && (
             <h2
               class:list={[
-                'mt-3 text-2xl font-extrabold tracking-tight text-balance sm:text-3xl lg:text-4xl',
-                bg === 'coral' || bg === 'ink' ? 'text-white' : 'text-ink',
+                'mt-4 text-2xl font-black tracking-tight text-balance sm:text-3xl lg:text-4xl',
+                isDark ? 'text-white' : 'text-coral-600',
               ]}
             >
               {title}
@@ -57,10 +63,8 @@ const bgClassMap: Record<NonNullable<Props['bg']>, string> = {
           {intro && (
             <p
               class:list={[
-                'mt-4 text-base leading-relaxed sm:text-lg',
-                bg === 'coral' || bg === 'ink'
-                  ? 'text-white/90'
-                  : 'text-ink-muted',
+                'mt-4 text-base leading-relaxed font-medium sm:text-lg',
+                isDark ? 'text-white/95' : 'text-ink-muted',
               ]}
             >
               {intro}

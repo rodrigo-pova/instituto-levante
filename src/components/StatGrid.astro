@@ -10,30 +10,65 @@ export interface Props {
 }
 
 const { stats } = Astro.props;
+
+const cardVariants = [
+  {
+    card: 'scrap-card-sun scrap-shape-1',
+    valueClass: 'text-ink',
+    labelClass: 'text-ink',
+    sublabelClass: 'text-ink/80',
+  },
+  {
+    card: 'scrap-card-mint scrap-shape-2',
+    valueClass: 'text-ink',
+    labelClass: 'text-ink',
+    sublabelClass: 'text-ink/80',
+  },
+  {
+    card: 'scrap-card-lilac scrap-shape-3',
+    valueClass: 'text-ink',
+    labelClass: 'text-ink',
+    sublabelClass: 'text-ink/80',
+  },
+  {
+    card: 'scrap-card-coral scrap-shape-4',
+    valueClass: 'text-white',
+    labelClass: 'text-white',
+    sublabelClass: 'text-white/90',
+  },
+];
 ---
 
-<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+<div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
   {
     stats.map((stat, idx) => {
-      const accents = [
-        'border-t-coral-500',
-        'border-t-mint-400',
-        'border-t-sun-400',
-        'border-t-lilac-400',
-      ];
+      const theme = cardVariants[idx % cardVariants.length];
       return (
         <div
           class:list={[
-            'border-ink/10 bg-surface rounded-2xl border border-t-4 p-6 shadow-xs',
-            accents[idx % accents.length],
+            'scrap-card scrap-card-interactive p-6 sm:p-7',
+            theme.card,
           ]}
         >
-          <p class="text-ink text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <span class="scrap-bg" aria-hidden="true" />
+          <p
+            class:list={[
+              'scrap-underline text-3xl font-black tracking-tight sm:text-4xl',
+              theme.valueClass,
+            ]}
+          >
             {stat.value}
           </p>
-          <p class="text-ink mt-2 text-sm font-bold">{stat.label}</p>
+          <p class:list={['mt-4 text-base font-extrabold', theme.labelClass]}>
+            {stat.label}
+          </p>
           {stat.sublabel && (
-            <p class="text-ink-muted mt-1 text-xs font-medium">
+            <p
+              class:list={[
+                'mt-1.5 text-xs leading-snug font-semibold',
+                theme.sublabelClass,
+              ]}
+            >
               {stat.sublabel}
             </p>
           )}

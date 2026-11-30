@@ -61,11 +61,67 @@ const alternates: AlternateLink[] =
     />
     <Analytics />
   </head>
-  <body class="bg-surface text-ink flex min-h-screen flex-col antialiased">
+  <body
+    class="bg-surface-warm text-ink flex min-h-screen flex-col overflow-x-clip antialiased"
+  >
+    <!-- Global SVG Displacement Filters for Soft Torn-Paper Scrapbook Edges -->
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      width="0"
+      height="0"
+      class="pointer-events-none absolute h-0 w-0 overflow-hidden"
+    >
+      <defs>
+        <filter
+          id="torn-edge"
+          x="-8%"
+          y="-8%"
+          width="116%"
+          height="116%"
+          color-interpolation-filters="sRGB"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.028"
+            numOctaves="2"
+            seed="5"
+            result="noise"></feTurbulence>
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="softNoise"
+            scale="2.1"
+            xChannelSelector="R"
+            yChannelSelector="G"></feDisplacementMap>
+        </filter>
+        <filter
+          id="torn-edge-sm"
+          x="-10%"
+          y="-12%"
+          width="120%"
+          height="124%"
+          color-interpolation-filters="sRGB"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.045"
+            numOctaves="2"
+            seed="9"
+            result="noise"></feTurbulence>
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="softNoise"
+            scale="1.4"
+            xChannelSelector="R"
+            yChannelSelector="G"></feDisplacementMap>
+        </filter>
+      </defs>
+    </svg>
+
     <a
       href="#content"
-      class="focus:bg-sun-400 focus:text-ink sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:px-4 focus:py-2 focus:text-sm focus:font-extrabold focus:shadow-lg"
-    >
+      class="scrap-btn scrap-btn-sun sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:text-sm"
+      ><span class="scrap-bg" aria-hidden="true"></span>
       {t('nav.skipToContent')}
     </a>
 

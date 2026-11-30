@@ -16,6 +16,29 @@ export interface Props {
 const { locale } = Astro.props;
 const pageEntry = await getPage('donate', locale);
 const data = pageEntry.data;
+
+const impactThemes = [
+  {
+    card: 'scrap-card-sun scrap-shape-1',
+    tag: 'scrap-tag-ink',
+    text: 'text-ink',
+  },
+  {
+    card: 'scrap-card-mint scrap-shape-2',
+    tag: 'scrap-tag-paper',
+    text: 'text-ink',
+  },
+  {
+    card: 'scrap-card-lilac scrap-shape-3',
+    tag: 'scrap-tag-ink',
+    text: 'text-ink',
+  },
+  {
+    card: 'scrap-card-coral scrap-shape-4',
+    tag: 'scrap-tag-sun',
+    text: 'text-white',
+  },
+];
 ---
 
 <BaseLayout
@@ -28,7 +51,7 @@ const data = pageEntry.data;
 
   <!-- Primary Donation Options -->
   <Section bg="white">
-    <div class="mx-auto max-w-5xl space-y-8">
+    <div class="mx-auto max-w-5xl space-y-10">
       <!-- PIX Block (Primary for Brazil) -->
       <PixDonation
         locale={locale}
@@ -37,7 +60,7 @@ const data = pageEntry.data;
         securityNote={data.pix.securityNote}
       />
 
-      <div class="grid gap-6 md:grid-cols-2">
+      <div class="grid gap-8 md:grid-cols-2">
         <!-- Optional Crowdfunding Card (Rendered only if settings.crowdfundingUrl is set) -->
         {
           data.crowdfunding && (
@@ -64,7 +87,7 @@ const data = pageEntry.data;
     </div>
   </Section>
 
-  <!-- Impact Examples -->
+  <!-- Impact Examples (Solid torn-paper slabs matching Slide 3) -->
   <Section
     tag={locale === 'pt-br' ? 'Impacto Direto' : 'Direct Impact'}
     title={locale === 'pt-br'
@@ -72,27 +95,29 @@ const data = pageEntry.data;
       : 'What your contribution makes possible'}
     bg="warm"
   >
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
       {
         data.impact.map((item, idx) => {
-          const badgeColors = [
-            'bg-coral-500 text-white',
-            'bg-mint-400 text-ink',
-            'bg-sun-400 text-ink',
-            'bg-lilac-400 text-ink',
-          ];
+          const theme = impactThemes[idx % impactThemes.length];
           return (
-            <div class="border-ink/10 bg-surface flex flex-col justify-between rounded-2xl border p-6 shadow-2xs">
+            <div
+              class:list={[
+                'scrap-card scrap-card-interactive flex flex-col justify-between p-6 sm:p-7',
+                theme.card,
+              ]}
+            >
+              <span class="scrap-bg" aria-hidden="true" />
               <div>
-                <span
-                  class:list={[
-                    'inline-block rounded-xl px-3.5 py-1.5 text-lg font-extrabold',
-                    badgeColors[idx % badgeColors.length],
-                  ]}
-                >
+                <span class:list={['scrap-tag px-4 py-1.5 text-lg', theme.tag]}>
+                  <span class="scrap-bg" aria-hidden="true" />
                   {item.amount}
                 </span>
-                <p class="text-ink-muted mt-4 text-sm leading-relaxed">
+                <p
+                  class:list={[
+                    'mt-5 text-sm leading-relaxed font-bold',
+                    theme.text,
+                  ]}
+                >
                   {item.description}
                 </p>
               </div>
@@ -104,27 +129,30 @@ const data = pageEntry.data;
 
     <!-- Corporate Sponsorship Cross-Link -->
     <div
-      class="border-mint-400/40 bg-mint-50 mt-12 rounded-3xl border p-6 text-center sm:p-8"
+      class="scrap-card scrap-card-mint scrap-shape-2 mt-14 p-7 text-center sm:p-10"
     >
-      <h3 class="text-ink text-lg font-extrabold sm:text-xl">
+      <span class="scrap-bg" aria-hidden="true"></span>
+      <h3 class="text-ink text-xl font-black sm:text-2xl">
         {
           locale === 'pt-br'
             ? 'Representa uma empresa ou fundação?'
             : 'Representing a corporation or philanthropic foundation?'
         }
       </h3>
-      <p class="text-ink-muted mx-auto mt-2 max-w-2xl text-sm">
+      <p
+        class="text-ink/90 mx-auto mt-2.5 max-w-2xl text-sm font-semibold sm:text-base"
+      >
         {
           locale === 'pt-br'
             ? 'Conheça nossas cotas de patrocínio corporativo e saiba como direcionar até 2% do IRPJ devido via Lei de Incentivo ao Esporte.'
             : 'Explore our corporate sponsorship tiers, ESG impact reporting, and tax-incentive mechanisms.'
         }
       </p>
-      <div class="mt-5">
+      <div class="mt-6">
         <a
           href={path('partners', locale)}
-          class="bg-coral-600 hover:bg-coral-700 inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-extrabold text-white transition-colors"
-        >
+          class="scrap-btn scrap-btn-coral px-7 py-3.5 text-xs sm:text-sm"
+          ><span class="scrap-bg" aria-hidden="true"></span>
           <span>
             {
               locale === 'pt-br'

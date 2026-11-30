@@ -26,12 +26,15 @@ const data = pageEntry.data;
 
   <Section bg="white">
     <div class="grid gap-10 lg:grid-cols-12">
-      <!-- Contact Info Column -->
+      <!-- Contact Info Column (Solid Sun Yellow Cut-Paper Slab) -->
       <div class="space-y-6 lg:col-span-5">
-        <div
-          class="border-ink/10 bg-surface-warm rounded-3xl border p-6 sm:p-8"
-        >
-          <h2 class="text-ink text-xl font-extrabold">
+        <div class="scrap-card scrap-card-sun scrap-shape-2 p-6 sm:p-8">
+          <span class="scrap-bg" aria-hidden="true"></span>
+          <span class="scrap-tag scrap-tag-ink px-3.5 py-1 text-xs"
+            ><span class="scrap-bg" aria-hidden="true"></span>
+            {locale === 'pt-br' ? 'Na Praia' : 'On the Beach'}
+          </span>
+          <h2 class="text-ink mt-4 text-xl font-black sm:text-2xl">
             {
               data.locationTitle ||
                 (locale === 'pt-br' ? 'Onde Estamos' : 'Where to Find Us')
@@ -39,48 +42,42 @@ const data = pageEntry.data;
           </h2>
           {
             data.locationText && (
-              <p class="text-ink-muted mt-2 text-sm leading-relaxed">
+              <p class="text-ink/90 mt-2 text-sm leading-relaxed font-semibold">
                 {data.locationText}
               </p>
             )
           }
 
-          <dl class="border-ink/10 mt-6 space-y-4 border-t pt-5 text-sm">
+          <dl class="border-ink/20 mt-6 space-y-4 border-t-2 pt-5 text-sm">
             <div>
-              <dt
-                class="text-mint-700 text-xs font-extrabold tracking-wider uppercase"
-              >
+              <dt class="text-ink text-xs font-black tracking-wider uppercase">
                 {locale === 'pt-br' ? 'Local das Aulas' : 'Beach Location'}
               </dt>
-              <dd class="text-ink mt-1 font-semibold">{settings.address}</dd>
+              <dd class="text-ink/90 mt-1 font-bold">{settings.address}</dd>
             </div>
             <div>
-              <dt
-                class="text-mint-700 text-xs font-extrabold tracking-wider uppercase"
-              >
+              <dt class="text-ink text-xs font-black tracking-wider uppercase">
                 {locale === 'pt-br' ? 'Horários' : 'Schedule'}
               </dt>
-              <dd class="text-ink-muted mt-1">{settings.classSchedule}</dd>
+              <dd class="text-ink/85 mt-1 font-semibold">
+                {settings.classSchedule}
+              </dd>
             </div>
             <div>
-              <dt
-                class="text-mint-700 text-xs font-extrabold tracking-wider uppercase"
-              >
+              <dt class="text-ink text-xs font-black tracking-wider uppercase">
                 E-mail
               </dt>
               <dd class="mt-1">
                 <a
                   href={`mailto:${settings.email}`}
-                  class="text-coral-600 font-bold hover:underline"
+                  class="text-ink font-black underline decoration-2 underline-offset-4 hover:opacity-80"
                 >
                   {settings.email}
                 </a>
               </dd>
             </div>
             <div>
-              <dt
-                class="text-mint-700 text-xs font-extrabold tracking-wider uppercase"
-              >
+              <dt class="text-ink text-xs font-black tracking-wider uppercase">
                 {
                   locale === 'pt-br'
                     ? 'Parcerias & Patrocínio'
@@ -90,23 +87,21 @@ const data = pageEntry.data;
               <dd class="mt-1">
                 <a
                   href={`mailto:${settings.partnershipsEmail}`}
-                  class="text-coral-600 font-bold hover:underline"
+                  class="text-ink font-black underline decoration-2 underline-offset-4 hover:opacity-80"
                 >
                   {settings.partnershipsEmail}
                 </a>
               </dd>
             </div>
             <div>
-              <dt
-                class="text-mint-700 text-xs font-extrabold tracking-wider uppercase"
-              >
+              <dt class="text-ink text-xs font-black tracking-wider uppercase">
                 {
                   locale === 'pt-br'
                     ? 'Telefone / WhatsApp'
                     : 'Phone / WhatsApp'
                 }
               </dt>
-              <dd class="text-ink mt-1 font-semibold">{settings.phone}</dd>
+              <dd class="text-ink/90 mt-1 font-bold">{settings.phone}</dd>
             </div>
           </dl>
         </div>

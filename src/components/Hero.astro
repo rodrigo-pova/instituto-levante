@@ -13,6 +13,8 @@ export interface Props {
     track?: string;
   };
   variant?: 'coral' | 'warm';
+  /** Sparingly enable the perspective volleyball net collage corner (Slide 1 & 8) */
+  showNetAccent?: boolean;
 }
 
 const {
@@ -24,6 +26,7 @@ const {
   primaryCta,
   secondaryCta,
   variant = 'coral',
+  showNetAccent = false,
 } = Astro.props;
 
 const isCoral = variant === 'coral';
@@ -31,26 +34,79 @@ const isCoral = variant === 'coral';
 
 <section
   class:list={[
-    'border-ink/10 relative overflow-hidden border-b',
+    'relative overflow-hidden',
     isCoral ? 'bg-coral-500 text-white' : 'bg-surface-warm text-ink',
   ]}
 >
-  <!-- Decorative geometric waves inspired by the beach & media kit -->
-  <div
-    aria-hidden="true"
-    class="bg-sun-400/20 pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full blur-2xl"
-  >
-  </div>
-  <div
-    aria-hidden="true"
-    class="bg-mint-400/25 pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full blur-2xl"
-  >
-  </div>
+  <!-- Scrapbook Cut-Paper Corner Polygons (inspired by Slide 1 & Slide 8) -->
+  {
+    showNetAccent ? (
+      <>
+        {/* Top-right Mint torn-paper polygon with original perspective volleyball net mask */}
+        <div
+          aria-hidden="true"
+          class="scrap-torn-edge pointer-events-none absolute -top-2 -right-4 h-44 w-56 sm:h-56 sm:w-72 lg:h-64 lg:w-80"
+        >
+          <div
+            class="relative h-full w-full"
+            style="clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 4% 78%);"
+          >
+            <div class="bg-mint-400 absolute inset-0" />
+            <div class="scrap-net-mask absolute inset-0 bg-white opacity-95" />
+          </div>
+        </div>
 
-  <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
+        {/* Bottom-left Sun Yellow & Lilac angled paper wedges */}
+        <div
+          aria-hidden="true"
+          class="scrap-torn-edge pointer-events-none absolute -bottom-6 -left-6 h-20 w-44 sm:h-24 sm:w-64"
+        >
+          <div
+            class="bg-sun-400 h-full w-full"
+            style="clip-path: polygon(0% 18%, 88% 0%, 100% 100%, 0% 100%);"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          class="scrap-torn-edge pointer-events-none absolute -bottom-8 left-28 hidden h-16 w-48 sm:block"
+        >
+          <div
+            class="bg-lilac-400 h-full w-full"
+            style="clip-path: polygon(8% 12%, 100% 0%, 92% 100%, 0% 100%);"
+          />
+        </div>
+      </>
+    ) : (
+      <>
+        {/* Clean torn-paper collage wedges (no net photo, keeping net texture sparse) */}
+        <div
+          aria-hidden="true"
+          class="scrap-torn-edge pointer-events-none absolute -top-4 -right-6 h-28 w-44 sm:h-36 sm:w-64"
+        >
+          <div
+            class="bg-sun-400 h-full w-full"
+            style="clip-path: polygon(14% 0%, 100% 0%, 100% 100%, 0% 76%);"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          class="scrap-torn-edge pointer-events-none absolute -bottom-6 -left-6 h-20 w-52 sm:h-24 sm:w-72"
+        >
+          <div
+            class="bg-lilac-400 h-full w-full"
+            style="clip-path: polygon(0% 15%, 92% 0%, 100% 100%, 0% 100%);"
+          />
+        </div>
+      </>
+    )
+  }
+
+  <div
+    class="relative mx-auto max-w-7xl px-4 pt-16 pb-14 sm:px-6 md:pt-24 md:pb-20 lg:px-8"
+  >
     <div
       class:list={[
-        'grid items-center gap-10',
+        'grid items-center gap-12',
         image ? 'lg:grid-cols-12' : 'max-w-3xl',
       ]}
     >
@@ -59,19 +115,18 @@ const isCoral = variant === 'coral';
           badge && (
             <span
               class:list={[
-                'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-extrabold tracking-wide uppercase shadow-2xs',
-                isCoral
-                  ? 'bg-sun-400 text-ink'
-                  : 'border-mint-400/40 bg-mint-50 text-mint-800 border',
+                'scrap-tag px-4 py-1.5 text-xs',
+                isCoral ? 'scrap-tag-paper' : 'scrap-tag-mint',
               ]}
             >
+              <span class="scrap-bg" aria-hidden="true" />
               {badge}
             </span>
           )
         }
         <h1
           class:list={[
-            'mt-4 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl lg:text-5xl',
+            'mt-5 text-3xl font-black tracking-tight text-balance sm:text-4xl lg:text-5xl',
             isCoral ? 'text-white' : 'text-ink',
           ]}
         >
@@ -79,7 +134,7 @@ const isCoral = variant === 'coral';
         </h1>
         <p
           class:list={[
-            'mt-5 max-w-2xl text-lg leading-relaxed font-medium sm:text-xl',
+            'mt-5 max-w-2xl text-lg leading-relaxed font-semibold sm:text-xl',
             isCoral ? 'text-white/95' : 'text-ink-muted',
           ]}
         >
@@ -88,18 +143,17 @@ const isCoral = variant === 'coral';
 
         {
           (primaryCta || secondaryCta) && (
-            <div class="mt-8 flex flex-wrap items-center gap-4">
+            <div class="mt-9 flex flex-wrap items-center gap-5">
               {primaryCta && (
                 <a
                   href={primaryCta.href}
                   data-track={primaryCta.track}
                   class:list={[
-                    'inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-extrabold shadow-sm transition-all',
-                    isCoral
-                      ? 'bg-sun-400 text-ink hover:bg-sun-500'
-                      : 'bg-coral-600 hover:bg-coral-700 text-white',
+                    'scrap-btn px-7 py-3.5 text-sm',
+                    isCoral ? 'scrap-btn-sun' : 'scrap-btn-coral',
                   ]}
                 >
+                  <span class="scrap-bg" aria-hidden="true" />
                   <span>{primaryCta.label}</span>
                   <span aria-hidden="true">→</span>
                 </a>
@@ -110,12 +164,11 @@ const isCoral = variant === 'coral';
                   download={secondaryCta.download ? '' : undefined}
                   data-track={secondaryCta.track}
                   class:list={[
-                    'inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-extrabold transition-all',
-                    isCoral
-                      ? 'bg-mint-400 text-ink hover:bg-mint-100'
-                      : 'border-ink/15 text-ink hover:border-ink/30 border-2 bg-white',
+                    'scrap-btn scrap-btn-alt px-7 py-3.5 text-sm',
+                    isCoral ? 'scrap-btn-mint' : 'scrap-btn-paper',
                   ]}
                 >
+                  <span class="scrap-bg" aria-hidden="true" />
                   <span>{secondaryCta.label}</span>
                 </a>
               )}
@@ -127,16 +180,34 @@ const isCoral = variant === 'coral';
       {
         image && (
           <div class="lg:col-span-5">
-            <div class="bg-surface-warm relative mx-auto max-w-lg overflow-hidden rounded-3xl border-4 border-white/90 shadow-xl">
-              <img
-                src={image}
-                alt={imageAlt || title}
-                width="800"
-                height="500"
-                loading="eager"
-                decoding="async"
-                class="aspect-16/10 w-full object-cover"
-              />
+            {/* Layered scrapbook photo frame inspired by Slides 5 & 6 */}
+            <div class="relative mx-auto max-w-lg px-3 py-3">
+              <div
+                aria-hidden="true"
+                class="scrap-torn-edge pointer-events-none absolute -right-1 -bottom-1 h-2/3 w-2/3"
+              >
+                <div
+                  class="bg-lilac-400 h-full w-full"
+                  style="clip-path: polygon(2% 4%, 100% 0%, 97% 100%, 0% 96%);"
+                />
+              </div>
+              <div class="scrap-photo scrap-photo-mint">
+                <span class="scrap-photo-bg" aria-hidden="true" />
+                <div
+                  class="bg-surface-warm overflow-hidden"
+                  style="clip-path: var(--poly-photo-1);"
+                >
+                  <img
+                    src={image}
+                    alt={imageAlt || title}
+                    width="800"
+                    height="500"
+                    loading="eager"
+                    decoding="async"
+                    class="aspect-16/10 w-full object-cover"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         )

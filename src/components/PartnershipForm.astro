@@ -30,13 +30,20 @@ const interestOptions =
 
 <div
   id="formulario-parceria"
-  class="border-ink/10 bg-surface scroll-mt-24 rounded-3xl border-2 p-6 shadow-md sm:p-10"
+  class="scrap-card scrap-card-paper scrap-shape-1 scroll-mt-24 p-6 sm:p-10"
 >
+  <span class="scrap-bg" aria-hidden="true"></span>
   <div class="max-w-2xl">
-    <h2 class="text-ink text-2xl font-extrabold tracking-tight sm:text-3xl">
+    <span class="scrap-tag scrap-tag-sun px-3.5 py-1 text-xs"
+      ><span class="scrap-bg" aria-hidden="true"></span>
+      {locale === 'pt-br' ? 'Proposta de Parceria' : 'Partnership Inquiry'}
+    </span>
+    <h2 class="text-ink mt-3 text-2xl font-black tracking-tight sm:text-3xl">
       {title}
     </h2>
-    <p class="text-ink-muted mt-2.5 text-sm leading-relaxed sm:text-base">
+    <p
+      class="text-ink-muted mt-2.5 text-sm leading-relaxed font-medium sm:text-base"
+    >
       {intro}
     </p>
   </div>
@@ -62,7 +69,7 @@ const interestOptions =
       <div>
         <label
           for="partner-company"
-          class="text-ink block text-xs font-extrabold tracking-wide uppercase"
+          class="text-ink block text-xs font-black tracking-wide uppercase"
         >
           {t('form.company')} *
         </label>
@@ -71,14 +78,14 @@ const interestOptions =
           name="company"
           type="text"
           required
-          class="border-ink/20 bg-surface-warm text-ink focus:border-mint-700 focus:bg-surface mt-1.5 w-full rounded-xl border px-4 py-3 text-sm focus:outline-hidden"
+          class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
         />
       </div>
 
       <div>
         <label
           for="partner-name"
-          class="text-ink block text-xs font-extrabold tracking-wide uppercase"
+          class="text-ink block text-xs font-black tracking-wide uppercase"
         >
           {t('form.name')} *
         </label>
@@ -87,7 +94,7 @@ const interestOptions =
           name="name"
           type="text"
           required
-          class="border-ink/20 bg-surface-warm text-ink focus:border-mint-700 focus:bg-surface mt-1.5 w-full rounded-xl border px-4 py-3 text-sm focus:outline-hidden"
+          class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
         />
       </div>
     </div>
@@ -96,7 +103,7 @@ const interestOptions =
       <div>
         <label
           for="partner-role"
-          class="text-ink block text-xs font-extrabold tracking-wide uppercase"
+          class="text-ink block text-xs font-black tracking-wide uppercase"
         >
           {t('form.role')}
         </label>
@@ -104,14 +111,14 @@ const interestOptions =
           id="partner-role"
           name="role"
           type="text"
-          class="border-ink/20 bg-surface-warm text-ink focus:border-mint-700 focus:bg-surface mt-1.5 w-full rounded-xl border px-4 py-3 text-sm focus:outline-hidden"
+          class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
         />
       </div>
 
       <div>
         <label
           for="partner-email"
-          class="text-ink block text-xs font-extrabold tracking-wide uppercase"
+          class="text-ink block text-xs font-black tracking-wide uppercase"
         >
           {t('form.email')} *
         </label>
@@ -120,14 +127,14 @@ const interestOptions =
           name="email"
           type="email"
           required
-          class="border-ink/20 bg-surface-warm text-ink focus:border-mint-700 focus:bg-surface mt-1.5 w-full rounded-xl border px-4 py-3 text-sm focus:outline-hidden"
+          class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
         />
       </div>
 
       <div>
         <label
           for="partner-phone"
-          class="text-ink block text-xs font-extrabold tracking-wide uppercase"
+          class="text-ink block text-xs font-black tracking-wide uppercase"
         >
           {t('form.phone')}
         </label>
@@ -135,7 +142,7 @@ const interestOptions =
           id="partner-phone"
           name="phone"
           type="tel"
-          class="border-ink/20 bg-surface-warm text-ink focus:border-mint-700 focus:bg-surface mt-1.5 w-full rounded-xl border px-4 py-3 text-sm focus:outline-hidden"
+          class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
         />
       </div>
     </div>
@@ -144,7 +151,7 @@ const interestOptions =
       <div>
         <label
           for="partner-interest"
-          class="text-ink block text-xs font-extrabold tracking-wide uppercase"
+          class="text-ink block text-xs font-black tracking-wide uppercase"
         >
           {t('form.interest')} *
         </label>
@@ -152,7 +159,7 @@ const interestOptions =
           id="partner-interest"
           name="interest"
           required
-          class="border-ink/20 bg-surface-warm text-ink focus:border-mint-700 focus:bg-surface mt-1.5 w-full rounded-xl border px-4 py-3 text-sm focus:outline-hidden"
+          class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
         >
           {interestOptions.map((opt) => <option value={opt}>{opt}</option>)}
         </select>
@@ -161,14 +168,14 @@ const interestOptions =
       <div>
         <label
           for="partner-tier"
-          class="text-ink block text-xs font-extrabold tracking-wide uppercase"
+          class="text-ink block text-xs font-black tracking-wide uppercase"
         >
           {t('form.tierInterest')}
         </label>
         <select
           id="partner-tier"
           name="tier"
-          class="border-ink/20 bg-surface-warm text-ink focus:border-mint-700 focus:bg-surface mt-1.5 w-full rounded-xl border px-4 py-3 text-sm focus:outline-hidden"
+          class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
         >
           <option value="custom">
             {
@@ -185,7 +192,7 @@ const interestOptions =
     <div>
       <label
         for="partner-message"
-        class="text-ink block text-xs font-extrabold tracking-wide uppercase"
+        class="text-ink block text-xs font-black tracking-wide uppercase"
       >
         {t('form.message')} *
       </label>
@@ -194,16 +201,16 @@ const interestOptions =
         name="message"
         rows="4"
         required
-        class="border-ink/20 bg-surface-warm text-ink focus:border-mint-700 focus:bg-surface mt-1.5 w-full rounded-xl border px-4 py-3 text-sm focus:outline-hidden"
+        class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
       ></textarea>
     </div>
 
-    <button
-      type="submit"
-      class="bg-coral-600 hover:bg-coral-700 inline-flex cursor-pointer items-center gap-2 rounded-full px-8 py-4 text-sm font-extrabold text-white shadow-sm transition-colors"
-    >
-      <span>{t('action.sendMessage')}</span>
-      <span aria-hidden="true">→</span>
-    </button>
+    <div class="pt-1">
+      <button type="submit" class="scrap-btn scrap-btn-coral px-8 py-4 text-sm"
+        ><span class="scrap-bg" aria-hidden="true"></span>
+        <span>{t('action.sendMessage')}</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
   </form>
 </div>

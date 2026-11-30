@@ -25,14 +25,16 @@ const data = pageEntry.data;
   <Hero title={data.title} subtitle={data.intro} variant="coral" />
 
   <Section bg="white">
-    <div class="mx-auto max-w-4xl space-y-10">
+    <div class="mx-auto max-w-4xl space-y-12">
       {
         data.governanceNotes && (
-          <div class="border-mint-400/40 bg-mint-50 rounded-2xl border p-6">
-            <p class="text-ink text-sm leading-relaxed font-medium">
+          <div class="scrap-card scrap-card-mint scrap-shape-1 p-6 sm:p-8">
+            <span class="scrap-bg" aria-hidden="true" />
+            <p class="text-ink text-sm leading-relaxed font-bold sm:text-base">
               {data.governanceNotes}
             </p>
-            <p class="text-mint-800 mt-2 text-xs font-extrabold">
+            <p class="scrap-tag scrap-tag-paper mt-4 px-3.5 py-1 text-xs">
+              <span class="scrap-bg" aria-hidden="true" />
               CNPJ: {settings.cnpj} • {settings.name}
             </p>
           </div>
@@ -41,7 +43,7 @@ const data = pageEntry.data;
 
       <div>
         <h2
-          class="text-ink mb-6 text-xl font-extrabold tracking-tight sm:text-2xl"
+          class="text-coral-600 scrap-underline mb-8 text-xl font-black tracking-tight sm:text-2xl"
         >
           {
             locale === 'pt-br'

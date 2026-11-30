@@ -56,50 +56,54 @@ const keyTypeLabels: Record<
 };
 ---
 
-<div
-  class="border-coral-500 bg-surface rounded-3xl border-2 p-6 shadow-md sm:p-8"
->
+<div class="scrap-card scrap-card-coral scrap-shape-1 p-6 sm:p-10">
+  <span class="scrap-bg" aria-hidden="true"></span>
   <div class="grid items-center gap-8 lg:grid-cols-12">
     <div class="space-y-4 lg:col-span-7">
-      <div
-        class="bg-mint-400 text-ink inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-extrabold tracking-wide uppercase"
-      >
+      <div class="scrap-tag scrap-tag-paper px-4 py-1 text-xs">
+        <span class="scrap-bg" aria-hidden="true"></span>
         <span>PIX • Brasil</span>
       </div>
-      <h2 class="text-ink text-2xl font-extrabold tracking-tight sm:text-3xl">
+      <h2 class="text-2xl font-black tracking-tight text-white sm:text-3xl">
         {title}
       </h2>
-      <p class="text-ink-muted text-sm leading-relaxed sm:text-base">
+      <p
+        class="text-sm leading-relaxed font-semibold text-white/95 sm:text-base"
+      >
         {body}
       </p>
 
-      <!-- PIX Key Box -->
-      <div class="border-ink/10 bg-surface-warm rounded-2xl border p-4">
-        <p class="text-ink-muted text-xs font-bold tracking-wider uppercase">
+      <!-- PIX Key Cut-Paper Slab -->
+      <div class="scrap-card scrap-card-paper scrap-shape-2 p-5">
+        <span class="scrap-bg" aria-hidden="true"></span>
+        <p
+          class="text-mint-800 text-xs font-extrabold tracking-wider uppercase"
+        >
           {locale === 'pt-br' ? 'Chave PIX' : 'PIX Key'} ({
             keyTypeLabels[locale][settings.pixKeyType]
           })
         </p>
         <p
-          class="text-ink mt-1 font-mono text-base font-extrabold break-all sm:text-lg"
+          class="text-ink mt-1 font-mono text-base font-black break-all sm:text-lg"
         >
           {settings.pixKey}
         </p>
-        <p class="text-ink-muted mt-1 text-xs font-medium">
+        <p class="text-ink-muted mt-1 text-xs font-semibold">
           {locale === 'pt-br' ? 'Beneficiário' : 'Receiver'}: <strong
             class="text-ink">{settings.pixReceiverName}</strong
           > ({settings.pixCity})
         </p>
 
-        <div class="mt-4 flex flex-wrap gap-3">
+        <div class="mt-5 flex flex-wrap gap-3.5">
           <button
             type="button"
             data-copy-value={settings.pixKey}
             data-copied-label={t('action.copied')}
             data-track="pix-copy-key"
-            class="pix-copy-btn bg-coral-600 hover:bg-coral-700 inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-xs font-extrabold text-white shadow-2xs transition-colors"
+            class="pix-copy-btn scrap-btn scrap-btn-coral px-5 py-2.5 text-xs"
           >
-            <span>{t('action.copyPixKey')}</span>
+            <span class="scrap-bg" aria-hidden="true"></span>
+            <span class="pix-copy-label">{t('action.copyPixKey')}</span>
           </button>
 
           <button
@@ -107,31 +111,33 @@ const keyTypeLabels: Record<
             data-copy-value={pixPayload}
             data-copied-label={t('action.copied')}
             data-track="pix-copy-code"
-            class="pix-copy-btn border-ink/20 bg-surface text-ink hover:bg-mint-50 inline-flex cursor-pointer items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-extrabold transition-colors"
+            class="pix-copy-btn scrap-btn scrap-btn-sun scrap-btn-alt px-5 py-2.5 text-xs"
           >
-            <span>{t('action.copyPixCode')}</span>
+            <span class="scrap-bg" aria-hidden="true"></span>
+            <span class="pix-copy-label">{t('action.copyPixCode')}</span>
           </button>
         </div>
         <p
           id="pix-copy-status"
           aria-live="polite"
-          class="text-mint-700 mt-2 min-h-4 text-xs font-bold"
+          class="text-mint-800 mt-2.5 min-h-4 text-xs font-extrabold"
         >
         </p>
       </div>
 
       {
         securityNote && (
-          <p class="text-ink-muted text-xs font-medium">🔒 {securityNote}</p>
+          <p class="text-xs font-semibold text-white/90">🔒 {securityNote}</p>
         )
       }
     </div>
 
-    <!-- QR Code Column -->
+    <!-- QR Code Column (Pure white flat canvas inside torn-paper backing for 100% reliable scanning) -->
     <div class="flex flex-col items-center justify-center lg:col-span-5">
       <div
-        class="border-ink/10 bg-surface flex flex-col items-center rounded-2xl border-2 p-5 shadow-xs"
+        class="scrap-card scrap-card-paper scrap-shape-3 flex flex-col items-center p-6"
       >
+        <span class="scrap-bg" aria-hidden="true"></span>
         {
           hasCustomQr ? (
             <img
@@ -139,18 +145,18 @@ const keyTypeLabels: Record<
               alt="QR Code PIX Instituto Levante"
               width="220"
               height="220"
-              class="h-52 w-52 object-contain"
+              class="h-52 w-52 bg-white object-contain"
             />
           ) : (
             <div
-              class="h-52 w-52 [&>svg]:h-full [&>svg]:w-full"
+              class="h-52 w-52 bg-white [&>svg]:h-full [&>svg]:w-full"
               role="img"
               aria-label="QR Code PIX Instituto Levante"
               set:html={qrSvg}
             />
           )
         }
-        <span class="text-ink-muted mt-3 text-xs font-bold">
+        <span class="text-ink mt-3 text-xs font-extrabold">
           {
             locale === 'pt-br'
               ? 'Escaneie no app do seu banco'
@@ -164,17 +170,18 @@ const keyTypeLabels: Record<
 
 <script is:inline>
   document.querySelectorAll('.pix-copy-btn').forEach((btn) => {
-    const originalHtml = btn.innerHTML;
+    const labelEl = btn.querySelector('.pix-copy-label');
+    const originalText = labelEl ? labelEl.textContent : '';
     btn.addEventListener('click', async () => {
       const value = btn.getAttribute('data-copy-value') || '';
       const copiedLabel = btn.getAttribute('data-copied-label') || 'Copied!';
       const statusEl = document.getElementById('pix-copy-status');
       try {
         await navigator.clipboard.writeText(value);
-        btn.textContent = '✓ ' + copiedLabel;
+        if (labelEl) labelEl.textContent = '✓ ' + copiedLabel;
         if (statusEl) statusEl.textContent = copiedLabel;
         setTimeout(() => {
-          btn.innerHTML = originalHtml;
+          if (labelEl) labelEl.textContent = originalText;
         }, 2200);
       } catch {
         if (statusEl) statusEl.textContent = value;

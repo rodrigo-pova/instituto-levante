@@ -13,7 +13,7 @@ const t = useTranslations(locale);
 
 <nav
   aria-label={t('lang.switch')}
-  class="border-ink/15 bg-surface-warm inline-flex items-center rounded-full border p-0.5 text-xs font-semibold"
+  class="inline-flex items-center gap-1 text-xs font-extrabold"
 >
   {
     alternates.map((alt) => {
@@ -27,12 +27,13 @@ const t = useTranslations(locale);
           aria-current={isCurrent ? 'page' : undefined}
           title={localeLabel[alt.locale]}
           class:list={[
-            'rounded-full px-2.5 py-1 transition-colors',
+            'px-2.5 py-1',
             isCurrent
-              ? 'bg-ink text-white shadow-xs'
-              : 'text-ink-muted hover:text-ink',
+              ? 'scrap-tag scrap-tag-paper text-coral-600'
+              : 'scrap-nav-link',
           ]}
         >
+          <span class="scrap-bg" aria-hidden="true" />
           {shortLabel}
         </a>
       );

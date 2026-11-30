@@ -31,51 +31,65 @@ const availableLocales: Locale[] = translatedPost ? ['pt-br', 'en'] : [locale];
   image={post.data.cover}
 >
   <article>
-    <header class="border-ink/10 bg-surface-warm border-b py-12 sm:py-16">
-      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <header
+      class="bg-coral-500 relative overflow-hidden py-12 text-white sm:py-16"
+    >
+      <div
+        aria-hidden="true"
+        class="scrap-torn-edge pointer-events-none absolute -top-4 -right-6 h-24 w-44"
+      >
+        <div
+          class="bg-sun-400 h-full w-full"
+          style="clip-path: polygon(14% 0%, 100% 0%, 100% 100%, 0% 76%);"
+        >
+        </div>
+      </div>
+
+      <div class="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <a
           href={path('blog', locale)}
-          class="text-coral-600 hover:text-coral-700 inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wider uppercase"
-        >
+          class="scrap-tag scrap-tag-paper px-3.5 py-1 text-xs transition-transform hover:-translate-x-0.5"
+          ><span class="scrap-bg" aria-hidden="true"></span>
           <span aria-hidden="true">←</span>
           <span>{t('action.backToBlog')}</span>
         </a>
 
         <div
-          class="text-mint-700 mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold"
+          class="mt-5 flex flex-wrap items-center gap-2.5 text-xs font-bold text-white/95"
         >
-          <span>{t('blog.publishedOn')}</span>
-          <time datetime={post.data.pubDate.toISOString()}>
-            {formatDate(post.data.pubDate, locale)}
-          </time>
+          <span class="scrap-tag scrap-tag-sun px-3 py-0.5 text-[11px]"
+            ><span class="scrap-bg" aria-hidden="true"></span>
+            {t('blog.publishedOn')}{' '}
+            <time datetime={post.data.pubDate.toISOString()}>
+              {formatDate(post.data.pubDate, locale)}
+            </time>
+          </span>
           {
             post.data.author && (
-              <>
-                <span aria-hidden="true">•</span>
-                <span>
-                  {t('blog.by')} {post.data.author}
-                </span>
-              </>
+              <span>
+                {t('blog.by')} {post.data.author}
+              </span>
             )
           }
         </div>
 
         <h1
-          class="text-ink mt-3 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl lg:text-5xl"
+          class="mt-4 text-3xl font-black tracking-tight text-balance text-white sm:text-4xl lg:text-5xl"
         >
           {post.data.title}
         </h1>
-        <p class="text-ink-muted mt-4 text-lg leading-relaxed">
+        <p class="mt-4 text-lg leading-relaxed font-semibold text-white/95">
           {post.data.description}
         </p>
 
         {
           translatedPost && (
-            <div class="border-mint-400/40 bg-mint-50 text-mint-800 mt-6 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold">
+            <div class="scrap-tag scrap-tag-mint mt-6 px-4 py-1.5 text-xs">
+              <span class="scrap-bg" aria-hidden="true" />
               <span>🌐 {t('blog.availableInOtherLang')}</span>
               <a
                 href={path('post', otherLocale, post.slug)}
-                class="hover:text-ink underline"
+                class="underline decoration-2 underline-offset-2 hover:opacity-80"
               >
                 {otherLocale === 'en'
                   ? 'Read in English →'
@@ -87,20 +101,26 @@ const availableLocales: Locale[] = translatedPost ? ['pt-br', 'en'] : [locale];
       </div>
     </header>
 
-    <Section bg="white" class="py-10 sm:py-14">
+    <Section bg="white" class="py-12 sm:py-16">
       <div class="mx-auto max-w-3xl">
         {
           post.data.cover && (
-            <figure class="border-ink/10 mb-10 overflow-hidden rounded-3xl border shadow-sm">
-              <img
-                src={post.data.cover}
-                alt={post.data.coverAlt || post.data.title}
-                width="800"
-                height="500"
-                loading="eager"
-                decoding="async"
-                class="aspect-16/10 w-full object-cover"
-              />
+            <figure class="scrap-photo scrap-photo-lilac mb-12">
+              <span class="scrap-photo-bg" aria-hidden="true" />
+              <div
+                class="bg-surface-warm overflow-hidden"
+                style="clip-path: var(--poly-photo-1);"
+              >
+                <img
+                  src={post.data.cover}
+                  alt={post.data.coverAlt || post.data.title}
+                  width="800"
+                  height="500"
+                  loading="eager"
+                  decoding="async"
+                  class="aspect-16/10 w-full object-cover"
+                />
+              </div>
             </figure>
           )
         }
@@ -110,17 +130,18 @@ const availableLocales: Locale[] = translatedPost ? ['pt-br', 'en'] : [locale];
         </Prose>
 
         <div
-          class="border-ink/10 bg-surface-warm mt-14 flex flex-col items-center justify-between gap-4 rounded-3xl border p-6 sm:flex-row"
+          class="scrap-card scrap-card-sun scrap-shape-2 mt-14 flex flex-col items-center justify-between gap-5 p-6 sm:flex-row sm:p-8"
         >
+          <span class="scrap-bg" aria-hidden="true"></span>
           <div>
-            <p class="text-ink text-sm font-extrabold">
+            <p class="text-ink text-base font-black">
               {
                 locale === 'pt-br'
                   ? 'Gostou de acompanhar nosso trabalho?'
                   : 'Inspired by our students and community?'
               }
             </p>
-            <p class="text-ink-muted text-xs">
+            <p class="text-ink/85 mt-1 text-xs font-semibold sm:text-sm">
               {
                 locale === 'pt-br'
                   ? 'Ajude a manter nossas aulas, refeições e passeios culturais.'
@@ -130,8 +151,8 @@ const availableLocales: Locale[] = translatedPost ? ['pt-br', 'en'] : [locale];
           </div>
           <a
             href={path('donate', locale)}
-            class="bg-sun-400 text-ink hover:bg-sun-500 inline-flex shrink-0 items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-extrabold transition-colors"
-          >
+            class="scrap-btn scrap-btn-coral shrink-0 px-6 py-3 text-xs sm:text-sm"
+            ><span class="scrap-bg" aria-hidden="true"></span>
             <span aria-hidden="true">♥</span>
             <span>{t('nav.donate')}</span>
           </a>

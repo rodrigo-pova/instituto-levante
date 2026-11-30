@@ -37,14 +37,25 @@ const tierLabels: Record<Locale, Record<TierKey, string>> = {
   },
 };
 
-const groups: Array<{ key: OrgCategory; title: string }> = [
-  { key: 'sponsor', title: headings.sponsors },
-  { key: 'institutional_partner', title: headings.institutional },
-  { key: 'supporter', title: headings.supporters },
+const groups: Array<{ key: OrgCategory; title: string; tagClass: string }> = [
+  { key: 'sponsor', title: headings.sponsors, tagClass: 'scrap-tag-coral' },
+  {
+    key: 'institutional_partner',
+    title: headings.institutional,
+    tagClass: 'scrap-tag-mint',
+  },
+  { key: 'supporter', title: headings.supporters, tagClass: 'scrap-tag-lilac' },
+];
+
+const cardShapes = [
+  'scrap-shape-1',
+  'scrap-shape-2',
+  'scrap-shape-3',
+  'scrap-shape-4',
 ];
 ---
 
-<div class="space-y-12">
+<div class="space-y-14">
   {
     groups.map((group) => {
       const items = organizations.filter((o) => o.category === group.key);
@@ -52,11 +63,14 @@ const groups: Array<{ key: OrgCategory; title: string }> = [
 
       return (
         <div>
-          <h3 class="text-ink-muted mb-5 text-center text-sm font-extrabold tracking-wider uppercase">
-            {group.title}
-          </h3>
-          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {items.map((org) => {
+          <div class="mb-7 text-center">
+            <h3 class:list={['scrap-tag px-4 py-1.5 text-xs', group.tagClass]}>
+              <span class="scrap-bg" aria-hidden="true" />
+              {group.title}
+            </h3>
+          </div>
+          <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+            {items.map((org, idx) => {
               const Tag = org.url ? 'a' : 'div';
               const linkProps = org.url
                 ? {
@@ -68,10 +82,15 @@ const groups: Array<{ key: OrgCategory; title: string }> = [
               return (
                 <Tag
                   {...linkProps}
-                  class="group border-ink/10 bg-surface hover:border-mint-400 relative flex flex-col items-center justify-center rounded-2xl border p-5 shadow-2xs transition-all hover:shadow-sm"
+                  class:list={[
+                    'group scrap-card scrap-card-paper scrap-card-interactive flex flex-col items-center justify-center p-5',
+                    cardShapes[idx % cardShapes.length],
+                  ]}
                 >
+                  <span class="scrap-bg" aria-hidden="true" />
                   {org.tier && (
-                    <span class="bg-sun-100 text-ink mb-2 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold tracking-wider uppercase">
+                    <span class="scrap-tag scrap-tag-sun mb-2.5 px-2.5 py-0.5 text-[10px]">
+                      <span class="scrap-bg" aria-hidden="true" />
                       {tierLabels[locale][org.tier]}
                     </span>
                   )}
@@ -84,7 +103,7 @@ const groups: Array<{ key: OrgCategory; title: string }> = [
                     decoding="async"
                     class="h-14 w-auto max-w-full object-contain transition-transform group-hover:scale-105"
                   />
-                  <span class="text-ink-muted mt-2 text-xs font-semibold">
+                  <span class="text-ink mt-2.5 text-xs font-extrabold">
                     {org.name}
                   </span>
                 </Tag>

@@ -123,4 +123,45 @@ describe('Production Build Verification (dist/)', () => {
     expect(ptHomeHtml).toContain('hreflang="pt-BR"');
     expect(ptHomeHtml).toContain('hreflang="en-US"');
   });
+
+  it('includes extracted scrapbook brand assets, SVG torn-edge filters, and sparse net texture', () => {
+    expect(existsSync(resolve(distDir, 'uploads', 'levante-badge.svg'))).toBe(
+      true,
+    );
+    expect(
+      existsSync(resolve(distDir, 'uploads', 'levante-wordmark.svg')),
+    ).toBe(true);
+    expect(
+      existsSync(resolve(distDir, 'uploads', 'volleyball-net-mask.png')),
+    ).toBe(true);
+
+    const ptHomeHtml = readFileSync(resolve(distDir, 'index.html'), 'utf-8');
+    const ptPartnersHtml = readFileSync(
+      resolve(distDir, 'parceiros', 'index.html'),
+      'utf-8',
+    );
+    const ptDonateHtml = readFileSync(
+      resolve(distDir, 'doe', 'index.html'),
+      'utf-8',
+    );
+    const ptTeamHtml = readFileSync(
+      resolve(distDir, 'equipe', 'index.html'),
+      'utf-8',
+    );
+
+    expect(ptHomeHtml).toContain('id="torn-edge"');
+    expect(ptHomeHtml).toContain('id="torn-edge-sm"');
+    expect(ptHomeHtml).toContain('/uploads/levante-badge.svg');
+    expect(ptHomeHtml).toContain('scrap-header');
+    expect(ptHomeHtml).toContain('scrap-nav-link');
+    expect(ptHomeHtml).toContain('bg-surface-warm');
+    expect(ptHomeHtml).toContain('scrap-card');
+    expect(ptHomeHtml).toContain('scrap-btn');
+
+    // Perspective volleyball net texture used sparingly (Home & Partners only)
+    expect(ptHomeHtml).toContain('scrap-net-mask');
+    expect(ptPartnersHtml).toContain('scrap-net-mask');
+    expect(ptDonateHtml).not.toContain('scrap-net-mask');
+    expect(ptTeamHtml).not.toContain('scrap-net-mask');
+  });
 });

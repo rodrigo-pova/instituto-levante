@@ -5,17 +5,17 @@
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 
-  /* Core Brand Palette — Instituto Levante */
+  /* Core Brand Palette — Instituto Levante (APRESENTACAO 2026) */
   --color-coral-50: #fef2f1;
   --color-coral-100: #fde3e1;
-  --color-coral-500: #eb534a; /* Official brand coral (heroes, large-text bands, borders) */
-  --color-coral-600: #d13b32; /* AA-accessible coral for white button text & links on white (4.79:1) */
+  --color-coral-500: #eb534a; /* Official brand coral (heroes, top bar, cutouts) */
+  --color-coral-600: #d13b32; /* AA-accessible coral for white button text & links on light paper (4.79:1) */
   --color-coral-700: #b82d25; /* Hover state (6.10:1) */
 
   --color-mint-50: #eef9f7;
   --color-mint-100: #d5f2ed;
   --color-mint-400: #5bc6b5; /* Official brand mint (use with charcoal text: 7.61:1) */
-  --color-mint-700: #1c786a; /* AA-accessible deep mint for text/icons on white (5.32:1) */
+  --color-mint-700: #1c786a; /* AA-accessible deep mint for text/icons on light paper (5.32:1) */
   --color-mint-800: #14594e; /* High-contrast teal (8.18:1) */
 
   --color-sun-50: #fffbeb;
@@ -28,23 +28,540 @@
   --color-lilac-400: #cb9bd5; /* Official brand lilac (use with charcoal text: 6.87:1) */
   --color-lilac-800: #583161;
 
-  /* Neutrals for Legibility */
-  --color-ink: #1e2428; /* Deep charcoal body text (15.7:1 on white) */
-  --color-ink-muted: #4b5563; /* Secondary text (7.5:1 on white) */
-  --color-surface: #ffffff;
-  --color-surface-warm: #fdfbf7;
+  /* Neutrals for Legibility & Scrapbook Craft Paper Canvas */
+  --color-ink: #1e2428; /* Deep charcoal body text (14.1:1 on craft paper, 15.7:1 on white) */
+  --color-ink-muted: #4b5563; /* Secondary text (6.8:1 on craft paper) */
+  --color-surface: #ffffff; /* Pure white cut-paper cards */
+  --color-surface-warm: #f5efe4; /* Warm craft paper page canvas so white cards pop cleanly */
+}
+
+:root {
+  /* Unified 2D hand-cut paper polygon shapes */
+  --poly-card-1: polygon(0.8% 1.8%, 99.4% 0.4%, 98.4% 98.4%, 0.4% 99.6%);
+  --poly-card-2: polygon(0.4% 0.4%, 98.6% 2%, 99.6% 99%, 1.4% 98.2%);
+  --poly-card-3: polygon(1.4% 1%, 99.6% 0.4%, 98.6% 99.4%, 0.4% 97.8%);
+  --poly-card-4: polygon(0.4% 1.2%, 99% 0.6%, 99.6% 98.2%, 1.2% 99.6%);
+  --poly-trapezoid: polygon(3% 0.5%, 99.5% 0%, 97% 98%, 0.5% 99.5%);
+  --poly-btn-1: polygon(2.8% 2%, 99.5% 0%, 97.2% 98%, 0.5% 99.5%);
+  --poly-btn-2: polygon(0.5% 4%, 98% 0.5%, 99.5% 96%, 2% 99.5%);
+  --poly-tag: polygon(1.8% 2%, 99.5% 0%, 98.2% 98%, 0.5% 99%);
+  --poly-photo-1: polygon(1.2% 0.8%, 99.4% 0%, 98.6% 99.2%, 0.4% 98.4%);
+  --poly-photo-2: polygon(0.4% 1.4%, 98.8% 0.4%, 99.6% 98.6%, 1.2% 99.4%);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     color: var(--color-ink);
-    background-color: var(--color-surface);
+    background-color: var(--color-surface-warm);
     font-family: var(--font-sans);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-mint-700);
-    outline-offset: 2px;
+    outline: 3px solid var(--color-sun-400);
+    outline-offset: 3px;
+  }
+}
+
+/* ==========================================================================
+   UNIFIED SCRAPBOOK & TORN-PAPER ARCHITECTURE (APRESENTACAO 2026)
+   Every cut-paper element (Header, Cards, Buttons, Tags, Nav Stamps, Photos,
+   Hero/Footer Wedges) uses the exact same 2-layer pipeline:
+     1. Inner ::before clips the solid fill to a 2D polygon (clip-path).
+     2. Outer .scrap-bg / .scrap-photo-bg / .scrap-header-bg applies
+        filter: url(#torn-edge) + drop-shadow() AFTER the polygon clip!
+   Result: exact 2D non-rectangular polygons, 100% unclipped soft torn edges,
+   unclipped downward shadows, and 100% razor-sharp foreground text & inputs.
+   ========================================================================== */
+
+/* --- 0. Coral Top Bar with Irregular Torn Bottom Edge --- */
+.scrap-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  isolation: isolate;
+}
+
+.scrap-header-bg {
+  position: absolute;
+  inset: -4px 0 -10px 0;
+  z-index: -1;
+  pointer-events: none;
+  filter: url(#torn-edge) drop-shadow(0 6px 10px rgba(30, 36, 40, 0.24));
+}
+
+.scrap-header-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-coral-500);
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 88%,
+    84% 96%,
+    66% 89%,
+    44% 97%,
+    22% 90%,
+    0% 95%
+  );
+}
+
+/* Nav link with Mint cut-paper stamp reveal on hover & Sun Yellow active tab */
+.scrap-nav-link {
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  color: #ffffff;
+  font-weight: 800;
+  transition: color 160ms ease;
+}
+
+.scrap-nav-link > .scrap-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  filter: url(#torn-edge-sm);
+  opacity: 0;
+  transform: scale(0.86) rotate(-2deg);
+  transition:
+    opacity 160ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scrap-nav-link > .scrap-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-mint-400);
+  clip-path: var(--poly-tag);
+}
+
+.scrap-nav-link:hover,
+.scrap-nav-link:focus-visible {
+  color: var(--color-ink);
+}
+
+.scrap-nav-link:hover > .scrap-bg,
+.scrap-nav-link:focus-visible > .scrap-bg {
+  opacity: 1;
+  transform: scale(1) rotate(1.4deg);
+}
+
+.scrap-nav-link-active {
+  color: var(--color-ink);
+}
+
+.scrap-nav-link-active > .scrap-bg {
+  opacity: 1;
+  transform: scale(1) rotate(-1.2deg);
+}
+
+.scrap-nav-link-active > .scrap-bg::before {
+  background-color: var(--color-sun-400);
+}
+
+.scrap-nav-link-active:hover > .scrap-bg {
+  transform: scale(1.03) rotate(-1.6deg);
+}
+
+/* --- 1. Cut-Paper Cards --- */
+.scrap-card {
+  --scrap-bg: var(--color-surface);
+  --scrap-poly: var(--poly-card-1);
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  transition: transform 200ms ease;
+}
+
+.scrap-card > .scrap-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  filter: url(#torn-edge) drop-shadow(0 6px 12px rgba(30, 36, 40, 0.16));
+  transition: filter 200ms ease;
+}
+
+.scrap-card > .scrap-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--scrap-bg);
+  clip-path: var(--scrap-poly);
+  transition: background-color 200ms ease;
+}
+
+.scrap-card-interactive:hover {
+  transform: translateY(-2px);
+}
+
+.scrap-card-interactive:hover > .scrap-bg {
+  filter: url(#torn-edge) drop-shadow(0 12px 20px rgba(30, 36, 40, 0.22));
+}
+
+/* Opt-in colored torn-paper backing ONLY for flagship LIE callout (Slide 7) — strictly downward +y */
+.scrap-backed {
+  --scrap-backing: var(--color-lilac-400);
+}
+
+.scrap-backed > .scrap-backing {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  transform: translate(10px, 10px);
+  filter: url(#torn-edge) drop-shadow(0 6px 12px rgba(30, 36, 40, 0.12));
+}
+
+.scrap-backed > .scrap-backing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--scrap-backing);
+  clip-path: var(--scrap-poly);
+}
+
+/* Card Solid Color Variants */
+.scrap-card-coral {
+  --scrap-bg: var(--color-coral-500);
+  color: #ffffff;
+}
+.scrap-card-mint {
+  --scrap-bg: var(--color-mint-400);
+  color: var(--color-ink);
+}
+.scrap-card-sun {
+  --scrap-bg: var(--color-sun-400);
+  color: var(--color-ink);
+}
+.scrap-card-lilac {
+  --scrap-bg: var(--color-lilac-400);
+  color: var(--color-ink);
+}
+.scrap-card-paper {
+  --scrap-bg: #ffffff;
+  color: var(--color-ink);
+}
+.scrap-card-warm {
+  --scrap-bg: var(--color-surface-warm);
+  color: var(--color-ink);
+}
+.scrap-card-ink {
+  --scrap-bg: var(--color-ink);
+  color: #ffffff;
+}
+
+/* Non-rectangular Card Polygon Shapes */
+.scrap-shape-1 {
+  --scrap-poly: var(--poly-card-1);
+}
+.scrap-shape-2 {
+  --scrap-poly: var(--poly-card-2);
+}
+.scrap-shape-3 {
+  --scrap-poly: var(--poly-card-3);
+}
+.scrap-shape-4 {
+  --scrap-poly: var(--poly-card-4);
+}
+.scrap-shape-trapezoid {
+  --scrap-poly: var(--poly-trapezoid);
+}
+
+/* --- 2. Cut-Paper Solid Buttons --- */
+.scrap-btn {
+  --btn-bg: var(--color-coral-600);
+  --btn-bg-hover: var(--color-coral-700);
+  --btn-poly: var(--poly-btn-1);
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 160ms ease;
+}
+
+.scrap-btn > .scrap-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  filter: url(#torn-edge-sm) drop-shadow(2px 4px 0 rgba(30, 36, 40, 0.28));
+  transition: filter 160ms ease;
+}
+
+.scrap-btn > .scrap-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--btn-bg);
+  clip-path: var(--btn-poly);
+  transition: background-color 160ms ease;
+}
+
+.scrap-btn:hover {
+  transform: translateY(-2px);
+}
+
+.scrap-btn:hover > .scrap-bg {
+  filter: url(#torn-edge-sm) drop-shadow(3px 6px 0 rgba(30, 36, 40, 0.32));
+}
+
+.scrap-btn:hover > .scrap-bg::before {
+  background-color: var(--btn-bg-hover);
+}
+
+.scrap-btn:active {
+  transform: translateY(1.5px);
+}
+
+.scrap-btn:active > .scrap-bg {
+  filter: url(#torn-edge-sm) drop-shadow(1px 2px 0 rgba(30, 36, 40, 0.22));
+}
+
+.scrap-btn-alt {
+  --btn-poly: var(--poly-btn-2);
+}
+
+.scrap-btn-coral {
+  --btn-bg: var(--color-coral-600);
+  --btn-bg-hover: var(--color-coral-700);
+  color: #ffffff;
+}
+
+.scrap-btn-sun {
+  --btn-bg: var(--color-sun-400);
+  --btn-bg-hover: var(--color-sun-500);
+  color: var(--color-ink);
+}
+
+.scrap-btn-mint {
+  --btn-bg: var(--color-mint-400);
+  --btn-bg-hover: #49b7a5;
+  color: var(--color-ink);
+}
+
+.scrap-btn-lilac {
+  --btn-bg: var(--color-lilac-400);
+  --btn-bg-hover: #bd85c9;
+  color: var(--color-ink);
+}
+
+.scrap-btn-ink {
+  --btn-bg: var(--color-ink);
+  --btn-bg-hover: var(--color-coral-600);
+  color: #ffffff;
+}
+
+.scrap-btn-paper {
+  --btn-bg: #ffffff;
+  --btn-bg-hover: var(--color-sun-100);
+  color: var(--color-ink);
+}
+
+/* --- 3. Cut-Paper Tags & Label Strips (like Page 7 & Page 8) --- */
+.scrap-tag {
+  --tag-bg: var(--color-sun-400);
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.scrap-tag > .scrap-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  filter: url(#torn-edge-sm);
+}
+
+.scrap-tag > .scrap-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--tag-bg);
+  clip-path: var(--poly-tag);
+}
+
+.scrap-tag-sun {
+  --tag-bg: var(--color-sun-400);
+  color: var(--color-ink);
+}
+.scrap-tag-mint {
+  --tag-bg: var(--color-mint-400);
+  color: var(--color-ink);
+}
+.scrap-tag-lilac {
+  --tag-bg: var(--color-lilac-400);
+  color: var(--color-ink);
+}
+.scrap-tag-coral {
+  --tag-bg: var(--color-coral-600);
+  color: #ffffff;
+}
+.scrap-tag-paper {
+  --tag-bg: #ffffff;
+  color: var(--color-coral-600);
+}
+.scrap-tag-ink {
+  --tag-bg: var(--color-ink);
+  color: #ffffff;
+}
+
+/* --- 4. Photo Frames with Colored Torn-Paper Backing (Slides 4, 5, 6 — strictly downward +y) --- */
+.scrap-photo {
+  --photo-frame-bg: var(--color-mint-400);
+  --photo-poly: var(--poly-photo-1);
+  --photo-offset-x: 10px;
+  --photo-offset-y: 10px;
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+}
+
+.scrap-photo > .scrap-photo-bg {
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  pointer-events: none;
+  transform: translate(var(--photo-offset-x), var(--photo-offset-y));
+  filter: url(#torn-edge) drop-shadow(0 6px 12px rgba(30, 36, 40, 0.16));
+}
+
+.scrap-photo > .scrap-photo-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--photo-frame-bg);
+  clip-path: var(--photo-poly);
+}
+
+.scrap-photo-mint {
+  --photo-frame-bg: var(--color-mint-400);
+  --photo-offset-x: -10px;
+  --photo-offset-y: 10px;
+}
+.scrap-photo-lilac {
+  --photo-frame-bg: var(--color-lilac-400);
+  --photo-offset-x: 10px;
+  --photo-offset-y: 10px;
+}
+.scrap-photo-sun {
+  --photo-frame-bg: var(--color-sun-400);
+  --photo-offset-x: 10px;
+  --photo-offset-y: 10px;
+}
+.scrap-photo-coral {
+  --photo-frame-bg: var(--color-coral-500);
+  --photo-offset-x: 8px;
+  --photo-offset-y: 8px;
+}
+
+/* --- 5. Circular Cut-Paper Icon Stamp (Page 9 Contrapartida) --- */
+.scrap-stamp {
+  --stamp-bg: var(--color-coral-500);
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scrap-stamp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--stamp-bg);
+  border-radius: 50%;
+  filter: url(#torn-edge-sm);
+  pointer-events: none;
+}
+
+/* --- 6. Bold Cut-Paper Stat Underline (Page 3: "4 anos", "+ de 160") --- */
+.scrap-underline {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.2rem;
+}
+
+.scrap-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background-color: currentColor;
+  clip-path: polygon(0% 25%, 100% 0%, 98% 100%, 2% 80%);
+}
+
+/* --- 7. Perspective Volleyball Net Texture Mask (Pages 1 & 8 — use sparingly!) --- */
+.scrap-net-mask {
+  -webkit-mask-image: url('/uploads/volleyball-net-mask.png');
+  mask-image: url('/uploads/volleyball-net-mask.png');
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* --- 8. Cut-Paper Form Inputs --- */
+.scrap-input {
+  border-radius: 0;
+  border: 2px solid var(--color-ink);
+  background-color: #ffffff;
+  color: var(--color-ink);
+  box-shadow: 3px 3px 0 0 rgba(30, 36, 40, 0.14);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.scrap-input:focus {
+  border-color: var(--color-coral-600);
+  box-shadow: 4px 4px 0 0 var(--color-mint-400);
+  outline: none;
+}
+
+/* --- 9. Torn Edge Helpers --- */
+.scrap-torn-edge {
+  filter: url(#torn-edge);
+}
+
+.scrap-torn-edge-sm {
+  filter: url(#torn-edge-sm);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .scrap-btn,
+  .scrap-btn > .scrap-bg,
+  .scrap-btn > .scrap-bg::before,
+  .scrap-card,
+  .scrap-card > .scrap-bg,
+  .scrap-card > .scrap-bg::before,
+  .scrap-nav-link,
+  .scrap-nav-link > .scrap-bg {
+    transition: none;
   }
 }

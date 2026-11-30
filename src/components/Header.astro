@@ -5,6 +5,7 @@ import type { UIKey } from '@/i18n/ui';
 import { path, useTranslations, type AlternateLink } from '@/i18n/utils';
 import { settings } from '@/lib/settings';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import LevanteLogo from './LevanteLogo.astro';
 
 export interface Props {
   locale: Locale;
@@ -28,53 +29,28 @@ const isActive = (key: RouteKey) =>
   routeKey === key || (key === 'blog' && routeKey === 'post');
 ---
 
-<header
-  class="border-ink/10 bg-surface/95 sticky top-0 z-40 border-b backdrop-blur-md"
->
+<header class="scrap-header">
+  <div class="scrap-header-bg" aria-hidden="true"></div>
   <div
-    class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8"
+    class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 pt-3 pb-4 sm:px-6 lg:px-8"
   >
-    <!-- Brand Logo -->
+    <!-- Authentic Sticker Badge Logo (complete 4-sided Mint frame + white cut-paper halo) -->
     <a
       href={path('home', locale)}
-      class="group text-ink flex items-center gap-3 focus-visible:rounded-lg"
+      class="group flex items-center gap-3 transition-transform hover:-rotate-2"
+      aria-label={settings.name}
     >
-      <span
-        class="bg-coral-500 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-xs transition-transform group-hover:scale-105"
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 32 32" class="h-6 w-6" fill="none">
-          <circle cx="16" cy="13" r="6.5" fill="#F6C944"></circle>
-          <path
-            d="M5 23C10 19.5 22 19.5 27 23"
-            stroke="#5BC6B5"
-            stroke-width="3"
-            stroke-linecap="round"></path>
-          <path
-            d="M8 27C13 24.5 19 24.5 24 27"
-            stroke="#FFFFFF"
-            stroke-width="2.5"
-            stroke-linecap="round"></path>
-        </svg>
-      </span>
-      <span class="flex flex-col">
-        <span
-          class="text-ink text-lg leading-none font-extrabold tracking-tight"
-        >
-          {settings.name}
-        </span>
-        <span
-          class="text-mint-700 mt-0.5 text-[11px] font-semibold tracking-wider uppercase"
-        >
-          {locale === 'pt-br' ? 'Esporte & Cidadania' : 'Sports & Citizenship'}
-        </span>
-      </span>
+      <LevanteLogo
+        variant="badge"
+        alt={settings.name}
+        class="h-11 w-auto drop-shadow-xs sm:h-13"
+      />
     </a>
 
-    <!-- Desktop Navigation -->
+    <!-- Desktop Navigation (Mint cut-paper stamp reveal on hover, Sun Yellow active tab) -->
     <nav
       aria-label="Main"
-      class="hidden lg:flex lg:items-center lg:gap-1 xl:gap-2"
+      class="hidden lg:flex lg:items-center lg:gap-1 xl:gap-1.5"
     >
       {
         navItems.map((item) => {
@@ -84,12 +60,11 @@ const isActive = (key: RouteKey) =>
               href={path(item.key, locale)}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'rounded-lg px-3 py-2 text-sm font-semibold transition-colors',
-                active
-                  ? 'bg-coral-50 text-coral-600'
-                  : 'text-ink hover:bg-surface-warm hover:text-coral-600',
+                'scrap-nav-link px-3.5 py-2 text-sm',
+                active && 'scrap-nav-link-active',
               ]}
             >
+              <span class="scrap-bg" aria-hidden="true" />
               {t(item.labelKey)}
             </a>
           );
@@ -97,42 +72,42 @@ const isActive = (key: RouteKey) =>
       }
     </nav>
 
-    <!-- Desktop Actions: Language Switcher + Donate CTA -->
-    <div class="hidden items-center gap-3 lg:flex">
+    <!-- Desktop Actions: Language Switcher + Sun Yellow Cut-Paper Donate CTA -->
+    <div class="hidden items-center gap-3.5 lg:flex">
       <LanguageSwitcher locale={locale} alternates={alternates} />
       <a
         href={path('donate', locale)}
-        class="bg-sun-400 text-ink hover:bg-sun-500 inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-extrabold shadow-xs transition-all hover:shadow-sm"
-      >
+        class="scrap-btn scrap-btn-sun px-5 py-2.5 text-sm"
+        ><span class="scrap-bg" aria-hidden="true"></span>
         <span aria-hidden="true">♥</span>
         <span>{t('nav.donate')}</span>
       </a>
     </div>
 
     <!-- Mobile Menu & Quick Actions -->
-    <div class="flex items-center gap-2 lg:hidden">
+    <div class="flex items-center gap-2.5 lg:hidden">
       <LanguageSwitcher locale={locale} alternates={alternates} />
       <a
         href={path('donate', locale)}
-        class="bg-sun-400 text-ink inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-extrabold shadow-xs"
-      >
+        class="scrap-btn scrap-btn-sun px-3.5 py-1.5 text-xs"
+        ><span class="scrap-bg" aria-hidden="true"></span>
         {t('nav.donate')}
       </a>
       <details class="group relative">
         <summary
-          class="border-ink/15 text-ink hover:bg-surface-warm flex cursor-pointer list-none items-center justify-center rounded-lg border p-2 [&::-webkit-details-marker]:hidden"
+          class="scrap-btn scrap-btn-paper flex list-none items-center justify-center p-2 [&::-webkit-details-marker]:hidden"
           aria-label={t('nav.menu')}
-        >
+          ><span class="scrap-bg" aria-hidden="true"></span>
           <svg
             class="h-5 w-5 group-open:hidden"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="2.5"
           >
             <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              stroke-linecap="square"
+              stroke-linejoin="miter"
               d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
           <svg
@@ -140,18 +115,19 @@ const isActive = (key: RouteKey) =>
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="2.5"
           >
             <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              stroke-linecap="square"
+              stroke-linejoin="miter"
               d="M6 18L18 6M6 6l12 12"></path>
           </svg>
         </summary>
         <div
-          class="border-ink/10 bg-surface absolute right-0 mt-2 w-64 origin-top-right rounded-2xl border p-3 shadow-xl"
+          class="scrap-card scrap-card-paper scrap-shape-2 absolute right-0 mt-3 w-64 origin-top-right p-4"
         >
-          <nav aria-label="Mobile" class="flex flex-col gap-1">
+          <span class="scrap-bg" aria-hidden="true"></span>
+          <nav aria-label="Mobile" class="flex flex-col gap-1.5">
             {
               navItems.map((item) => {
                 const active = isActive(item.key);
@@ -160,23 +136,24 @@ const isActive = (key: RouteKey) =>
                     href={path(item.key, locale)}
                     aria-current={active ? 'page' : undefined}
                     class:list={[
-                      'rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors',
+                      'px-3.5 py-2.5 text-sm font-extrabold transition-colors',
                       active
-                        ? 'bg-coral-50 text-coral-600'
-                        : 'text-ink hover:bg-surface-warm',
+                        ? 'scrap-tag scrap-tag-sun text-ink'
+                        : 'text-ink hover:bg-mint-100',
                     ]}
                   >
+                    <span class="scrap-bg" aria-hidden="true" />
                     {t(item.labelKey)}
                   </a>
                 );
               })
             }
-            <hr class="border-ink/10 my-1.5" />
+            <hr class="border-ink/15 my-1.5 border-t-2" />
             <a
               href={path('getInvolved', locale)}
-              class="text-ink-muted hover:bg-surface-warm hover:text-ink rounded-lg px-3 py-2 text-sm font-semibold"
+              class="text-coral-600 hover:bg-sun-100 px-3.5 py-2 text-sm font-extrabold"
             >
-              {t('nav.getInvolved')}
+              {t('nav.getInvolved')} →
             </a>
           </nav>
         </div>

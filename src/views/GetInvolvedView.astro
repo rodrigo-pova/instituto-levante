@@ -12,6 +12,29 @@ export interface Props {
 const { locale } = Astro.props;
 const pageEntry = await getPage('getInvolved', locale);
 const data = pageEntry.data;
+
+const cardThemes = [
+  {
+    card: 'scrap-card-sun scrap-shape-1',
+    btn: 'scrap-btn-coral',
+    isDark: false,
+  },
+  {
+    card: 'scrap-card-mint scrap-shape-2',
+    btn: 'scrap-btn-ink',
+    isDark: false,
+  },
+  {
+    card: 'scrap-card-lilac scrap-shape-3',
+    btn: 'scrap-btn-ink',
+    isDark: false,
+  },
+  {
+    card: 'scrap-card-coral scrap-shape-4',
+    btn: 'scrap-btn-sun',
+    isDark: true,
+  },
+];
 ---
 
 <BaseLayout
@@ -23,33 +46,45 @@ const data = pageEntry.data;
   <Hero title={data.title} subtitle={data.intro} variant="coral" />
 
   <Section bg="white">
-    <div class="grid gap-6 md:grid-cols-2">
+    <div class="grid gap-8 md:grid-cols-2">
       {
         data.ways.map((way, idx) => {
-          const accents = [
-            'border-t-coral-500',
-            'border-t-mint-400',
-            'border-t-sun-400',
-            'border-t-lilac-400',
-          ];
+          const theme = cardThemes[idx % cardThemes.length];
           return (
             <article
               class:list={[
-                'border-ink/10 bg-surface flex flex-col justify-between rounded-3xl border border-t-4 p-7 shadow-xs',
-                accents[idx % accents.length],
+                'scrap-card scrap-card-interactive flex flex-col justify-between p-7 sm:p-8',
+                theme.card,
               ]}
             >
+              <span class="scrap-bg" aria-hidden="true" />
               <div>
-                <h2 class="text-ink text-xl font-extrabold">{way.title}</h2>
-                <p class="text-ink-muted mt-3 text-sm leading-relaxed sm:text-base">
+                <h2
+                  class:list={[
+                    'text-xl font-black sm:text-2xl',
+                    theme.isDark ? 'text-white' : 'text-ink',
+                  ]}
+                >
+                  {way.title}
+                </h2>
+                <p
+                  class:list={[
+                    'mt-3 text-sm leading-relaxed font-semibold sm:text-base',
+                    theme.isDark ? 'text-white/95' : 'text-ink/90',
+                  ]}
+                >
                   {way.description}
                 </p>
               </div>
-              <div class="mt-6 pt-4">
+              <div class="mt-7 pt-2">
                 <a
                   href={way.cta.href}
-                  class="bg-coral-600 hover:bg-coral-700 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-extrabold text-white transition-colors"
+                  class:list={[
+                    'scrap-btn px-6 py-3 text-xs sm:text-sm',
+                    theme.btn,
+                  ]}
                 >
+                  <span class="scrap-bg" aria-hidden="true" />
                   <span>{way.cta.label}</span>
                   <span aria-hidden="true">→</span>
                 </a>

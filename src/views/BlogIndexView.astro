@@ -30,7 +30,7 @@ const posts = await getPosts(locale);
     {
       posts.length > 0 ? (
         <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post) => (
+          {posts.map((post, idx) => (
             <PostCard
               locale={locale}
               slug={post.slug}
@@ -40,6 +40,7 @@ const posts = await getPosts(locale);
               cover={post.data.cover}
               coverAlt={post.data.coverAlt}
               author={post.data.author}
+              index={idx}
             />
           ))}
         </div>

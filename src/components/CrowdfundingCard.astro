@@ -14,26 +14,29 @@ const platform = settings.crowdfundingPlatform?.trim();
 
 {
   url && (
-    <div class="border-ink/10 bg-sun-50 flex flex-col justify-between rounded-3xl border p-6 shadow-xs sm:p-8">
+    <div class="scrap-card scrap-card-sun scrap-shape-2 flex flex-col justify-between p-6 sm:p-8">
+      <span class="scrap-bg" aria-hidden="true" />
       <div>
         {platform && (
-          <span class="bg-sun-400 text-ink inline-block rounded-full px-3 py-1 text-xs font-extrabold tracking-wide uppercase">
+          <span class="scrap-tag scrap-tag-ink px-3.5 py-1 text-xs">
+            <span class="scrap-bg" aria-hidden="true" />
             {platform}
           </span>
         )}
-        <h3 class="text-ink mt-3 text-xl font-extrabold sm:text-2xl">
-          {title}
-        </h3>
-        <p class="text-ink-muted mt-2.5 text-sm leading-relaxed">{body}</p>
+        <h3 class="text-ink mt-4 text-xl font-black sm:text-2xl">{title}</h3>
+        <p class="text-ink/90 mt-2.5 text-sm leading-relaxed font-semibold">
+          {body}
+        </p>
       </div>
-      <div class="mt-6">
+      <div class="mt-7">
         <a
           href={url}
           target="_blank"
           rel="noopener noreferrer"
           data-track="donate-crowdfunding"
-          class="bg-sun-400 text-ink hover:bg-sun-500 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-extrabold shadow-2xs transition-colors"
+          class="scrap-btn scrap-btn-ink px-6 py-3 text-sm"
         >
+          <span class="scrap-bg" aria-hidden="true" />
           <span>{buttonLabel}</span>
           <span aria-hidden="true">↗</span>
         </a>

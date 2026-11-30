@@ -33,14 +33,20 @@ function getInitials(name: string): string {
 }
 
 const avatarPalette = [
-  'bg-coral-500 text-white',
-  'bg-mint-400 text-ink',
-  'bg-sun-400 text-ink',
-  'bg-lilac-400 text-ink',
+  '--stamp-bg: var(--color-coral-600); color: #ffffff;',
+  '--stamp-bg: var(--color-ink); color: #ffffff;',
+  '--stamp-bg: var(--color-mint-800); color: #ffffff;',
+  '--stamp-bg: var(--color-lilac-800); color: #ffffff;',
+];
+
+const regularCardThemes = [
+  'scrap-card-mint scrap-shape-1',
+  'scrap-card-lilac scrap-shape-2',
+  'scrap-card-paper scrap-shape-3',
 ];
 ---
 
-<div class="space-y-14">
+<div class="space-y-16">
   {
     groupOrder.map((groupKey) => {
       const groupMembers = members
@@ -51,52 +57,57 @@ const avatarPalette = [
 
       return (
         <section aria-labelledby={`group-${groupKey}`}>
-          <div class="border-ink/10 mb-6 flex items-center gap-3 border-b pb-3">
+          <div class="mb-8 flex items-center gap-3.5">
             <h2
               id={`group-${groupKey}`}
-              class="text-ink text-xl font-extrabold tracking-tight sm:text-2xl"
+              class="text-coral-600 scrap-underline text-xl font-black tracking-tight sm:text-2xl"
             >
               {groups[groupKey]}
             </h2>
-            <span class="bg-surface-warm text-ink-muted rounded-full px-2.5 py-0.5 text-xs font-bold">
+            <span class="scrap-tag scrap-tag-sun px-3 py-0.5 text-xs">
+              <span class="scrap-bg" aria-hidden="true" />
               {groupMembers.length}
             </span>
           </div>
 
-          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {groupMembers.map((member, idx) => {
               const hasPhoto = Boolean(
                 member.photo && member.photo.trim() !== '',
               );
-              const avatarColors = avatarPalette[idx % avatarPalette.length];
+              const avatarStyle = avatarPalette[idx % avatarPalette.length];
+              const cardTheme = member.isAlumni
+                ? 'scrap-card-sun scrap-shape-2'
+                : regularCardThemes[idx % regularCardThemes.length];
 
               return (
                 <article
                   class:list={[
-                    'bg-surface flex flex-col justify-between rounded-2xl p-6 shadow-xs transition-all',
-                    member.isAlumni
-                      ? 'border-sun-400 ring-sun-100 border-2 ring-4'
-                      : 'border-ink/10 border',
+                    'scrap-card scrap-card-interactive flex flex-col justify-between p-6 sm:p-7',
+                    cardTheme,
                   ]}
                 >
+                  <span class="scrap-bg" aria-hidden="true" />
                   <div>
                     <div class="flex items-start gap-4">
                       {hasPhoto ? (
-                        <img
-                          src={member.photo}
-                          alt={member.photoAlt || member.name}
-                          width="80"
-                          height="80"
-                          loading="lazy"
-                          decoding="async"
-                          class="border-ink/10 h-16 w-16 shrink-0 rounded-2xl border object-cover"
-                        />
+                        <div class="scrap-photo scrap-photo-coral shrink-0">
+                          <span class="scrap-photo-bg" aria-hidden="true" />
+                          <img
+                            src={member.photo}
+                            alt={member.photoAlt || member.name}
+                            width="80"
+                            height="80"
+                            loading="lazy"
+                            decoding="async"
+                            style="clip-path: var(--poly-photo-1);"
+                            class="h-18 w-18 object-cover"
+                          />
+                        </div>
                       ) : (
                         <div
-                          class:list={[
-                            'flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-lg font-extrabold shadow-2xs',
-                            avatarColors,
-                          ]}
+                          class="scrap-stamp h-16 w-16 shrink-0 text-lg font-black"
+                          style={avatarStyle}
                           aria-hidden="true"
                         >
                           {getInitials(member.name)}
@@ -105,24 +116,25 @@ const avatarPalette = [
 
                       <div class="min-w-0 flex-1">
                         {member.isAlumni && (
-                          <span class="bg-sun-400 text-ink mb-1.5 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold">
+                          <span class="scrap-tag scrap-tag-ink mb-2 px-3 py-0.5 text-[11px]">
+                            <span class="scrap-bg" aria-hidden="true" />
                             <span aria-hidden="true">★</span>
                             <span>
                               {member.alumniNote || t('team.alumniBadge')}
                             </span>
                           </span>
                         )}
-                        <h3 class="text-ink text-lg font-extrabold">
+                        <h3 class="text-ink text-lg font-black">
                           {member.name}
                         </h3>
-                        <p class="text-mint-700 text-xs font-bold">
+                        <p class="text-ink/85 mt-0.5 text-xs font-extrabold tracking-wide uppercase">
                           {member.role}
                         </p>
                       </div>
                     </div>
 
                     {member.bio && (
-                      <p class="text-ink-muted mt-4 text-sm leading-relaxed">
+                      <p class="text-ink/90 mt-4 text-sm leading-relaxed font-medium">
                         {member.bio}
                       </p>
                     )}

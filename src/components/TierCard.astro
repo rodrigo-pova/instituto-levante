@@ -11,7 +11,14 @@ export interface Props {
   highlighted?: boolean;
 }
 
-const { locale, name, price, benefits, highlighted = false } = Astro.props;
+const {
+  locale,
+  tierKey,
+  name,
+  price,
+  benefits,
+  highlighted = false,
+} = Astro.props;
 
 const hasPrice = Boolean(price && price.trim() !== '');
 const fallbackPriceLabel =
@@ -20,23 +27,58 @@ const fallbackPriceLabel =
     : 'Custom investment — contact us';
 const ctaLabel =
   locale === 'pt-br' ? 'Solicitar esta cota' : 'Inquire about this tier';
+
+const tierThemeMap: Record<
+  TierKey,
+  { card: string; btn: string; checkStyle: string; isDark: boolean }
+> = {
+  mantenedor: {
+    card: 'scrap-card-coral scrap-shape-1',
+    btn: 'scrap-btn-sun',
+    checkStyle: '--stamp-bg: var(--color-sun-400); color: var(--color-ink);',
+    isDark: true,
+  },
+  ouro: {
+    card: 'scrap-card-sun scrap-shape-2',
+    btn: 'scrap-btn-coral',
+    checkStyle: '--stamp-bg: var(--color-coral-600); color: #ffffff;',
+    isDark: false,
+  },
+  prata: {
+    card: 'scrap-card-mint scrap-shape-3',
+    btn: 'scrap-btn-ink',
+    checkStyle: '--stamp-bg: #ffffff; color: var(--color-mint-800);',
+    isDark: false,
+  },
+  apoiador: {
+    card: 'scrap-card-lilac scrap-shape-4',
+    btn: 'scrap-btn-paper',
+    checkStyle: '--stamp-bg: #ffffff; color: var(--color-lilac-800);',
+    isDark: false,
+  },
+};
+
+const theme = highlighted ? tierThemeMap.mantenedor : tierThemeMap[tierKey];
 ---
 
 <article
   class:list={[
-    'flex flex-col justify-between rounded-3xl p-6 transition-all sm:p-7',
-    highlighted
-      ? 'border-coral-500 bg-surface ring-coral-50 border-2 shadow-lg ring-4'
-      : 'border-ink/10 bg-surface border shadow-xs',
+    'scrap-card scrap-card-interactive flex flex-col justify-between p-6 sm:p-7',
+    theme.card,
   ]}
 >
+  <span class="scrap-bg" aria-hidden="true"></span>
   <div>
-    <div class="flex items-center justify-between gap-2">
-      <h3 class="text-ink text-xl font-extrabold">{name}</h3>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <span class="scrap-tag scrap-tag-paper px-3.5 py-1 text-xs"
+        ><span class="scrap-bg" aria-hidden="true"></span>
+        {name}
+      </span>
       {
         highlighted && (
-          <span class="bg-sun-400 text-ink rounded-full px-3 py-0.5 text-[11px] font-extrabold tracking-wide uppercase">
-            {locale === 'pt-br' ? 'Mais Procurada' : 'Most Popular'}
+          <span class="scrap-tag scrap-tag-sun px-3 py-0.5 text-[11px]">
+            <span class="scrap-bg" aria-hidden="true" />
+            {locale === 'pt-br' ? 'Destaque' : 'Featured'}
           </span>
         )
       }
@@ -44,19 +86,30 @@ const ctaLabel =
 
     <p
       class:list={[
-        'mt-3 text-sm font-bold',
-        hasPrice ? 'text-ink text-2xl' : 'text-mint-700',
+        'mt-4 font-black',
+        hasPrice
+          ? 'scrap-underline text-2xl'
+          : 'text-sm tracking-wide uppercase',
+        theme.isDark ? 'text-white' : 'text-ink',
       ]}
     >
       {hasPrice ? price : fallbackPriceLabel}
     </p>
 
-    <ul class="border-ink/10 text-ink/90 mt-6 space-y-3 border-t pt-5 text-sm">
+    <ul
+      class:list={[
+        'mt-6 space-y-3 border-t-2 pt-5 text-sm font-semibold',
+        theme.isDark
+          ? 'border-white/25 text-white/95'
+          : 'border-ink/15 text-ink/95',
+      ]}
+    >
       {
         benefits.map((benefit) => (
           <li class="flex items-start gap-2.5">
             <span
-              class="bg-mint-400/30 text-mint-800 mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-extrabold"
+              class="scrap-stamp mt-0.5 h-5 w-5 shrink-0 text-[11px] font-black"
+              style={theme.checkStyle}
               aria-hidden="true"
             >
               ✓
@@ -71,14 +124,10 @@ const ctaLabel =
   <div class="mt-8 pt-4">
     <a
       href="#formulario-parceria"
-      class:list={[
-        'block w-full rounded-full py-3 text-center text-sm font-extrabold transition-colors',
-        highlighted
-          ? 'bg-coral-600 hover:bg-coral-700 text-white'
-          : 'bg-surface-warm text-ink border-ink/15 hover:bg-mint-400 hover:border-mint-400 border',
-      ]}
-    >
-      {ctaLabel}
+      class:list={['scrap-btn w-full py-3 text-center text-sm', theme.btn]}
+      ><span class="scrap-bg" aria-hidden="true"></span>
+      <span>{ctaLabel}</span>
+      <span aria-hidden="true">→</span>
     </a>
   </div>
 </article>

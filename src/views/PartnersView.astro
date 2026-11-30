@@ -19,6 +19,13 @@ const data = pageEntry.data;
 const organizations = (await getOrganizations({ activeOnly: true })).map(
   (o) => o.data,
 );
+
+const whyThemes = [
+  'scrap-card-sun scrap-shape-1',
+  'scrap-card-mint scrap-shape-2',
+  'scrap-card-lilac scrap-shape-3',
+  'scrap-card-coral scrap-shape-4',
+];
 ---
 
 <BaseLayout
@@ -27,7 +34,7 @@ const organizations = (await getOrganizations({ activeOnly: true })).map(
   description={data.hero.subtitle}
   routeKey="partners"
 >
-  <!-- 1. Hero with Media Kit PDF download -->
+  <!-- 1. Hero with Media Kit PDF download + sparse perspective volleyball net accent (Slide 8) -->
   <Hero
     badge={data.hero.badge}
     title={data.hero.title}
@@ -42,6 +49,7 @@ const organizations = (await getOrganizations({ activeOnly: true })).map(
         }
       : undefined}
     variant="coral"
+    showNetAccent={true}
   />
 
   <!-- 2. Why Partner / Sponsor -->
@@ -50,24 +58,29 @@ const organizations = (await getOrganizations({ activeOnly: true })).map(
     intro={data.whyPartner.intro}
     bg="white"
   >
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
       {
         data.whyPartner.items.map((item, idx) => {
-          const accents = [
-            'border-t-coral-500',
-            'border-t-mint-400',
-            'border-t-sun-400',
-            'border-t-lilac-400',
-          ];
+          const isCoral = idx % 4 === 3;
           return (
             <div
-              class:list={[
-                'border-ink/10 bg-surface-warm rounded-2xl border border-t-4 p-6 shadow-2xs',
-                accents[idx % accents.length],
-              ]}
+              class:list={['scrap-card p-6', whyThemes[idx % whyThemes.length]]}
             >
-              <h3 class="text-ink text-lg font-extrabold">{item.title}</h3>
-              <p class="text-ink-muted mt-2.5 text-sm leading-relaxed">
+              <span class="scrap-bg" aria-hidden="true" />
+              <h3
+                class:list={[
+                  'text-lg font-black',
+                  isCoral ? 'text-white' : 'text-ink',
+                ]}
+              >
+                {item.title}
+              </h3>
+              <p
+                class:list={[
+                  'mt-2.5 text-sm leading-relaxed font-semibold',
+                  isCoral ? 'text-white/95' : 'text-ink/90',
+                ]}
+              >
                 {item.body}
               </p>
             </div>
@@ -78,7 +91,7 @@ const organizations = (await getOrganizations({ activeOnly: true })).map(
   </Section>
 
   <!-- 3. Flagship Mechanism: Lei de Incentivo ao Esporte (PT) / International Grants & Tax Incentives (EN) -->
-  <Section bg="white" class="py-6 sm:py-10">
+  <Section bg="white" class="py-8 sm:py-12">
     <IncentiveHighlight
       badge={data.incentiveFocus.badge}
       title={data.incentiveFocus.title}
@@ -96,7 +109,7 @@ const organizations = (await getOrganizations({ activeOnly: true })).map(
       : 'Partnership levels for your organization'}
     bg="warm"
   >
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
       {
         data.tiers.map((tier) => (
           <TierCard
@@ -135,16 +148,17 @@ const organizations = (await getOrganizations({ activeOnly: true })).map(
   <!-- 6. Testimonials -->
   {
     data.testimonials && data.testimonials.length > 0 && (
-      <Section bg="lilac">
+      <Section bg="coral">
         <div class="mx-auto max-w-3xl space-y-6">
           {data.testimonials.map((tItem) => (
-            <blockquote class="border-lilac-400/40 bg-surface rounded-3xl border p-8 text-center shadow-xs">
-              <p class="text-ink text-lg leading-relaxed font-semibold italic">
+            <blockquote class="scrap-card scrap-card-lilac scrap-shape-2 p-8 text-center sm:p-10">
+              <span class="scrap-bg" aria-hidden="true" />
+              <p class="text-ink text-lg leading-relaxed font-bold italic">
                 “{tItem.quote}”
               </p>
-              <footer class="mt-4">
-                <p class="text-ink text-sm font-extrabold">{tItem.author}</p>
-                <p class="text-lilac-800 text-xs font-semibold">
+              <footer class="mt-5">
+                <p class="text-ink text-sm font-black">{tItem.author}</p>
+                <p class="text-ink/85 text-xs font-extrabold tracking-wide uppercase">
                   {[tItem.role, tItem.company].filter(Boolean).join(' • ')}
                 </p>
               </footer>
