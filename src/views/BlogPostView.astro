@@ -32,17 +32,18 @@ const availableLocales: Locale[] = translatedPost ? ['pt-br', 'en'] : [locale];
   image={post.data.cover}
 >
   <article>
-    <header
-      class="bg-coral-500 relative overflow-hidden py-12 text-white sm:py-16"
-    >
-      <div
-        aria-hidden="true"
-        class="scrap-torn-edge pointer-events-none absolute -right-6 -bottom-6 h-24 w-44"
-      >
-        <div
-          class="bg-sun-400 h-full w-full"
-          style="clip-path: polygon(16% 14%, 100% 0%, 100% 100%, 0% 100%);"
-        >
+    <header class="relative z-10 overflow-x-clip py-12 text-white sm:py-16">
+      <div aria-hidden="true" class="scrap-hero-bg">
+        <div class="scrap-hero-bg-inner">
+          <div
+            class="scrap-torn-edge pointer-events-none absolute -right-6 -bottom-6 h-24 w-44"
+          >
+            <div
+              class="bg-sun-400 h-full w-full"
+              style="clip-path: polygon(16% 14%, 100% 0%, 100% 100%, 0% 100%);"
+            >
+            </div>
+          </div>
         </div>
       </div>
 

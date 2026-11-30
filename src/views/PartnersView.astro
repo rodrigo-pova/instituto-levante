@@ -63,7 +63,7 @@ const whyThemes = [
   <Section
     title={data.whyPartner.title}
     intro={data.whyPartner.intro}
-    bg="white"
+    bg="warm"
   >
     <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
       {
@@ -91,7 +91,7 @@ const whyThemes = [
   </Section>
 
   <!-- 3. Flagship Mechanism: Lei de Incentivo ao Esporte (PT) / International Grants & Tax Incentives (EN) -->
-  <Section bg="white" class="py-8 sm:py-12">
+  <Section bg="white">
     <IncentiveHighlight
       locale={locale}
       badge={data.incentiveFocus.badge}
@@ -218,7 +218,9 @@ const whyThemes = [
   }
 
   <!-- 7. Corporate & Institutional Lead Form -->
-  <Section bg="warm">
+  <Section
+    bg={data.testimonials && data.testimonials.length > 0 ? 'white' : 'warm'}
+  >
     <div class="mx-auto max-w-4xl">
       <PartnershipForm
         locale={locale}

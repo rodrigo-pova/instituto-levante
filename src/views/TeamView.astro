@@ -77,7 +77,7 @@ const breakdownThemes = [
 
   {
     data.alumniSpotlight && data.alumniSpotlight.enabled && (
-      <Section bg="white" class="pb-4">
+      <Section bg="white">
         <AlumniSpotlight
           badge={data.alumniSpotlight.badge}
           title={data.alumniSpotlight.title}
@@ -90,7 +90,7 @@ const breakdownThemes = [
     )
   }
 
-  <Section bg="white">
+  <Section bg="warm">
     <TeamGrid locale={locale} groups={data.groups} members={data.members} />
   </Section>
 </BaseLayout>

@@ -29,10 +29,11 @@
   --color-lilac-800: #583161;
 
   /* Neutrals for Legibility & Scrapbook Craft Paper Canvas */
-  --color-ink: #1e2428; /* Deep charcoal body text (14.1:1 on craft paper, 15.7:1 on white) */
-  --color-ink-muted: #4b5563; /* Secondary text (6.8:1 on craft paper) */
+  --color-ink: #1e2428; /* Deep charcoal body text (13.3:1+ on craft paper, 15.7:1 on white) */
+  --color-ink-muted: #4b5563; /* Secondary text (6.5:1+ on craft paper) */
   --color-surface: #ffffff; /* Pure white cut-paper cards */
-  --color-surface-warm: #f5efe4; /* Warm craft paper page canvas so white cards pop cleanly */
+  --color-surface-ivory: #faf6ef; /* Soft ivory paper for alternating light sections */
+  --color-surface-warm: #eee6d6; /* Warm kraft paper canvas so white cards & ivory sections pop cleanly */
 }
 
 :root {
@@ -111,10 +112,11 @@
 
   .scrap-header-bg {
     position: absolute;
-    inset: -4px 0 -10px 0;
+    inset: -6px -6px -12px -6px;
     z-index: -1;
     pointer-events: none;
-    filter: url(#torn-edge) drop-shadow(0 6px 10px rgba(30, 36, 40, 0.24));
+    filter: url(#torn-edge) drop-shadow(0 3px 7px rgba(30, 36, 40, 0.12));
+    will-change: filter;
   }
 
   .scrap-header-bg::before {
@@ -125,12 +127,62 @@
     clip-path: polygon(
       0% 0%,
       100% 0%,
-      100% 88%,
-      84% 96%,
-      66% 89%,
-      44% 97%,
-      22% 90%,
-      0% 95%
+      100% calc(100% - 10px),
+      84% calc(100% - 3px),
+      66% calc(100% - 9px),
+      44% calc(100% - 2px),
+      22% calc(100% - 8px),
+      0% calc(100% - 4px)
+    );
+  }
+
+  /* Coral Hero Sheet with Subtle Organic Torn Bottom Edge */
+  .scrap-hero-bg {
+    position: absolute;
+    inset: -4px -6px -6px -6px;
+    z-index: -1;
+    pointer-events: none;
+    filter: url(#torn-edge) drop-shadow(0 4px 10px rgba(30, 36, 40, 0.09));
+  }
+
+  .scrap-hero-bg-inner {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background-color: var(--color-coral-500);
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      100% calc(100% - 4px),
+      74% calc(100% - 2px),
+      46% calc(100% - 5px),
+      21% calc(100% - 2.5px),
+      0% calc(100% - 4.5px)
+    );
+  }
+
+  /* Closing Coral Callout Sheet with Subtle Organic Torn Top Edge */
+  .scrap-band-bg {
+    position: absolute;
+    inset: -6px -6px 0 -6px;
+    z-index: -1;
+    pointer-events: none;
+    filter: url(#torn-edge) drop-shadow(0 -3px 10px rgba(30, 36, 40, 0.08));
+  }
+
+  .scrap-band-bg-inner {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background-color: var(--color-coral-500);
+    clip-path: polygon(
+      0% 4px,
+      26% 2px,
+      54% 5px,
+      79% 2.5px,
+      100% 4.5px,
+      100% 100%,
+      0% 100%
     );
   }
 
@@ -605,6 +657,11 @@
     border-color: var(--color-coral-600);
     box-shadow: 4px 4px 0 0 var(--color-mint-400);
     outline: none;
+  }
+
+  /* Subtle paper-sheet seam between consecutive sections */
+  .scrap-section + .scrap-section {
+    border-top: 1px solid rgba(30, 36, 40, 0.07);
   }
 
   /* --- 9. Torn Edge Helpers --- */

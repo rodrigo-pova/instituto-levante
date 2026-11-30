@@ -144,7 +144,14 @@ const orgShapes = [
   <!-- 6. Sponsors & Partners Band -->
   {
     allOrgs.length > 0 && (
-      <Section title={data.sponsorBand.title} bg="warm">
+      <Section
+        title={data.sponsorBand.title}
+        bg={
+          data.communityGallery && data.communityGallery.photos.length > 0
+            ? 'white'
+            : 'warm'
+        }
+      >
         <div class="flex flex-wrap items-center justify-center gap-6">
           {allOrgs.map((org, idx) => (
             <div
@@ -183,16 +190,19 @@ const orgShapes = [
     )
   }
 
-  <!-- 7. Donate Callout Band (Slide 10 homage: Solid Coral + Rising Sun Yellow torn dome) -->
+  <!-- 7. Donate Callout Band (Slide 10 homage: Torn Coral Sheet + Rising Sun Yellow torn dome) -->
   <section
-    class="bg-coral-500 relative overflow-hidden pt-16 pb-20 text-white sm:pt-20 sm:pb-24"
+    class="relative z-10 overflow-x-clip pt-16 pb-20 text-white sm:pt-20 sm:pb-24"
   >
-    <!-- Rising Sun Yellow torn-edge true circle arch behind the CTA (Slide 10 homage) -->
-    <div
-      aria-hidden="true"
-      class="scrap-torn-edge pointer-events-none absolute -bottom-[23.5rem] left-1/2 h-[32rem] w-[32rem] -translate-x-1/2 sm:-bottom-[36.5rem] sm:h-[46rem] sm:w-[46rem]"
-    >
-      <div class="bg-sun-400 h-full w-full rounded-full"></div>
+    <div aria-hidden="true" class="scrap-band-bg">
+      <div class="scrap-band-bg-inner">
+        <!-- Rising Sun Yellow torn-edge true circle arch behind the CTA (Slide 10 homage) -->
+        <div
+          class="scrap-torn-edge pointer-events-none absolute -bottom-[23.5rem] left-1/2 h-[32rem] w-[32rem] -translate-x-1/2 sm:-bottom-[36.5rem] sm:h-[46rem] sm:w-[46rem]"
+        >
+          <div class="bg-sun-400 h-full w-full rounded-full"></div>
+        </div>
+      </div>
     </div>
 
     <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">

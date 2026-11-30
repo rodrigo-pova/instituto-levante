@@ -17,10 +17,10 @@ const {
   class: className = '',
 } = Astro.props;
 
-/* Unified Warm Craft Paper canvas (#F5EFE4) for all light sections so pure white
-   cut-paper cards (#FFFFFF) always pop cleanly with visible torn edges. */
+/* Alternating Soft Ivory (#FAF6EF) and Warm Kraft (#EEE6D6) paper tones so
+   consecutive sections have clear boundaries while pure white cards (#FFFFFF) pop. */
 const bgClassMap: Record<NonNullable<Props['bg']>, string> = {
-  white: 'bg-surface-warm text-ink',
+  white: 'bg-surface-ivory text-ink',
   warm: 'bg-surface-warm text-ink',
   mint: 'bg-mint-50 text-ink',
   lilac: 'bg-lilac-50 text-ink',
@@ -33,7 +33,11 @@ const isDark = bg === 'coral' || bg === 'ink';
 
 <section
   id={id}
-  class:list={['relative py-14 sm:py-20', bgClassMap[bg], className]}
+  class:list={[
+    'scrap-section relative py-14 sm:py-20',
+    bgClassMap[bg],
+    className,
+  ]}
 >
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     {

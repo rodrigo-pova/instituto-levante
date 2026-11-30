@@ -76,9 +76,9 @@ const alternates: AlternateLink[] =
         <filter
           id="torn-edge"
           x="-8%"
-          y="-8%"
+          y="-15%"
           width="116%"
-          height="116%"
+          height="135%"
           color-interpolation-filters="sRGB"
         >
           <feTurbulence
@@ -127,7 +127,10 @@ const alternates: AlternateLink[] =
 
     <Header locale={locale} routeKey={routeKey} alternates={alternates} />
 
-    <main id="content" class="flex-1">
+    <main
+      id="content"
+      class="flex flex-1 flex-col [&>.scrap-section:last-child]:flex-1"
+    >
       <slot />
     </main>
 
