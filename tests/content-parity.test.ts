@@ -10,7 +10,16 @@ const orgsDir = resolve(rootDir, 'src/content/organizations');
 const configPath = resolve(rootDir, 'public/admin/config.yml');
 
 const validGroups = ['founder', 'teacher', 'tutor', 'staff'] as const;
-const validTiers = ['mantenedor', 'ouro', 'prata', 'apoiador'] as const;
+const validTiers = [
+  'cota_01',
+  'cota_02',
+  'cota_03',
+  'verba_direta',
+  'mantenedor',
+  'ouro',
+  'prata',
+  'apoiador',
+] as const;
 const validCategories = [
   'sponsor',
   'institutional_partner',
@@ -70,8 +79,11 @@ describe('Content Parity & Schema Integrity', () => {
   });
 
   it('validates organizations category and tiers', () => {
-    const orgFiles = readdirSync(orgsDir).filter((f) => f.endsWith('.yaml'));
-    expect(orgFiles.length).toBeGreaterThan(0);
+    const orgFiles = readdirSync(orgsDir)
+      .filter((f) => f.endsWith('.yaml'))
+      .sort();
+    expect(orgFiles).toContain('refitti.yaml');
+    expect(orgFiles).toContain('exemplo-parceiro.yaml');
 
     for (const file of orgFiles) {
       const org = yaml.parse(readFileSync(resolve(orgsDir, file), 'utf-8'));

@@ -1,20 +1,31 @@
 {
   "name": "Instituto Levante",
-  "email": "contato@institutolevante.org.br",
-  "partnershipsEmail": "parcerias@institutolevante.org.br",
-  "phone": "+55 (21) 99999-9999",
-  "address": "Praia de Ipanema, Posto 8 / 9 — Rio de Janeiro, RJ",
-  "classSchedule": "Terças e quintas-feiras, das 8h às 10h e das 15h às 17h",
-  "cnpj": "00.000.000/0001-00",
+  "email": "contato.institutolevante@gmail.com",
+  "partnershipsEmail": "contato.institutolevante@gmail.com",
+  "phone": "",
+  "address": "Praia do Leblon — Av. Delfim Moreira, 12, Leblon, Rio de Janeiro, RJ (e Comunidade dos Guararapes, Cosme Velho)",
+  "classSchedule": "Leblon: ter e qui, 17h30–19h30 (Alto Rendimento: seg, ter, qui e sex) • Guararapes: seg e qua, 16h40–18h",
+  "locations": [
+    {
+      "name": "Núcleo Praia do Leblon",
+      "address": "Av. Delfim Moreira, 12 — Leblon, Rio de Janeiro, RJ, 22441-000",
+      "schedule": "Aulas regulares (6 a 17 anos): terças e quintas, 17h30 às 19h30",
+      "notes": "Turma específica de Alto Rendimento: segundas, terças, quintas e sextas"
+    },
+    {
+      "name": "Núcleo Comunidade dos Guararapes",
+      "address": "Comunidade dos Guararapes — Cosme Velho, Rio de Janeiro, RJ",
+      "schedule": "Segundas e quartas-feiras, 16h40 às 18h"
+    }
+  ],
+  "cnpj": "42.494.296/0001-94",
   "socials": {
-    "instagram": "https://instagram.com/institutolevante",
-    "linkedin": "https://linkedin.com/company/instituto-levante",
-    "youtube": "https://youtube.com/@institutolevante"
+    "instagram": "https://www.instagram.com/institutolevante/"
   },
   "crowdfundingUrl": "",
   "crowdfundingPlatform": "Vakinha",
-  "pixKey": "contato@institutolevante.org.br",
-  "pixKeyType": "email",
+  "pixKey": "42494296000194",
+  "pixKeyType": "cnpj",
   "pixReceiverName": "INSTITUTO LEVANTE",
   "pixCity": "RIO DE JANEIRO",
   "pixQrImage": ""

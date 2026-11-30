@@ -14,6 +14,13 @@ export interface Props {
 const { locale } = Astro.props;
 const pageEntry = await getPage('team', locale);
 const data = pageEntry.data;
+
+const breakdownThemes = [
+  'scrap-card-sun scrap-shape-1 text-ink',
+  'scrap-card-mint scrap-shape-2 text-ink',
+  'scrap-card-lilac scrap-shape-3 text-ink',
+  'scrap-card-coral scrap-shape-4 text-white',
+];
 ---
 
 <BaseLayout
@@ -23,6 +30,49 @@ const data = pageEntry.data;
   routeKey="team"
 >
   <Hero title={data.title} subtitle={data.intro} variant="coral" />
+
+  {
+    data.breakdown && data.breakdown.items.length > 0 && (
+      <Section
+        tag={data.breakdown.badge}
+        title={data.breakdown.title}
+        intro={data.breakdown.subtitle}
+        bg="warm"
+      >
+        <div class="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-7">
+          {data.breakdown.items.map((item, idx) => {
+            const isCoral = idx % 4 === 3;
+            return (
+              <div
+                class:list={[
+                  'scrap-card flex flex-col items-center justify-center p-5 text-center',
+                  breakdownThemes[idx % breakdownThemes.length],
+                ]}
+              >
+                <span class="scrap-bg" aria-hidden="true" />
+                <span
+                  class:list={[
+                    'text-3xl font-black tracking-tight sm:text-4xl',
+                    isCoral ? 'text-white' : 'text-ink',
+                  ]}
+                >
+                  {item.count}
+                </span>
+                <span
+                  class:list={[
+                    'mt-2 text-xs leading-snug font-extrabold',
+                    isCoral ? 'text-white/95' : 'text-ink/90',
+                  ]}
+                >
+                  {item.label}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </Section>
+    )
+  }
 
   {
     data.alumniSpotlight && data.alumniSpotlight.enabled && (

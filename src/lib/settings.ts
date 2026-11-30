@@ -2,13 +2,21 @@ import rawSettings from '../data/settings.json';
 import { z } from 'astro/zod';
 import { cleanAscii, normalizePixKey } from './pix';
 
+export const locationSchema = z.object({
+  name: z.string(),
+  address: z.string(),
+  schedule: z.string(),
+  notes: z.string().optional(),
+});
+
 export const settingsSchema = z.object({
   name: z.string(),
   email: z.string().email(),
   partnershipsEmail: z.string().email(),
-  phone: z.string(),
+  phone: z.string().optional(),
   address: z.string(),
   classSchedule: z.string(),
+  locations: z.array(locationSchema).default([]),
   cnpj: z.string(),
   socials: z.object({
     instagram: z.string().url().optional(),

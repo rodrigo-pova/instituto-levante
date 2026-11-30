@@ -1,24 +1,24 @@
-title: 'Get Involved with Instituto Levante'
-intro: 'There are countless ways to join our mission — from volunteer coaching to book drives and cultural event partnerships.'
+title: 'Get Involved'
+intro: 'Instituto Levante is built hand in hand with families, volunteers, readers, artists, and partners. Discover how you can join our activities in Rio de Janeiro.'
 
 ways:
-  - title: 'Athletic & Educational Volunteering'
-    description: 'Are you a student or professional in Physical Education, Pedagogy, Nutrition, or Social Work? Lend your skills to our beach training sessions and reading circles.'
+  - title: 'Enroll Children & Youth (Ages 6–17)'
+    description: 'All classes are 100% free and take place at Leblon Beach (Tue & Thu, 5:30 PM – 7:30 PM) and Comunidade dos Guararapes (Mon & Wed, 4:40 PM – 6:00 PM). We welcome youth from Rocinha, Vidigal, Cruzada São Sebastião, Pavão-Pavãozinho, and Ladeira dos Guararapes.'
     cta:
-      label: 'Become a Volunteer'
+      label: 'Check Open Spots & Enrollment'
       href: '/en/contact/'
-  - title: 'Donate Books to Our Library'
-    description: "We welcome children's literature, young adult novels, comics, and educational materials to refresh our community lending collection."
+  - title: 'Volunteer With Us'
+    description: 'Volunteers help bring energy to our beach routines, snack distribution, Biblioteca Levante reading sessions, pedagogical workshops, storytelling, and environmental education.'
     cta:
-      label: 'Donate Books'
+      label: 'Sign Up to Volunteer'
       href: '/en/contact/'
-  - title: 'Cultural & Arts Invitations'
-    description: 'Do you represent a theater company, museum, orchestra, or cinema? Partner with us to invite our classes for inspiring, barrier-free cultural outings.'
+  - title: 'Donate Books to Biblioteca Levante'
+    description: 'We welcome gently used children’s and young adult books in Portuguese to grow our lending library and spark a lifelong love of reading.'
     cta:
-      label: 'Partner with Us'
+      label: 'Arrange a Book Donation'
       href: '/en/contact/'
-  - title: 'Financial & Corporate Sponsorship'
-    description: 'Make an individual donation via PIX/Wire or engage your corporation as an official sponsor through grant agreements or incentive programs.'
+  - title: 'Cultural Invitations, Theater & Sports'
+    description: 'Theaters, cinemas, museums, cultural producers, and sports organizations can offer tickets or hosted visits to expand our students’ cultural horizons.'
     cta:
-      label: 'Explore Partnerships'
-      href: '/en/partners/'
+      label: 'Offer a Cultural Outing'
+      href: '/en/contact/'

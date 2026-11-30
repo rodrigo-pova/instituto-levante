@@ -21,7 +21,7 @@ const navItems: Array<{ key: RouteKey; labelKey: UIKey }> = [
   { key: 'about', labelKey: 'nav.about' },
   { key: 'team', labelKey: 'nav.team' },
   { key: 'partners', labelKey: 'nav.partners' },
-  { key: 'transparency', labelKey: 'nav.transparency' },
+  { key: 'getInvolved', labelKey: 'nav.getInvolved' },
   { key: 'blog', labelKey: 'nav.blog' },
   { key: 'contact', labelKey: 'nav.contact' },
 ];
@@ -146,14 +146,6 @@ const isActive = (key: RouteKey) =>
                   );
                 })
               }
-              <hr class="border-ink/15 my-1.5 border-t-2" />
-              <a
-                href={path('getInvolved', locale)}
-                class="scrap-nav-link scrap-nav-link-dark text-coral-600 hover:text-ink w-full px-3.5 py-2 text-sm"
-              >
-                <span class="scrap-bg" aria-hidden="true"></span>
-                {t('nav.getInvolved')} →
-              </a>
             </nav>
           </div>
         </div>

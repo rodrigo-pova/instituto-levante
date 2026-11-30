@@ -102,7 +102,7 @@ describe('Production Build Verification (dist/)', () => {
     expect(enTeamHtml).toMatch(/Alumni/);
   });
 
-  it('renders inline PIX QR svg on donate pages', () => {
+  it('renders inline PIX QR svg with real CNPJ key on donate pages', () => {
     const ptDonateHtml = readFileSync(
       resolve(distDir, 'doe', 'index.html'),
       'utf-8',
@@ -113,9 +113,80 @@ describe('Production Build Verification (dist/)', () => {
     );
 
     expect(ptDonateHtml).toContain('<svg');
-    expect(ptDonateHtml).toContain('viewBox="0 0 47 47"');
+    expect(ptDonateHtml).toMatch(/viewBox="0 0 \d+ \d+"/);
+    expect(ptDonateHtml).toContain('42494296000194');
     expect(enDonateHtml).toContain('<svg');
-    expect(enDonateHtml).toContain('viewBox="0 0 47 47"');
+    expect(enDonateHtml).toMatch(/viewBox="0 0 \d+ \d+"/);
+    expect(enDonateHtml).toContain('42494296000194');
+  });
+
+  it('enforces 2026 content accuracy, privacy safeguards, and Option A navigation parity', () => {
+    const ptHomeHtml = readFileSync(resolve(distDir, 'index.html'), 'utf-8');
+    const enHomeHtml = readFileSync(
+      resolve(distDir, 'en', 'index.html'),
+      'utf-8',
+    );
+    const ptPartnersHtml = readFileSync(
+      resolve(distDir, 'parceiros', 'index.html'),
+      'utf-8',
+    );
+    const enPartnersHtml = readFileSync(
+      resolve(distDir, 'en', 'partners', 'index.html'),
+      'utf-8',
+    );
+    const ptAboutHtml = readFileSync(
+      resolve(distDir, 'sobre', 'index.html'),
+      'utf-8',
+    );
+    const ptContactHtml = readFileSync(
+      resolve(distDir, 'contato', 'index.html'),
+      'utf-8',
+    );
+
+    // Public-safe LIE credentials rendered, private ceiling & bank account omitted
+    expect(ptPartnersHtml).toContain('71000.104803/2025-47');
+    expect(ptPartnersHtml).toContain('2505042');
+    expect(ptPartnersHtml).toContain('Contrapartidas e Entregas');
+    expect(ptPartnersHtml).not.toContain('1.449.929');
+    expect(ptPartnersHtml).not.toContain('38440-8');
+    expect(ptPartnersHtml).not.toContain('midia-kit-instituto-levante.pdf');
+
+    expect(enPartnersHtml).toContain('71000.104803/2025-47');
+    expect(enPartnersHtml).not.toContain('1.449.929');
+    expect(enPartnersHtml).not.toContain('38440-8');
+
+    // Both Rio training hubs appear on About and Contact
+    expect(ptAboutHtml).toContain('Leblon');
+    expect(ptAboutHtml).toContain('Guararapes');
+    expect(ptContactHtml).toContain('Leblon');
+    expect(ptContactHtml).toContain('Guararapes');
+
+    // Option A nav parity: Participe/Get Involved & Parceiros/Partners appear in both desktop and mobile navs
+    const ptMainNav = ptHomeHtml.match(
+      /<nav aria-label="Main"[\s\S]*?<\/nav>/,
+    )?.[0];
+    const ptMobileNav = ptHomeHtml.match(
+      /<nav aria-label="Mobile"[\s\S]*?<\/nav>/,
+    )?.[0];
+    expect(ptMainNav).toBeDefined();
+    expect(ptMobileNav).toBeDefined();
+    expect(ptMainNav).toContain('Participe');
+    expect(ptMobileNav).toContain('Participe');
+    expect(ptMainNav).toContain('Parceiros');
+    expect(ptMobileNav).toContain('Parceiros');
+    expect(ptMainNav).not.toContain('Transparência');
+    expect(ptMobileNav).not.toContain('Transparência');
+
+    const enMainNav = enHomeHtml.match(
+      /<nav aria-label="Main"[\s\S]*?<\/nav>/,
+    )?.[0];
+    const enMobileNav = enHomeHtml.match(
+      /<nav aria-label="Mobile"[\s\S]*?<\/nav>/,
+    )?.[0];
+    expect(enMainNav).toContain('Get Involved');
+    expect(enMobileNav).toContain('Get Involved');
+    expect(enMainNav).toContain('Partners');
+    expect(enMobileNav).toContain('Partners');
   });
 
   it('includes hreflang tags linking alternates on localized pages', () => {

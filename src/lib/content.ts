@@ -87,6 +87,10 @@ export async function getPostBySlug(slug: string, locale: Locale) {
  * Sorts sponsors by tier priority, then by custom order.
  */
 const tierPriority: Record<TierKey, number> = {
+  cota_01: 1,
+  cota_02: 2,
+  cota_03: 3,
+  verba_direta: 4,
   mantenedor: 1,
   ouro: 2,
   prata: 3,

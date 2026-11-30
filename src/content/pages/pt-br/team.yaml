@@ -1,70 +1,80 @@
 title: 'Nossa Equipe'
-intro: 'Conheça quem faz o Instituto Levante acontecer todos os dias — dos fundadores aos educadores, monitores e profissionais de apoio.'
+intro: 'O Instituto Levante é construído por uma equipe multidisciplinar de 18 pessoas que une esporte, educação, psicologia, serviço social, monitoria e voluntariado.'
+
+breakdown:
+  badge: 'Estrutura 2026 • 18 Pessoas'
+  title: 'Uma equipe multidisciplinar completa'
+  subtitle: 'Além dos professores na areia, nossas crianças e famílias contam com suporte técnico, pedagógico, psicossocial e comunitário.'
+  items:
+    - count: '6'
+      label: 'Professores'
+    - count: '1'
+      label: 'Monitor (ex-aluno)'
+    - count: '1'
+      label: 'Psicóloga'
+    - count: '2'
+      label: 'Estagiários de Psicologia'
+    - count: '2'
+      label: 'Estagiários de Ed. Física'
+    - count: '1'
+      label: 'Assistente Social'
+    - count: '4'
+      label: 'Voluntários'
 
 alumniSpotlight:
   enabled: true
-  badge: 'Da Areia para a Equipe'
-  title: 'A história de quem cresceu nas nossas turmas'
-  story: 'Nosso projeto se torna verdadeiramente sustentável quando os próprios jovens atendidos assumem papéis de liderança. No Levante, temos orgulho de contar com ex-alunos que hoje atuam diretamente como monitores e educadores, retribuindo o aprendizado e inspirando as novas turmas com sua trajetória.'
-  quote: 'Eu cheguei aqui sem saber sacar uma bola e muitas vezes sem ter tomado café da manhã. Hoje, estar do outro lado ensinando e cuidando das crianças é a maior vitória da minha vida.'
-  memberName: 'Lucas Nascimento'
-  memberRole: 'Monitor Técnico • Ex-aluno (Turma de 2020)'
+  badge: 'Da Quadra para a Equipe'
+  title: 'Ex-alunos contratados como monitores'
+  story: 'Quando nossos jovens completam 18 anos, o Instituto Levante oferece caminhos para que sigam crescendo conosco como monitores remunerados. Quem aprendeu na areia hoje inspira e orienta as novas turmas, unindo geração de renda, liderança comunitária e continuidade pedagógica.'
 
 groups:
-  founder: 'Fundadores'
-  teacher: 'Professores'
-  tutor: 'Monitores e Tutores'
-  staff: 'Equipe'
+  founder: 'Fundação e Direção'
+  teacher: 'Coordenação e Professores de Vôlei'
+  tutor: 'Monitoria (Ex-Alunos)'
+  staff: 'Equipe Pedagógica, Psicossocial e Comunicação'
 
 members:
-  - name: 'Mariana Souza'
-    role: 'Co-fundadora & Diretora Geral'
+  - name: 'Carol Solberg'
+    role: 'Fundadora • Atleta Olímpica de Vôlei de Praia'
     group: 'founder'
-    photo: '/uploads/team-mariana.jpg'
-    photoAlt: 'Foto de Mariana Souza, co-fundadora'
-    bio: 'Ex-atleta de vôlei de praia e gestora social, lidera a visão estratégica e a sustentabilidade institucional do Levante desde 2020.'
+    photo: '/uploads/team-carol-solberg.jpg'
+    photoAlt: 'Carol Solberg cumprimentando uma jovem aluna junto à rede de vôlei na Praia do Leblon'
+    bio: 'Atleta olímpica de vôlei de praia e fundadora do Instituto Levante em 2021. Idealizou o projeto para transformar a quadra de areia em um espaço gratuito de esporte, cultura, acolhimento e oportunidades para crianças e jovens do Rio de Janeiro.'
     isAlumni: false
     order: 1
 
-  - name: 'Rodrigo Carvalho'
-    role: 'Co-fundador & Coordenador Esportivo'
-    group: 'founder'
-    photo: ''
-    bio: 'Profissional de Educação Física com especialização em pedagogia do esporte e inclusão social através do atletismo e vôlei.'
+  - name: 'Coordenação do Projeto [Exemplo CMS]'
+    role: 'Coordenação Geral & Metodologia'
+    group: 'teacher'
+    bio: 'Perfil ilustrativo editável no painel administrativo (/admin) para cadastrar o(a) coordenador(a) responsável pela gestão diária dos núcleos Praia do Leblon e Comunidade dos Guararapes.'
     isAlumni: false
     order: 2
 
-  - name: 'Camila Ribeiro'
-    role: 'Professora de Educação Física'
+  - name: 'Professores de Vôlei [Exemplo CMS]'
+    role: 'Equipe Técnica • Aulas Regulares e Alto Rendimento'
     group: 'teacher'
-    photo: '/uploads/team-camila.jpg'
-    photoAlt: 'Foto da Professora Camila Ribeiro'
-    bio: 'Responsável pelo planejamento pedagógico dos treinos na areia, focando no desenvolvimento motor e cooperação entre faixas etárias.'
+    bio: 'Perfil ilustrativo editável no CMS para apresentar os 6 professores e 2 estagiários de Educação Física que conduzem as turmas de 6 a 17 anos e os treinos de Alto Rendimento.'
     isAlumni: false
     order: 3
 
-  - name: 'Lucas Nascimento'
-    role: 'Monitor de Treino & Apoio à Biblioteca'
+  - name: 'Monitor Ex-Aluno [Exemplo CMS]'
+    role: 'Monitor Esportivo • Programa de Ex-Alunos (18+)'
     group: 'tutor'
-    photo: '/uploads/team-lucas.jpg'
-    photoAlt: 'Foto de Lucas Nascimento, monitor e ex-aluno'
-    bio: 'Iniciou no Levante aos 13 anos. Hoje é estudante universitário de Educação Física e acompanha os treinos semanais e os círculos de leitura.'
+    bio: 'Espaço reservado no CMS para destacar o(a) ex-aluno(a) contratado(a) como monitor(a) remunerado(a) do Instituto Levante, apoiando os professores e inspirando os alunos mais novos.'
     isAlumni: true
-    alumniNote: 'Ex-aluno • Turma de 2020'
+    alumniNote: 'Ex-Aluno • Monitor'
     order: 4
 
-  - name: 'Beatriz Lima'
-    role: 'Nutricionista & Coordenadora de Alimentação'
+  - name: 'Equipe Pedagógica & Psicossocial [Exemplo CMS]'
+    role: 'Psicologia, Serviço Social & Oficinas Pedagógicas'
     group: 'staff'
-    photo: ''
-    bio: 'Elabora os cardápios das refeições pós-treino, garantindo refeições balanceadas e orientando hábitos alimentares saudáveis com as famílias.'
+    bio: 'Perfil ilustrativo editável no CMS para apresentar a psicóloga, os estagiários de psicologia, a assistente social e a coordenação das oficinas pedagógicas e da Biblioteca Levante.'
     isAlumni: false
     order: 5
 
-  - name: 'André Silveira'
-    role: 'Assistente Administrativo & Parcerias'
+  - name: 'Comunicação & Social Media [Exemplo CMS]'
+    role: 'Redes Sociais (@institutolevante) & Conteúdo'
     group: 'staff'
-    photo: ''
-    bio: 'Cuida da logística dos dias de aula, prestação de contas, transporte dos passeios culturais e apoio às empresas parceiras.'
+    bio: 'Perfil ilustrativo editável no CMS para cadastrar a equipe responsável pela comunicação institucional, registros fotográficos, gestão do @institutolevante e relacionamento com apoiadores.'
     isAlumni: false
     order: 6

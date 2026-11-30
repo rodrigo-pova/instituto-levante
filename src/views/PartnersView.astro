@@ -34,13 +34,14 @@ const whyThemes = [
   description={data.hero.subtitle}
   routeKey="partners"
 >
-  <!-- 1. Hero with Media Kit PDF download + sparse perspective volleyball net accent (Slide 8) -->
+  <!-- 1. Hero with sparse perspective volleyball net accent (Slide 8) -->
   <Hero
     badge={data.hero.badge}
     title={data.hero.title}
     subtitle={data.hero.subtitle}
     primaryCta={data.hero.primaryCta}
-    secondaryCta={data.hero.mediaKitPdf
+    secondaryCta={data.hero.mediaKitPdf &&
+    data.hero.mediaKitPdf.file.trim() !== ''
       ? {
           label: data.hero.mediaKitPdf.label,
           href: data.hero.mediaKitPdf.file,
@@ -93,9 +94,11 @@ const whyThemes = [
   <!-- 3. Flagship Mechanism: Lei de Incentivo ao Esporte (PT) / International Grants & Tax Incentives (EN) -->
   <Section bg="white" class="py-8 sm:py-12">
     <IncentiveHighlight
+      locale={locale}
       badge={data.incentiveFocus.badge}
       title={data.incentiveFocus.title}
       body={data.incentiveFocus.body}
+      approvedProject={data.incentiveFocus.approvedProject}
       steps={data.incentiveFocus.steps}
       callout={data.incentiveFocus.callout}
     />
@@ -123,6 +126,48 @@ const whyThemes = [
         ))
       }
     </div>
+
+    {
+      data.deliverables && data.deliverables.items.length > 0 && (
+        <div
+          class="scrap-card scrap-card-paper scrap-backed scrap-shape-2 mx-auto mt-14 max-w-4xl p-6 sm:p-9"
+          style="--scrap-backing: var(--color-mint-400);"
+        >
+          <span class="scrap-bg" aria-hidden="true" />
+          <span class="scrap-backing" aria-hidden="true" />
+          {data.deliverables.tag && (
+            <span class="scrap-tag scrap-tag-mint px-3.5 py-1 text-xs">
+              <span class="scrap-bg" aria-hidden="true" />
+              {data.deliverables.tag}
+            </span>
+          )}
+          <h3 class="text-ink mt-4 text-xl font-black sm:text-2xl">
+            {data.deliverables.title}
+          </h3>
+          {data.deliverables.intro && (
+            <p class="text-ink-muted mt-2 text-sm leading-relaxed font-semibold">
+              {data.deliverables.intro}
+            </p>
+          )}
+          <ul class="border-ink/15 mt-6 grid gap-x-8 gap-y-4 border-t-2 pt-6 sm:grid-cols-2">
+            {data.deliverables.items.map((item) => (
+              <li class="flex items-start gap-3">
+                <span
+                  class="scrap-stamp mt-0.5 h-6 w-6 shrink-0 text-xs font-black text-white"
+                  style="--stamp-bg: var(--color-coral-600);"
+                  aria-hidden="true"
+                >
+                  ✓
+                </span>
+                <span class="text-ink text-sm leading-snug font-bold">
+                  {item}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
   </Section>
 
   <!-- 5. Current Sponsors & Partners Showcase -->

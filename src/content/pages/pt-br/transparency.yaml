@@ -1,22 +1,22 @@
 title: 'Transparência e Governança'
-intro: 'Prestação de contas clara, ética e aberta a toda a sociedade. Acreditamos que a confiança dos nossos parceiros, famílias e comunidade se constrói com rigor e transparência.'
+intro: 'Prestação de contas clara, ética e aberta à sociedade. A confiança das famílias, dos doadores e das empresas parceiras é a base de tudo o que construímos desde 2021.'
 
-governanceNotes: 'O Instituto Levante é uma organização sem fins lucrativos legalmente constituída no Brasil, com estatuto social registrado, CNPJ ativo e prestação periódica de contas aos órgãos competentes.'
+governanceNotes: 'O Instituto Levante (CNPJ 42.494.296/0001-94) é uma associação civil sem fins lucrativos sediada no Rio de Janeiro, com projeto aprovado na Lei Federal de Incentivo ao Esporte (Núcleo de Vôlei Carol Solberg – Ano II, Processo nº 71000.104803/2025-47, Registro 2505042) e prestação periódica de contas ao Ministério do Esporte e aos órgãos competentes. Os arquivos abaixo são modelos ilustrativos editáveis via CMS (/admin) para publicação dos PDFs oficiais.'
 
 reports:
   - year: 2024
-    title: 'Relatório Anual de Atividades e Demonstrações Financeiras 2024'
+    title: '[Exemplo CMS] Relatório Anual de Atividades e Demonstrações Financeiras 2024'
     category: 'Relatório de Gestão'
     file: '/uploads/docs/relatorio-anual-2024.pdf'
   - year: 2023
-    title: 'Relatório Anual de Atividades e Impacto Social 2023'
+    title: '[Exemplo CMS] Relatório Anual de Atividades e Impacto Social 2023'
     category: 'Relatório de Gestão'
     file: '/uploads/docs/relatorio-anual-2023.pdf'
   - year: 2024
-    title: 'Estatuto Social do Instituto Levante'
+    title: '[Exemplo CMS] Estatuto Social do Instituto Levante'
     category: 'Governança'
     file: '/uploads/docs/estatuto-social-instituto-levante.pdf'
   - year: 2024
-    title: 'Certidão de Regularidade Fiscal e Cadastral'
+    title: '[Exemplo CMS] Certidão de Regularidade Fiscal e Cadastral'
     category: 'Certidões'
     file: '/uploads/docs/certidao-regularidade-fiscal.pdf'

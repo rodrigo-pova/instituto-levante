@@ -46,9 +46,13 @@ const cardThemes = [
     bodyText: 'text-ink/90',
   },
 ];
+const gridColsClass =
+  pillars.length > 4
+    ? 'grid gap-7 sm:grid-cols-2 lg:grid-cols-3'
+    : 'grid gap-7 sm:grid-cols-2 lg:grid-cols-4';
 ---
 
-<div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+<div class={gridColsClass}>
   {
     pillars.map((pillar, index) => {
       const theme = cardThemes[index % cardThemes.length];
@@ -113,9 +117,57 @@ const cardThemes = [
                     />
                   </svg>
                 )}
+                {pillar.icon === 'cake' && (
+                  <svg
+                    class="h-6 w-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M12 4v2m0 0c1 0 1.5.7 1.5 1.5S12 9 12 9s-1.5-.7-1.5-1.5S11 6 12 6zM5 13h14a2 2 0 012 2v5H3v-5a2 2 0 012-2zm2-4h10a2 2 0 012 2v2H5v-2a2 2 0 012-2z"
+                    />
+                  </svg>
+                )}
+                {pillar.icon === 'leaf' && (
+                  <svg
+                    class="h-6 w-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 21c.5-4.5 2.5-8 7-10m-7 10c6 0 14-3 14-15-6 0-12 2.5-14 9 0 2.5 0 4 0 6z"
+                    />
+                  </svg>
+                )}
+                {pillar.icon === 'lightbulb' && (
+                  <svg
+                    class="h-6 w-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M9 18h6m-5 3h4m-2-18a7 7 0 00-4 12.74V16a1 1 0 001 1h6a1 1 0 001-1v-.26A7 7 0 0012 3z"
+                    />
+                  </svg>
+                )}
                 {pillar.icon !== 'volleyball' &&
                   pillar.icon !== 'utensils' &&
-                  pillar.icon !== 'book-open' && (
+                  pillar.icon !== 'book-open' &&
+                  pillar.icon !== 'cake' &&
+                  pillar.icon !== 'leaf' &&
+                  pillar.icon !== 'lightbulb' && (
                     <svg
                       class="h-6 w-6"
                       fill="none"

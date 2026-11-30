@@ -119,6 +119,14 @@ const year = new Date().getFullYear();
               {t('nav.blog')}
             </a>
           </li>
+          <li>
+            <a
+              href={path('contact', locale)}
+              class="hover:text-sun-400 text-white/85 transition-colors"
+            >
+              {t('nav.contact')}
+            </a>
+          </li>
           <li class="pt-1">
             <a
               href={path('donate', locale)}
@@ -130,15 +138,29 @@ const year = new Date().getFullYear();
         </ul>
       </div>
 
-      <!-- Column 3: Beach Class Location & Schedule -->
+      <!-- Column 3: Beach Class Locations & Schedule -->
       <div>
         <h2 class="scrap-tag scrap-tag-lilac px-3 py-1 text-xs">
           <span class="scrap-bg" aria-hidden="true"></span>
           {t('footer.location')}
         </h2>
         <div class="mt-4 space-y-3 text-sm text-white/85">
-          <p class="font-semibold text-white">{settings.address}</p>
-          <p class="text-xs text-white/75">{settings.classSchedule}</p>
+          {
+            settings.locations.length > 0 ? (
+              settings.locations.map((loc) => (
+                <div class="space-y-0.5">
+                  <p class="font-bold text-white">{loc.name}</p>
+                  <p class="text-xs text-white/80">{loc.address}</p>
+                  <p class="text-xs text-white/70">{loc.schedule}</p>
+                </div>
+              ))
+            ) : (
+              <>
+                <p class="font-semibold text-white">{settings.address}</p>
+                <p class="text-xs text-white/75">{settings.classSchedule}</p>
+              </>
+            )
+          }
           <p class="pt-1">
             <a
               href={`mailto:${settings.email}`}
@@ -147,7 +169,11 @@ const year = new Date().getFullYear();
               {settings.email}
             </a>
           </p>
-          <p class="text-xs font-medium text-white/80">{settings.phone}</p>
+          {
+            settings.phone && settings.phone.trim() !== '' && (
+              <p class="text-xs font-medium text-white/80">{settings.phone}</p>
+            )
+          }
         </div>
       </div>
 

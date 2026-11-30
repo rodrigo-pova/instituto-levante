@@ -1,0 +1,78 @@
+---
+export interface GalleryPhoto {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+export interface Props {
+  handle: string;
+  instagramUrl: string;
+  ctaLabel: string;
+  photos: GalleryPhoto[];
+}
+
+const { handle, instagramUrl, ctaLabel, photos } = Astro.props;
+
+const photoThemes = [
+  { frame: 'scrap-photo-coral', poly: 'clip-path: var(--poly-photo-1);' },
+  { frame: 'scrap-photo-mint', poly: 'clip-path: var(--poly-photo-2);' },
+  { frame: 'scrap-photo-sun', poly: 'clip-path: var(--poly-photo-3);' },
+  { frame: 'scrap-photo-lilac', poly: 'clip-path: var(--poly-photo-1);' },
+];
+
+const gridColsClass =
+  photos.length >= 4
+    ? 'grid gap-8 sm:grid-cols-2 lg:grid-cols-4'
+    : 'grid gap-8 sm:grid-cols-2 lg:grid-cols-3';
+---
+
+<div>
+  <div class={gridColsClass}>
+    {
+      photos.map((photo, idx) => {
+        const theme = photoThemes[idx % photoThemes.length];
+        return (
+          <figure class="group flex flex-col">
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={['scrap-photo block', theme.frame]}
+            >
+              <span class="scrap-photo-bg" aria-hidden="true" />
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                width="640"
+                height="480"
+                loading="lazy"
+                decoding="async"
+                style={theme.poly}
+                class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            </a>
+            {photo.caption && (
+              <figcaption class="text-ink-muted mt-3.5 px-1 text-xs leading-relaxed font-semibold">
+                {photo.caption}
+              </figcaption>
+            )}
+          </figure>
+        );
+      })
+    }
+  </div>
+
+  <div class="mt-10 text-center">
+    <a
+      href={instagramUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="scrap-btn scrap-btn-coral px-7 py-3.5 text-sm"
+    >
+      <span class="scrap-bg" aria-hidden="true"></span>
+      <span>{ctaLabel} ({handle})</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</div>

@@ -1,6 +1,7 @@
 ---
 import AlumniSpotlight from '@/components/AlumniSpotlight.astro';
 import Hero from '@/components/Hero.astro';
+import InstagramGallery from '@/components/InstagramGallery.astro';
 import LevanteLogo from '@/components/LevanteLogo.astro';
 import PillarGrid from '@/components/PillarGrid.astro';
 import PostCard from '@/components/PostCard.astro';
@@ -79,15 +80,15 @@ const orgShapes = [
     )
   }
 
-  <!-- 5. Recent Blog Stories (Theater Outings, Anniversary Tournament) -->
+  <!-- 5. Recent Blog Stories -->
   {
     recentPosts.length > 0 && (
       <Section
         tag="Blog"
         title={
           locale === 'pt-br'
-            ? 'Vivências na areia, na biblioteca e no teatro'
-            : 'Stories from the beach, library, and theater'
+            ? 'Vivências na areia, na biblioteca e na cidade'
+            : 'Stories from the beach, library, and city'
         }
         bg="white"
       >
@@ -120,15 +121,34 @@ const orgShapes = [
     )
   }
 
+  <!-- 5b. Community Photo Strip (@institutolevante) -->
+  {
+    data.communityGallery && data.communityGallery.photos.length > 0 && (
+      <Section
+        tag={data.communityGallery.badge}
+        title={data.communityGallery.title}
+        intro={data.communityGallery.subtitle}
+        bg="warm"
+      >
+        <InstagramGallery
+          handle={data.communityGallery.handle}
+          instagramUrl={data.communityGallery.instagramUrl}
+          ctaLabel={data.communityGallery.ctaLabel}
+          photos={data.communityGallery.photos}
+        />
+      </Section>
+    )
+  }
+
   <!-- 6. Sponsors & Partners Band -->
   {
     allOrgs.length > 0 && (
       <Section title={data.sponsorBand.title} bg="warm">
-        <div class="grid grid-cols-2 items-center gap-6 sm:grid-cols-3 lg:grid-cols-6">
+        <div class="flex flex-wrap items-center justify-center gap-6">
           {allOrgs.map((org, idx) => (
             <div
               class:list={[
-                'scrap-card scrap-card-paper flex items-center justify-center p-4',
+                'scrap-card scrap-card-paper flex w-44 flex-col items-center justify-center p-5 text-center sm:w-52',
                 orgShapes[idx % orgShapes.length],
               ]}
             >
@@ -142,6 +162,9 @@ const orgShapes = [
                 decoding="async"
                 class="h-12 w-auto object-contain"
               />
+              <span class="text-ink mt-2 text-xs font-extrabold">
+                {org.data.name}
+              </span>
             </div>
           ))}
         </div>

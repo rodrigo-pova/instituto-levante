@@ -1,70 +1,80 @@
 title: 'Our Team'
-intro: 'Meet the passionate team behind Instituto Levante — from founders and lead coaches to youth tutors and support staff.'
+intro: 'Instituto Levante is powered by an 18-person multidisciplinary team uniting sports coaching, education, psychology, social work, alumni mentorship, and volunteers.'
+
+breakdown:
+  badge: '2026 Structure • 18 People'
+  title: 'A complete multidisciplinary team'
+  subtitle: 'Beyond coaches on the sand, our students and families are supported by technical, pedagogical, psychosocial, and community professionals.'
+  items:
+    - count: '6'
+      label: 'Coaches'
+    - count: '1'
+      label: 'Alumni Monitor'
+    - count: '1'
+      label: 'Psychologist'
+    - count: '2'
+      label: 'Psychology Interns'
+    - count: '2'
+      label: 'Phys. Ed. Interns'
+    - count: '1'
+      label: 'Social Worker'
+    - count: '4'
+      label: 'Volunteers'
 
 alumniSpotlight:
   enabled: true
-  badge: 'From the Sand to the Staff'
-  title: 'The inspiring journey of youth who grew up with us'
-  story: 'Our work becomes truly sustainable when the young people we serve step into leadership roles. At Levante, we are honored to have program alumni working directly as tutors and educators, paying forward their experience and motivating incoming students with their personal stories.'
-  quote: 'I first walked onto this sand without knowing how to serve a volleyball and often without having had breakfast. Standing here today coaching and mentoring these kids is the greatest achievement of my life.'
-  memberName: 'Lucas Nascimento'
-  memberRole: 'Youth Coach & Tutor • Alumni (Class of 2020)'
+  badge: 'From Court to Team'
+  title: 'Alumni hired as paid monitors'
+  story: 'When our students turn 18, Instituto Levante creates opportunities for them to stay and grow with us as paid monitors. Those who learned on our sand courts now mentor younger groups — combining income generation, youth leadership, and pedagogical continuity.'
 
 groups:
-  founder: 'Founders'
-  teacher: 'Teachers'
-  tutor: 'Tutors'
-  staff: 'Staff'
+  founder: 'Founder & Leadership'
+  teacher: 'Coordination & Beach Volleyball Coaches'
+  tutor: 'Alumni Monitors'
+  staff: 'Pedagogical, Psychosocial & Communications Staff'
 
 members:
-  - name: 'Mariana Souza'
-    role: 'Co-founder & Executive Director'
+  - name: 'Carol Solberg'
+    role: 'Founder • Olympic Beach Volleyball Athlete'
     group: 'founder'
-    photo: '/uploads/team-mariana.jpg'
-    photoAlt: 'Portrait of Mariana Souza, co-founder'
-    bio: 'Former competitive beach volleyball player and social sector manager, guiding strategic vision and institutional sustainability since 2020.'
+    photo: '/uploads/team-carol-solberg.jpg'
+    photoAlt: 'Carol Solberg high-fiving a young student beside the beach volleyball net at Leblon Beach'
+    bio: 'Olympic beach volleyball athlete who founded Instituto Levante in 2021 to turn the sand court into a free space for sports, culture, care, and opportunity for Rio de Janeiro youth.'
     isAlumni: false
     order: 1
 
-  - name: 'Rodrigo Carvalho'
-    role: 'Co-founder & Athletics Director'
-    group: 'founder'
-    photo: ''
-    bio: 'Physical Education professional specializing in sports pedagogy and youth social development through athletics.'
+  - name: 'Program Coordinator [CMS Example]'
+    role: 'General Coordination & Methodology'
+    group: 'teacher'
+    bio: 'Editable CMS placeholder (/admin) for the coordinator overseeing daily operations across the Leblon Beach and Comunidade dos Guararapes hubs.'
     isAlumni: false
     order: 2
 
-  - name: 'Camila Ribeiro'
-    role: 'Head Volleyball Educator'
+  - name: 'Beach Volleyball Coaches [CMS Example]'
+    role: 'Coaching Staff • Regular Classes & High Performance'
     group: 'teacher'
-    photo: '/uploads/team-camila.jpg'
-    photoAlt: 'Photo of Teacher Camila Ribeiro'
-    bio: 'Leads on-court pedagogical planning, motor skills conditioning, and cooperative games across different age brackets.'
+    bio: 'Editable CMS placeholder highlighting the 6 coaches and 2 Physical Education interns leading regular 6–17 classes and High Performance training.'
     isAlumni: false
     order: 3
 
-  - name: 'Lucas Nascimento'
-    role: 'Youth Coach & Library Assistant'
+  - name: 'Alumni Monitor [CMS Example]'
+    role: 'Sports Monitor • 18+ Alumni Pathway'
     group: 'tutor'
-    photo: '/uploads/team-lucas.jpg'
-    photoAlt: 'Portrait of Lucas Nascimento, tutor and alumni'
-    bio: 'Joined Levante at age 13 as a student. Today an undergraduate in Physical Education, assisting bi-weekly practices and reading circles.'
+    bio: 'Editable CMS placeholder spotlighting our alumni hired as paid monitors at Instituto Levante, assisting coaches and inspiring younger students.'
     isAlumni: true
-    alumniNote: 'Alumni • Class of 2020'
+    alumniNote: 'Alumni • Monitor'
     order: 4
 
-  - name: 'Beatriz Lima'
-    role: 'Nutritionist & Meal Program Lead'
+  - name: 'Pedagogical & Psychosocial Staff [CMS Example]'
+    role: 'Psychology, Social Work & Pedagogical Workshops'
     group: 'staff'
-    photo: ''
-    bio: 'Curates healthy, balanced menus for post-training meals and leads nutritional workshops for students and families.'
+    bio: 'Editable CMS placeholder for the psychologist, psychology interns, social worker, and educators leading pedagogical workshops and Biblioteca Levante.'
     isAlumni: false
     order: 5
 
-  - name: 'André Silveira'
-    role: 'Operations & Partnerships Coordinator'
+  - name: 'Communications & Social Media [CMS Example]'
+    role: 'Social Media (@institutolevante) & Storytelling'
     group: 'staff'
-    photo: ''
-    bio: 'Manages session logistics, financial compliance, cultural outing transit, and sponsor relationship reporting.'
+    bio: 'Editable CMS placeholder for the team managing institutional communications, photography, @institutolevante storytelling, and partner updates.'
     isAlumni: false
     order: 6

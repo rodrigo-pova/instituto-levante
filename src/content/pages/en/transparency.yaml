@@ -1,22 +1,22 @@
 title: 'Transparency & Governance'
-intro: 'Open, ethical, and publicly accessible accountability. We believe trust with our donors, families, and community is forged through rigorous governance and clarity.'
+intro: 'Clear, ethical, and open accountability to society. The trust of families, donors, and corporate partners is the foundation of everything we have built since 2021.'
 
-governanceNotes: 'Instituto Levante is a registered non-profit organization in Brazil, with official bylaws on file, active federal tax registration (CNPJ), and regular compliance reporting to Brazilian oversight authorities.'
+governanceNotes: 'Instituto Levante (CNPJ 42.494.296/0001-94) is a registered Brazilian nonprofit association based in Rio de Janeiro with an approved project under the Federal Sports Incentive Law (Núcleo de Vôlei Carol Solberg – Ano II, Process #71000.104803/2025-47, Registry 2505042) and regular accountability reporting to the Ministry of Sport. The files listed below are editable CMS placeholders (/admin) ready for publishing official PDFs.'
 
 reports:
   - year: 2024
-    title: 'Annual Activity Report & Financial Statements 2024'
-    category: 'Management Report'
+    title: '[CMS Example] Annual Activity Report & Financial Statements 2024'
+    category: 'Annual Report'
     file: '/uploads/docs/relatorio-anual-2024.pdf'
   - year: 2023
-    title: 'Annual Social Impact & Activity Statement 2023'
-    category: 'Management Report'
+    title: '[CMS Example] Annual Activity & Social Impact Report 2023'
+    category: 'Annual Report'
     file: '/uploads/docs/relatorio-anual-2023.pdf'
   - year: 2024
-    title: 'Official Institutional Bylaws (Estatuto Social)'
+    title: '[CMS Example] Instituto Levante Bylaws (Estatuto Social)'
     category: 'Governance'
     file: '/uploads/docs/estatuto-social-instituto-levante.pdf'
   - year: 2024
-    title: 'Tax Regularity & Legal Compliance Certificate'
-    category: 'Certificates'
+    title: '[CMS Example] Tax & Legal Good Standing Certificate'
+    category: 'Compliance'
     file: '/uploads/docs/certidao-regularidade-fiscal.pdf'

@@ -24,12 +24,20 @@ const { locale, organizations, headings } = Astro.props;
 
 const tierLabels: Record<Locale, Record<TierKey, string>> = {
   'pt-br': {
+    cota_01: 'Cota 01',
+    cota_02: 'Cota 02',
+    cota_03: 'Cota 03',
+    verba_direta: 'Verba Direta',
     mantenedor: 'Mantenedor',
     ouro: 'Ouro',
     prata: 'Prata',
     apoiador: 'Apoiador',
   },
   en: {
+    cota_01: 'Tier 01',
+    cota_02: 'Tier 02',
+    cota_03: 'Tier 03',
+    verba_direta: 'Direct Funding',
     mantenedor: 'Sustaining',
     ouro: 'Gold',
     prata: 'Silver',
@@ -69,7 +77,7 @@ const cardShapes = [
               {group.title}
             </h3>
           </div>
-          <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+          <div class="flex flex-wrap justify-center gap-6">
             {items.map((org, idx) => {
               const Tag = org.url ? 'a' : 'div';
               const linkProps = org.url
@@ -83,7 +91,7 @@ const cardShapes = [
                 <Tag
                   {...linkProps}
                   class:list={[
-                    'group scrap-card scrap-card-paper scrap-card-interactive flex flex-col items-center justify-center p-5',
+                    'group scrap-card scrap-card-paper scrap-card-interactive flex w-44 flex-col items-center justify-center p-5 text-center sm:w-56',
                     cardShapes[idx % cardShapes.length],
                   ]}
                 >

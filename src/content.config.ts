@@ -13,7 +13,16 @@ const ctaSchema = z.object({
   href: z.string(),
 });
 
-export const tierKeyEnum = z.enum(['mantenedor', 'ouro', 'prata', 'apoiador']);
+export const tierKeyEnum = z.enum([
+  'cota_01',
+  'cota_02',
+  'cota_03',
+  'verba_direta',
+  'mantenedor',
+  'ouro',
+  'prata',
+  'apoiador',
+]);
 export type TierKey = z.infer<typeof tierKeyEnum>;
 
 export const teamGroupEnum = z.enum(['founder', 'teacher', 'tutor', 'staff']);
@@ -67,6 +76,23 @@ export const collections = {
           cta: ctaSchema.optional(),
         })
         .optional(),
+      communityGallery: z
+        .object({
+          badge: z.string().optional(),
+          title: z.string(),
+          subtitle: z.string().optional(),
+          handle: z.string(),
+          instagramUrl: z.string(),
+          ctaLabel: z.string(),
+          photos: z.array(
+            z.object({
+              src: z.string(),
+              alt: z.string(),
+              caption: z.string().optional(),
+            }),
+          ),
+        })
+        .optional(),
       sponsorBand: z.object({
         title: z.string(),
         cta: ctaSchema,
@@ -92,6 +118,29 @@ export const collections = {
         title: z.string(),
         body: z.string(),
       }),
+      locations: z
+        .object({
+          tag: z.string().optional(),
+          title: z.string(),
+          intro: z.string().optional(),
+          hubs: z.array(
+            z.object({
+              badge: z.string().optional(),
+              name: z.string(),
+              address: z.string(),
+              schedule: z.string(),
+              details: z.string().optional(),
+            }),
+          ),
+        })
+        .optional(),
+      highPerformance: z
+        .object({
+          badge: z.string(),
+          title: z.string(),
+          description: z.string(),
+        })
+        .optional(),
       routine: z.object({
         title: z.string(),
         intro: z.string(),
@@ -118,6 +167,19 @@ export const collections = {
     z.object({
       title: z.string(),
       intro: z.string(),
+      breakdown: z
+        .object({
+          badge: z.string().optional(),
+          title: z.string(),
+          subtitle: z.string().optional(),
+          items: z.array(
+            z.object({
+              count: z.string(),
+              label: z.string(),
+            }),
+          ),
+        })
+        .optional(),
       alumniSpotlight: z
         .object({
           enabled: z.boolean().default(true),
@@ -181,6 +243,19 @@ export const collections = {
         badge: z.string(),
         title: z.string(),
         body: z.string(),
+        approvedProject: z
+          .object({
+            statusBadge: z.string(),
+            processLabel: z.string(),
+            projectTitle: z.string(),
+            registry: z.string(),
+            category: z.string(),
+            cnpj: z.string(),
+            city: z.string(),
+            deadline: z.string(),
+            note: z.string().optional(),
+          })
+          .optional(),
         steps: z.array(
           z.object({
             number: z.string(),
@@ -199,6 +274,14 @@ export const collections = {
           highlighted: z.boolean().default(false),
         }),
       ),
+      deliverables: z
+        .object({
+          tag: z.string().optional(),
+          title: z.string(),
+          intro: z.string().optional(),
+          items: z.array(z.string()),
+        })
+        .optional(),
       partnerGroups: z.object({
         sponsors: z.string(),
         institutional: z.string(),

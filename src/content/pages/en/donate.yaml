@@ -1,29 +1,29 @@
 title: 'Support Instituto Levante'
-intro: 'Join our network of solidarity. Every contribution ensures that children in Rio de Janeiro have access to athletic training, daily nutrition, library books, and transformative cultural experiences.'
+intro: 'Every donation keeps our courts active at Leblon Beach and Comunidade dos Guararapes — funding free volleyball classes, snacks every session, Biblioteca Levante books, and cultural outings for over 160 children and teens.'
 
 pix:
-  title: 'Direct Contribution via Brazilian PIX'
-  body: 'For supporters with Brazilian bank accounts, PIX is the fastest, fee-free method. Scan the QR code with your mobile banking app or copy the key below.'
-  securityNote: 'Always verify the receiver name INSTITUTO LEVANTE before finalizing the transaction.'
+  title: 'Donate via PIX (Brazil — CNPJ Key)'
+  body: 'If you have a Brazilian bank account, PIX is the fastest zero-fee way to support Instituto Levante. Scan the QR code or copy our official CNPJ PIX key (42.494.296/0001-94).'
+  securityNote: 'Always verify the recipient shows "Instituto Levante" (CNPJ 42.494.296/0001-94) in your banking app before confirming.'
 
 crowdfunding:
-  title: 'Crowdfunding Campaigns'
-  body: 'We periodically launch crowdfunding campaigns on platforms such as Benfeitoria or Vakinha for special milestones and equipment upgrades.'
-  buttonLabel: 'View Campaign'
+  title: 'Monthly Recurring Giving'
+  body: 'Become a monthly supporter and help Levante plan nutritious snacks, pedagogical workshops, cultural outings, and year-round training with confidence.'
+  buttonLabel: 'Give Monthly'
 
 international:
-  badge: 'International Donors & Foundations'
-  title: 'Donating from Outside Brazil?'
-  body: 'If you are an international donor, family foundation, or global philanthropic fund seeking to support youth empowerment in Brazil, we facilitate direct international wire transfers (SWIFT/IBAN), grant agreements, and bilingual fiscal documentation.'
-  ctaLabel: 'Contact Global Partnerships'
+  badge: 'International Donors & Philanthropy'
+  title: 'Giving from abroad or via a foundation?'
+  body: 'We warmly welcome support from international donors, diaspora communities, and global philanthropic foundations. Contact our team directly for wire instructions, grant documentation, or bespoke partnerships.'
+  ctaLabel: 'Contact Our Team'
   ctaHref: '/en/contact/'
 
 impact:
-  - amount: '$10 / R$ 50'
-    description: 'Provides wholesome post-training meals and fresh fruit for a student for two full weeks.'
-  - amount: '$25 / R$ 125'
-    description: "Funds new children's and young adult literature for our beach lending library."
-  - amount: '$50 / R$ 250'
-    description: 'Covers round-trip transit and cultural admission for two students to attend a live theater performance.'
-  - amount: '$100 / R$ 500'
-    description: 'Supplies official beach volleyballs, training nets, and protective gear for a full youth squad.'
+  - amount: 'R$ 50'
+    description: 'Helps provide nutritious post-practice snacks for our children and teenagers.'
+  - amount: 'R$ 120'
+    description: 'Contributes new books for Biblioteca Levante and supplies for pedagogical workshops.'
+  - amount: 'R$ 250'
+    description: 'Supports transportation and tickets for cultural outings, theater, cinema, and sporting events.'
+  - amount: 'R$ 500'
+    description: 'Funds uniforms, balls, nets, and multidisciplinary care for regular and High Performance classes.'

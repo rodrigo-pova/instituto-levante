@@ -70,11 +70,22 @@ collections:
                 }
               - { label: Título, name: title, widget: string }
               - { label: Texto da Missão, name: body, widget: text }
-          - label: Pilares do Projeto
+          - label: Atividades & Pilares do Projeto
             name: pillars
             widget: list
             fields:
-              - { label: Ícone, name: icon, widget: string, i18n: duplicate }
+              - label: Ícone
+                name: icon
+                widget: select
+                options:
+                  - { label: Livros (Biblioteca), value: book-open }
+                  - { label: Alimentação (Lanches), value: utensils }
+                  - { label: Ingresso (Cultura / Teatro), value: ticket }
+                  - { label: Bolo (Aniversário do Mês), value: cake }
+                  - { label: Folha (Educação Ambiental), value: leaf }
+                  - { label: Lâmpada (Oficinas Pedagógicas), value: lightbulb }
+                  - { label: Bola de Vôlei, value: volleyball }
+                i18n: duplicate
               - { label: Título, name: title, widget: string }
               - { label: Descrição, name: description, widget: text }
               - {
@@ -110,6 +121,44 @@ collections:
                 fields:
                   - { label: Texto, name: label, widget: string }
                   - { label: Link, name: href, widget: string }
+          - label: Galeria da Comunidade / Instagram
+            name: communityGallery
+            widget: object
+            required: false
+            fields:
+              - { label: Badge, name: badge, widget: string, required: false }
+              - { label: Título, name: title, widget: string }
+              - {
+                  label: Subtítulo,
+                  name: subtitle,
+                  widget: text,
+                  required: false,
+                }
+              - {
+                  label: Perfil (@),
+                  name: handle,
+                  widget: string,
+                  i18n: duplicate,
+                }
+              - {
+                  label: URL do Instagram,
+                  name: instagramUrl,
+                  widget: string,
+                  i18n: duplicate,
+                }
+              - { label: Texto do Botão, name: ctaLabel, widget: string }
+              - label: Fotos
+                name: photos
+                widget: list
+                fields:
+                  - { label: Foto, name: src, widget: image, i18n: duplicate }
+                  - { label: Texto Alternativo, name: alt, widget: string }
+                  - {
+                      label: Legenda Curta,
+                      name: caption,
+                      widget: string,
+                      required: false,
+                    }
           - label: Faixa de Parceiros
             name: sponsorBand
             widget: object
@@ -158,6 +207,46 @@ collections:
             fields:
               - { label: Título, name: title, widget: string }
               - { label: Texto (Markdown), name: body, widget: markdown }
+          - label: Núcleos e Horários (Na Prática)
+            name: locations
+            widget: object
+            required: false
+            fields:
+              - { label: Tag, name: tag, widget: string, required: false }
+              - { label: Título, name: title, widget: string }
+              - {
+                  label: Introdução,
+                  name: intro,
+                  widget: text,
+                  required: false,
+                }
+              - label: Núcleos de Treino
+                name: hubs
+                widget: list
+                fields:
+                  - {
+                      label: Badge,
+                      name: badge,
+                      widget: string,
+                      required: false,
+                    }
+                  - { label: Nome do Núcleo, name: name, widget: string }
+                  - { label: Endereço / Local, name: address, widget: string }
+                  - { label: Dias e Horários, name: schedule, widget: string }
+                  - {
+                      label: Detalhes Adicionais,
+                      name: details,
+                      widget: text,
+                      required: false,
+                    }
+          - label: Destaque Alto Rendimento
+            name: highPerformance
+            widget: object
+            required: false
+            fields:
+              - { label: Badge, name: badge, widget: string }
+              - { label: Título, name: title, widget: string }
+              - { label: Descrição, name: description, widget: text }
           - label: Rotina do Projeto na Praia
             name: routine
             widget: object
@@ -190,6 +279,25 @@ collections:
         fields:
           - { label: Título da Página, name: title, widget: string }
           - { label: Texto Introdutório, name: intro, widget: text }
+          - label: Composição Multidisciplinar da Equipe
+            name: breakdown
+            widget: object
+            required: false
+            fields:
+              - { label: Badge, name: badge, widget: string, required: false }
+              - { label: Título, name: title, widget: string }
+              - {
+                  label: Subtítulo,
+                  name: subtitle,
+                  widget: text,
+                  required: false,
+                }
+              - label: Distribuição por Função
+                name: items
+                widget: list
+                fields:
+                  - { label: Quantidade, name: count, widget: string }
+                  - { label: Função / Papel, name: label, widget: string }
           - label: Destaque de Ex-Aluno(a)
             name: alumniSpotlight
             widget: object
@@ -233,11 +341,7 @@ collections:
                   name: teacher,
                   widget: string,
                 }
-              - {
-                  label: Tutores / Apoio Pedagógico,
-                  name: tutor,
-                  widget: string,
-                }
+              - { label: Monitores e Tutores, name: tutor, widget: string }
               - { label: Equipe Geral / Staff, name: staff, widget: string }
           - label: Membros da Equipe
             name: members
@@ -251,7 +355,7 @@ collections:
                 options:
                   - { label: Fundador(a) / Diretoria, value: founder }
                   - { label: Professor(a) / Treinador(a), value: teacher }
-                  - { label: Tutor(a) / Pedagógico, value: tutor }
+                  - { label: Monitor(a) / Pedagógico, value: tutor }
                   - { label: Apoio / Staff, value: staff }
                 default: staff
                 i18n: duplicate
@@ -314,7 +418,7 @@ collections:
                 fields:
                   - { label: Texto, name: label, widget: string }
                   - { label: Link, name: href, widget: string }
-              - label: Mídia Kit (PDF)
+              - label: Mídia Kit (PDF opcional — deixe vazio para envio sob consulta)
                 name: mediaKitPdf
                 widget: object
                 required: false
@@ -350,6 +454,45 @@ collections:
               - { label: Badge, name: badge, widget: string }
               - { label: Título, name: title, widget: string }
               - { label: Descrição Geral, name: body, widget: text }
+              - label: Projeto Aprovado na LIE (opcional)
+                name: approvedProject
+                widget: object
+                required: false
+                fields:
+                  - {
+                      label: Badge de Status,
+                      name: statusBadge,
+                      widget: string,
+                    }
+                  - {
+                      label: Número do Processo,
+                      name: processLabel,
+                      widget: string,
+                    }
+                  - {
+                      label: Título do Projeto,
+                      name: projectTitle,
+                      widget: string,
+                    }
+                  - { label: Registro, name: registry, widget: string }
+                  - {
+                      label: Manifestação Desportiva,
+                      name: category,
+                      widget: string,
+                    }
+                  - { label: CNPJ, name: cnpj, widget: string }
+                  - { label: Cidade, name: city, widget: string }
+                  - {
+                      label: Período de Captação,
+                      name: deadline,
+                      widget: string,
+                    }
+                  - {
+                      label: Nota adicional,
+                      name: note,
+                      widget: text,
+                      required: false,
+                    }
               - label: Passo a Passo
                 name: steps
                 widget: list
@@ -375,6 +518,10 @@ collections:
                 name: key
                 widget: select
                 options:
+                  - { label: Cota 01 (LIE), value: cota_01 }
+                  - { label: Cota 02 (LIE), value: cota_02 }
+                  - { label: Cota 03 (LIE), value: cota_03 }
+                  - { label: Verba Direta, value: verba_direta }
                   - { label: Mantenedor, value: mantenedor }
                   - { label: Cota Ouro, value: ouro }
                   - { label: Cota Prata, value: prata }
@@ -382,7 +529,7 @@ collections:
                 i18n: duplicate
               - { label: Nome da Cota, name: name, widget: string }
               - {
-                  label: Valor / Investimento (opcional),
+                  label: Valor / Investimento (opcional — deixe em branco para Sob Consulta),
                   name: price,
                   widget: string,
                   required: false,
@@ -399,6 +546,20 @@ collections:
                   default: false,
                   i18n: duplicate,
                 }
+          - label: Lista Geral de Contrapartidas
+            name: deliverables
+            widget: object
+            required: false
+            fields:
+              - { label: Tag, name: tag, widget: string, required: false }
+              - { label: Título, name: title, widget: string }
+              - {
+                  label: Introdução,
+                  name: intro,
+                  widget: text,
+                  required: false,
+                }
+              - { label: Contrapartidas, name: items, widget: list }
           - label: Nomes dos Grupos de Parceiros
             name: partnerGroups
             widget: object
@@ -589,6 +750,10 @@ collections:
         widget: select
         required: false
         options:
+          - { label: Cota 01 (LIE), value: cota_01 }
+          - { label: Cota 02 (LIE), value: cota_02 }
+          - { label: Cota 03 (LIE), value: cota_03 }
+          - { label: Verba Direta, value: verba_direta }
           - { label: Mantenedor, value: mantenedor }
           - { label: Cota Ouro, value: ouro }
           - { label: Cota Prata, value: prata }
@@ -672,17 +837,28 @@ collections:
               name: partnershipsEmail,
               widget: string,
             }
-          - { label: Telefone / WhatsApp, name: phone, widget: string }
           - {
-              label: Endereço Físico / Ponto na Praia,
-              name: address,
+              label: Telefone / WhatsApp (opcional),
+              name: phone,
               widget: string,
+              required: false,
             }
-          - {
-              label: Horário das Aulas de Vôlei,
-              name: classSchedule,
-              widget: string,
-            }
+          - { label: Resumo do Endereço, name: address, widget: string }
+          - { label: Resumo dos Horários, name: classSchedule, widget: string }
+          - label: Núcleos de Treino
+            name: locations
+            widget: list
+            required: false
+            fields:
+              - { label: Nome do Núcleo, name: name, widget: string }
+              - { label: Endereço, name: address, widget: string }
+              - { label: Horários, name: schedule, widget: string }
+              - {
+                  label: Observações,
+                  name: notes,
+                  widget: string,
+                  required: false,
+                }
           - { label: CNPJ, name: cnpj, widget: string }
           - label: Redes Sociais
             name: socials
@@ -724,8 +900,8 @@ collections:
             name: pixKeyType
             widget: select
             options:
-              - { label: E-mail, value: email }
               - { label: CNPJ, value: cnpj }
+              - { label: E-mail, value: email }
               - { label: Telefone, value: phone }
               - { label: Chave Aleatória, value: random }
           - {

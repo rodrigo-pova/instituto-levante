@@ -1,19 +1,44 @@
 ---
+import type { Locale } from '@/i18n/config';
+import { path } from '@/i18n/utils';
+
 export interface IncentiveStep {
   number: string;
   title: string;
   description: string;
 }
 
+export interface ApprovedProject {
+  statusBadge: string;
+  processLabel: string;
+  projectTitle: string;
+  registry: string;
+  category: string;
+  cnpj: string;
+  city: string;
+  deadline: string;
+  note?: string;
+}
+
 export interface Props {
+  locale?: Locale;
   badge: string;
   title: string;
   body: string;
+  approvedProject?: ApprovedProject;
   steps: IncentiveStep[];
   callout?: string;
 }
 
-const { badge, title, body, steps, callout } = Astro.props;
+const {
+  locale = 'pt-br',
+  badge,
+  title,
+  body,
+  approvedProject,
+  steps,
+  callout,
+} = Astro.props;
 
 const stepShapes = [
   'scrap-shape-1',
@@ -21,6 +46,13 @@ const stepShapes = [
   'scrap-shape-3',
   'scrap-shape-4',
 ];
+
+const ctaText =
+  locale === 'pt-br' ? 'Falar com Especialista' : 'Speak with our team';
+const transparencyLabel =
+  locale === 'pt-br'
+    ? 'Ver documentos em Transparência'
+    : 'View governance & transparency records';
 ---
 
 <!-- Inspired directly by Slide 7 ("PROJETO APROVADO na Lei de Incentivo ao Esporte/IR") -->
@@ -58,6 +90,80 @@ const stepShapes = [
         {body}
       </p>
     </div>
+
+    {
+      approvedProject && (
+        <div class="scrap-card scrap-card-paper scrap-shape-2 mt-8 p-6 sm:p-7">
+          <span class="scrap-bg" aria-hidden="true" />
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="scrap-tag scrap-tag-coral px-3.5 py-1 text-[11px]">
+              <span class="scrap-bg" aria-hidden="true" />
+              {approvedProject.statusBadge}
+            </span>
+            <span class="text-ink-muted text-xs font-extrabold tracking-wide uppercase">
+              {approvedProject.processLabel}
+            </span>
+          </div>
+
+          <h3 class="text-ink mt-3.5 text-lg font-black sm:text-xl">
+            {approvedProject.projectTitle}
+          </h3>
+
+          <dl class="border-ink/15 mt-4 grid gap-4 border-t-2 pt-4 text-xs sm:grid-cols-2 lg:grid-cols-5">
+            <div>
+              <dt class="text-ink-muted font-bold uppercase">
+                {locale === 'pt-br' ? 'Registro' : 'Registry ID'}
+              </dt>
+              <dd class="text-ink mt-0.5 text-sm font-black">
+                {approvedProject.registry}
+              </dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted font-bold uppercase">
+                {locale === 'pt-br' ? 'Manifestação' : 'Sport Category'}
+              </dt>
+              <dd class="text-ink mt-0.5 text-sm font-black">
+                {approvedProject.category}
+              </dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted font-bold uppercase">CNPJ</dt>
+              <dd class="text-ink mt-0.5 text-sm font-black">
+                {approvedProject.cnpj}
+              </dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted font-bold uppercase">
+                {locale === 'pt-br' ? 'Cidade' : 'City'}
+              </dt>
+              <dd class="text-ink mt-0.5 text-sm font-black">
+                {approvedProject.city}
+              </dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted font-bold uppercase">
+                {locale === 'pt-br' ? 'Captação até' : 'Eligible Through'}
+              </dt>
+              <dd class="text-coral-600 mt-0.5 text-sm font-black">
+                {approvedProject.deadline}
+              </dd>
+            </div>
+          </dl>
+
+          <div class="border-ink/10 mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-3.5 text-xs">
+            {approvedProject.note && (
+              <p class="text-ink-muted font-medium">{approvedProject.note}</p>
+            )}
+            <a
+              href={path('transparency', locale)}
+              class="text-coral-600 font-extrabold underline decoration-2 underline-offset-4 hover:opacity-80"
+            >
+              {transparencyLabel} →
+            </a>
+          </div>
+        </div>
+      )
+    }
 
     <div class="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {
@@ -102,7 +208,7 @@ const stepShapes = [
             class="scrap-btn scrap-btn-sun shrink-0 px-6 py-3 text-xs"
           >
             <span class="scrap-bg" aria-hidden="true" />
-            <span>Falar com Especialista</span>
+            <span>{ctaText}</span>
             <span aria-hidden="true">→</span>
           </a>
         </div>
