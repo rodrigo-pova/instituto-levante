@@ -1,6 +1,7 @@
-name: 'Parceiro Exemplo [Editar no CMS]'
-logo: '/uploads/logos/exemplo-parceiro.svg'
-category: 'sponsor'
-tier: 'cota_01'
+name: Patrocinador Exemplo [Editar no CMS]
+logo: /uploads/logos/exemplo-parceiro.svg
+url: ''
+category: sponsor
+tier: cota_01
 active: true
-order: 2
+order: 1
