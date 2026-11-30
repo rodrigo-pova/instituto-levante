@@ -108,7 +108,11 @@ describe('Content Parity & Schema Integrity', () => {
     // Verify collections
     const collections = config.collections as Array<{
       name: string;
-      files?: Array<{ name: string; file: string }>;
+      i18n?: boolean;
+      folder?: string;
+      extension?: string;
+      format?: string;
+      files?: Array<{ name: string; file: string; i18n?: boolean }>;
     }>;
     const collectionNames = collections.map((c) => c.name);
     expect(collectionNames).toContain('pages');
@@ -116,14 +120,20 @@ describe('Content Parity & Schema Integrity', () => {
     expect(collectionNames).toContain('blog');
     expect(collectionNames).toContain('settings');
 
-    // Verify files in pages collection map to actual files
+    // Verify files in pages collection map to actual files using Sveltia's {{locale}} syntax
     const pagesCol = collections.find((c) => c.name === 'pages');
     expect(pagesCol).toBeDefined();
+    expect(pagesCol?.i18n).toBe(true);
     expect(pagesCol?.files?.length).toBe(9);
 
     for (const f of pagesCol?.files || []) {
-      const ptFilePath = resolve(rootDir, f.file.replace('{locale}', 'pt-br'));
-      const enFilePath = resolve(rootDir, f.file.replace('{locale}', 'en'));
+      expect(f.file).toContain('{{locale}}');
+      expect(f.i18n).toBe(true);
+      const ptFilePath = resolve(
+        rootDir,
+        f.file.replace('{{locale}}', 'pt-br'),
+      );
+      const enFilePath = resolve(rootDir, f.file.replace('{{locale}}', 'en'));
       expect(existsSync(ptFilePath), `Missing PT file: ${ptFilePath}`).toBe(
         true,
       );
@@ -131,5 +141,15 @@ describe('Content Parity & Schema Integrity', () => {
         true,
       );
     }
+
+    // Verify organizations reads .yaml files
+    const orgsCol = collections.find((c) => c.name === 'organizations');
+    expect(orgsCol?.extension).toBe('yaml');
+    expect(orgsCol?.format).toBe('yaml');
+
+    // Verify blog uses multiple_folders root path without literal locale placeholder
+    const blogCol = collections.find((c) => c.name === 'blog');
+    expect(blogCol?.folder).toBe('src/content/blog');
+    expect(blogCol?.i18n).toBe(true);
   });
 });
