@@ -24,7 +24,7 @@ export const settingsSchema = z.object({
     youtube: z.string().url().optional(),
     facebook: z.string().url().optional(),
   }),
-  crowdfundingUrl: z.string(),
+  crowdfundingUrl: z.string().optional(),
   crowdfundingPlatform: z.string().optional(),
   pixKey: z.string(),
   pixKeyType: z.enum(['cnpj', 'email', 'phone', 'random']),

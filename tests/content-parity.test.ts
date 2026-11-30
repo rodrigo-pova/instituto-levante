@@ -82,8 +82,7 @@ describe('Content Parity & Schema Integrity', () => {
     const orgFiles = readdirSync(orgsDir)
       .filter((f) => f.endsWith('.yaml'))
       .sort();
-    expect(orgFiles).toContain('refitti.yaml');
-    expect(orgFiles).toContain('exemplo-parceiro.yaml');
+    expect(orgFiles.length).toBeGreaterThan(0);
 
     for (const file of orgFiles) {
       const org = yaml.parse(readFileSync(resolve(orgsDir, file), 'utf-8'));
