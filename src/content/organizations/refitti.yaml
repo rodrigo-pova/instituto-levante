@@ -1,6 +1,7 @@
-name: 'Refitti'
-logo: '/uploads/logos/refitti.svg'
-url: 'https://www.instagram.com/refitti/'
-category: 'institutional_partner'
+name: Parceiro Exemplo [Editar no CMS]
+logo: /uploads/logos/exemplo-parceiro.svg
+url: ''
+category: institutional_partner
+tier: ''
 active: true
 order: 1
