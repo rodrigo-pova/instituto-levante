@@ -1,6 +1,7 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { getPage, getPosts } from '@/lib/content';
+import { siteUrl } from '@/lib/env';
 import { settings } from '@/lib/settings';
 
 export async function GET(context: APIContext) {
@@ -10,7 +11,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: `${settings.name} — ${blogPage.data.title}`,
     description: blogPage.data.intro,
-    site: context.site ?? 'https://institutolevante.org.br',
+    site: context.site ?? siteUrl,
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,

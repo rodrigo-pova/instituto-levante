@@ -41,16 +41,29 @@ describe('Production Build Verification (dist/)', () => {
     expect(existsSync(en404)).toBe(true);
   });
 
-  it('has built Sveltia CMS admin files with noindex', () => {
+  it('has built Sveltia CMS admin files with noindex and synced base_url', () => {
     const adminHtml = resolve(distDir, 'admin', 'index.html');
     const adminConfig = resolve(distDir, 'admin', 'config.yml');
+    const robotsTxt = resolve(distDir, 'robots.txt');
 
     expect(existsSync(adminHtml)).toBe(true);
     expect(existsSync(adminConfig)).toBe(true);
+    expect(existsSync(robotsTxt)).toBe(true);
 
     const htmlContent = readFileSync(adminHtml, 'utf-8');
     expect(htmlContent).toContain('noindex');
     expect(htmlContent).toContain('@sveltia/cms');
+
+    const expectedSite = (
+      process.env.SITE_URL || 'https://instituto-levante.pages.dev'
+    ).replace(/\/+$/, '');
+    const configContent = readFileSync(adminConfig, 'utf-8');
+    expect(configContent).toContain(`base_url: ${expectedSite}`);
+
+    const robotsContent = readFileSync(robotsTxt, 'utf-8');
+    expect(robotsContent).toContain(
+      `Sitemap: ${expectedSite}/sitemap-index.xml`,
+    );
   });
 
   it('has copied Cloudflare Pages headers and redirects', () => {

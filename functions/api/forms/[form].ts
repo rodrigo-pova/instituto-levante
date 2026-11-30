@@ -88,14 +88,10 @@ export async function processFormSubmission(
   if (env.RESEND_API_KEY) {
     try {
       const recipient =
-        env.NOTIFICATION_EMAIL ||
-        (normalizedForm === 'parcerias'
-          ? 'parcerias@institutolevante.org.br'
-          : 'contato@institutolevante.org.br');
+        env.NOTIFICATION_EMAIL || 'contato.institutolevante@gmail.com';
 
       const fromAddress =
-        env.FROM_EMAIL ||
-        'Instituto Levante <notificacoes@institutolevante.org.br>';
+        env.FROM_EMAIL || 'Instituto Levante <onboarding@resend.dev>';
 
       const entries = Array.from(formData.entries())
         .filter(([k]) => k !== 'bot-field')

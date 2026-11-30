@@ -2,7 +2,7 @@ backend:
   name: github
   repo: rodrigo-pova/instituto-levante
   branch: main
-  base_url: https://institutolevante.org.br
+  base_url: https://instituto-levante.pages.dev
   auth_endpoint: oauth/authorize
 
 media_folder: public/uploads
