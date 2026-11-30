@@ -17,24 +17,30 @@ const data = pageEntry.data;
 
 const routineThemes = [
   {
-    card: 'scrap-card-sun scrap-shape-1',
-    stamp: '--stamp-bg: var(--color-coral-600); color: #ffffff;',
+    card: 'scrap-card-paper scrap-shape-1',
+    stamp: '--stamp-bg: var(--color-coral-500); color: #ffffff;',
   },
   {
-    card: 'scrap-card-mint scrap-shape-2',
-    stamp: '--stamp-bg: var(--color-ink); color: #ffffff;',
+    card: 'scrap-card-paper scrap-shape-2',
+    stamp: '--stamp-bg: var(--color-mint-400); color: var(--color-ink);',
   },
   {
-    card: 'scrap-card-lilac scrap-shape-3',
-    stamp: '--stamp-bg: var(--color-coral-600); color: #ffffff;',
+    card: 'scrap-card-paper scrap-shape-3',
+    stamp: '--stamp-bg: var(--color-sun-400); color: var(--color-ink);',
   },
 ];
 
 const valueThemes = [
-  'scrap-card-coral scrap-shape-1 text-white',
-  'scrap-card-mint scrap-shape-2 text-ink',
-  'scrap-card-sun scrap-shape-3 text-ink',
-  'scrap-card-lilac scrap-shape-4 text-ink',
+  {
+    card: 'scrap-card-paper scrap-shape-1',
+    underline: 'scrap-underline-coral',
+  },
+  { card: 'scrap-card-paper scrap-shape-2', underline: 'scrap-underline-mint' },
+  { card: 'scrap-card-paper scrap-shape-3', underline: 'scrap-underline-sun' },
+  {
+    card: 'scrap-card-paper scrap-shape-4',
+    underline: 'scrap-underline-lilac',
+  },
 ];
 ---
 
@@ -80,8 +86,10 @@ const valueThemes = [
             {data.locations.hubs.map((hub, idx) => {
               const cardClass =
                 idx % 2 === 0
-                  ? 'scrap-card-sun scrap-shape-1'
-                  : 'scrap-card-mint scrap-shape-2';
+                  ? 'scrap-card-paper scrap-shape-1'
+                  : 'scrap-card-paper scrap-shape-2';
+              const badgeClass =
+                idx % 2 === 0 ? 'scrap-tag-sun' : 'scrap-tag-mint';
               return (
                 <article
                   class:list={[
@@ -92,7 +100,12 @@ const valueThemes = [
                   <span class="scrap-bg" aria-hidden="true" />
                   <div>
                     {hub.badge && (
-                      <span class="scrap-tag scrap-tag-paper px-3.5 py-1 text-[11px]">
+                      <span
+                        class:list={[
+                          'scrap-tag px-3.5 py-1 text-[11px]',
+                          badgeClass,
+                        ]}
+                      >
                         <span class="scrap-bg" aria-hidden="true" />
                         {hub.badge}
                       </span>
@@ -101,11 +114,11 @@ const valueThemes = [
                       {hub.name}
                     </h3>
                     <p class="text-ink mt-2 text-sm font-bold">{hub.address}</p>
-                    <p class="text-ink/85 mt-2 text-sm font-semibold">
+                    <p class="text-ink-muted mt-2 text-sm font-semibold">
                       {hub.schedule}
                     </p>
                     {hub.details && (
-                      <p class="text-ink/90 border-ink/15 mt-4 border-t-2 pt-3.5 text-sm leading-relaxed font-medium">
+                      <p class="text-ink-muted border-ink/15 mt-4 border-t-2 pt-3.5 text-sm leading-relaxed font-medium">
                         {hub.details}
                       </p>
                     )}
@@ -117,20 +130,16 @@ const valueThemes = [
         )}
 
         {data.highPerformance && (
-          <div
-            class="scrap-card scrap-card-coral scrap-backed scrap-shape-3 mt-9 p-6 sm:p-9"
-            style="--scrap-backing: var(--color-sun-400);"
-          >
+          <div class="scrap-card scrap-card-paper scrap-shape-3 mt-9 p-6 sm:p-9">
             <span class="scrap-bg" aria-hidden="true" />
-            <span class="scrap-backing" aria-hidden="true" />
-            <span class="scrap-tag scrap-tag-sun px-4 py-1 text-xs">
+            <span class="scrap-tag scrap-tag-lilac px-4 py-1 text-xs">
               <span class="scrap-bg" aria-hidden="true" />
               {data.highPerformance.badge}
             </span>
-            <h3 class="mt-4 text-xl font-black text-white sm:text-2xl">
+            <h3 class="text-ink mt-4 text-xl font-black sm:text-2xl">
               {data.highPerformance.title}
             </h3>
-            <p class="mt-2.5 max-w-3xl text-sm leading-relaxed font-semibold text-white/95 sm:text-base">
+            <p class="text-ink-muted mt-2.5 max-w-3xl text-sm leading-relaxed font-semibold sm:text-base">
               {data.highPerformance.description}
             </p>
           </div>
@@ -167,14 +176,13 @@ const valueThemes = [
                     0{index + 1}
                   </span>
                   {step.time && (
-                    <span class="scrap-tag scrap-tag-paper px-3 py-1 text-[11px]">
-                      <span class="scrap-bg" aria-hidden="true" />
+                    <span class="text-ink-muted text-right text-[11px] font-extrabold tracking-wider uppercase">
                       {step.time}
                     </span>
                   )}
                 </div>
                 <h3 class="text-ink mt-5 text-lg font-black">{step.title}</h3>
-                <p class="text-ink/90 mt-2.5 text-sm leading-relaxed font-semibold">
+                <p class="text-ink-muted mt-2.5 text-sm leading-relaxed font-semibold">
                   {step.description}
                 </p>
               </div>
@@ -193,29 +201,19 @@ const valueThemes = [
     <div class="grid gap-7 sm:grid-cols-2">
       {
         data.values.map((val, idx) => {
-          const isCoral = idx % 4 === 0;
+          const theme = valueThemes[idx % valueThemes.length];
           return (
-            <div
-              class:list={[
-                'scrap-card p-6 sm:p-7',
-                valueThemes[idx % valueThemes.length],
-              ]}
-            >
+            <div class:list={['scrap-card p-6 sm:p-7', theme.card]}>
               <span class="scrap-bg" aria-hidden="true" />
               <h3
                 class:list={[
-                  'text-lg font-black',
-                  isCoral ? 'text-white' : 'text-ink',
+                  'scrap-underline text-ink text-lg font-black',
+                  theme.underline,
                 ]}
               >
                 {val.title}
               </h3>
-              <p
-                class:list={[
-                  'mt-2.5 text-sm leading-relaxed font-semibold',
-                  isCoral ? 'text-white/95' : 'text-ink/90',
-                ]}
-              >
+              <p class="text-ink-muted mt-3.5 text-sm leading-relaxed font-semibold">
                 {val.description}
               </p>
             </div>
@@ -227,7 +225,7 @@ const valueThemes = [
     <div class="mt-14 flex flex-wrap justify-center gap-5">
       <a
         href={path('team', locale)}
-        class="scrap-btn scrap-btn-coral px-7 py-3.5 text-sm"
+        class="scrap-btn scrap-btn-mint px-7 py-3.5 text-sm"
         ><span class="scrap-bg" aria-hidden="true"></span>
         <span>
           {locale === 'pt-br' ? 'Conheça Nossa Equipe' : 'Meet Our Team'}
@@ -236,7 +234,7 @@ const valueThemes = [
       </a>
       <a
         href={path('transparency', locale)}
-        class="scrap-btn scrap-btn-mint scrap-btn-alt px-7 py-3.5 text-sm"
+        class="scrap-btn scrap-btn-ink scrap-btn-alt px-7 py-3.5 text-sm"
         ><span class="scrap-bg" aria-hidden="true"></span>
         <span>
           {

@@ -22,23 +22,38 @@ const {
   class:list={[
     'scrap-card flex flex-col justify-between p-6 sm:p-8',
     highlighted
-      ? 'scrap-card-mint scrap-shape-1'
-      : 'scrap-card-lilac scrap-shape-3',
+      ? 'scrap-card-coral scrap-shape-1'
+      : 'scrap-card-paper scrap-shape-3',
   ]}
 >
   <span class="scrap-bg" aria-hidden="true"></span>
   <div>
     {
       badge && (
-        <span class="scrap-tag scrap-tag-paper px-3.5 py-1 text-xs">
+        <span
+          class:list={[
+            'scrap-tag px-3.5 py-1 text-xs',
+            highlighted ? 'scrap-tag-paper' : 'scrap-tag-lilac',
+          ]}
+        >
           <span class="scrap-bg" aria-hidden="true" />
           {badge}
         </span>
       )
     }
-    <h2 class="text-ink mt-4 text-xl font-black sm:text-2xl">{title}</h2>
+    <h2
+      class:list={[
+        'mt-4 text-xl font-black sm:text-2xl',
+        highlighted ? 'text-white' : 'text-ink',
+      ]}
+    >
+      {title}
+    </h2>
     <p
-      class="text-ink/90 mt-2.5 text-sm leading-relaxed font-semibold sm:text-base"
+      class:list={[
+        'mt-2.5 text-sm leading-relaxed font-semibold sm:text-base',
+        highlighted ? 'text-white/95' : 'text-ink-muted',
+      ]}
     >
       {body}
     </p>
@@ -48,7 +63,10 @@ const {
     <a
       href={ctaHref}
       data-track="donate-international-inquiry"
-      class="scrap-btn scrap-btn-ink px-6 py-3 text-sm"
+      class:list={[
+        'scrap-btn px-6 py-3 text-sm',
+        highlighted ? 'scrap-btn-mint' : 'scrap-btn-ink',
+      ]}
       ><span class="scrap-bg" aria-hidden="true"></span>
       <span>{ctaLabel}</span>
       <span aria-hidden="true">→</span>

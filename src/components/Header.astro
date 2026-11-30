@@ -48,7 +48,7 @@ const isActive = (key: RouteKey) =>
       />
     </a>
 
-    <!-- Desktop Navigation (Mint cut-paper stamp reveal on hover, Sun Yellow active tab) -->
+    <!-- Desktop Navigation (White cut-paper stamp reveal on hover & active tab) -->
     <nav
       aria-label="Main"
       class="hidden lg:flex lg:items-center lg:gap-1 xl:gap-1.5"
@@ -73,12 +73,12 @@ const isActive = (key: RouteKey) =>
       }
     </nav>
 
-    <!-- Desktop Actions: Language Switcher + Sun Yellow Cut-Paper Donate CTA -->
+    <!-- Desktop Actions: Language Switcher + Mint Cut-Paper Donate CTA -->
     <div class="hidden items-center gap-3.5 lg:flex">
       <LanguageSwitcher locale={locale} alternates={alternates} />
       <a
         href={path('donate', locale)}
-        class="scrap-btn scrap-btn-sun px-5 py-2.5 text-sm"
+        class="scrap-btn scrap-btn-mint px-5 py-2.5 text-sm"
         ><span class="scrap-bg" aria-hidden="true"></span>
         <span aria-hidden="true">♥</span>
         <span>{t('nav.donate')}</span>
@@ -90,7 +90,7 @@ const isActive = (key: RouteKey) =>
       <LanguageSwitcher locale={locale} alternates={alternates} />
       <a
         href={path('donate', locale)}
-        class="scrap-btn scrap-btn-sun px-3.5 py-1.5 text-xs"
+        class="scrap-btn scrap-btn-mint px-3.5 py-1.5 text-xs"
         ><span class="scrap-bg" aria-hidden="true"></span>
         {t('nav.donate')}
       </a>

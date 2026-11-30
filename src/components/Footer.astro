@@ -58,23 +58,21 @@ const year = new Date().getFullYear();
               : 'Beach volleyball, nutritious meals, community library, and cultural outings for children and youth.'
           }
         </p>
-        <p class="scrap-tag scrap-tag-mint px-3 py-1 text-[11px]">
-          <span class="scrap-bg" aria-hidden="true"></span>
+        <p class="text-xs font-bold tracking-wide text-white/60">
           {t('footer.cnpj')}: {settings.cnpj}
         </p>
       </div>
 
       <!-- Column 2: Quick Links -->
       <div>
-        <h2 class="scrap-tag scrap-tag-sun px-3 py-1 text-xs">
-          <span class="scrap-bg" aria-hidden="true"></span>
+        <h2 class="text-xs font-black tracking-wider text-white/60 uppercase">
           {t('footer.quickLinks')}
         </h2>
         <ul class="mt-4 space-y-2.5 text-sm font-semibold">
           <li>
             <a
               href={path('about', locale)}
-              class="hover:text-sun-400 text-white/85 transition-colors"
+              class="text-white/80 transition-colors hover:text-white"
             >
               {t('nav.about')}
             </a>
@@ -82,7 +80,7 @@ const year = new Date().getFullYear();
           <li>
             <a
               href={path('team', locale)}
-              class="hover:text-sun-400 text-white/85 transition-colors"
+              class="text-white/80 transition-colors hover:text-white"
             >
               {t('nav.team')}
             </a>
@@ -90,7 +88,7 @@ const year = new Date().getFullYear();
           <li>
             <a
               href={path('partners', locale)}
-              class="hover:text-sun-400 text-white/85 transition-colors"
+              class="text-white/80 transition-colors hover:text-white"
             >
               {t('nav.partners')}
             </a>
@@ -98,7 +96,7 @@ const year = new Date().getFullYear();
           <li>
             <a
               href={path('getInvolved', locale)}
-              class="hover:text-sun-400 text-white/85 transition-colors"
+              class="text-white/80 transition-colors hover:text-white"
             >
               {t('nav.getInvolved')}
             </a>
@@ -106,7 +104,7 @@ const year = new Date().getFullYear();
           <li>
             <a
               href={path('transparency', locale)}
-              class="hover:text-sun-400 text-white/85 transition-colors"
+              class="text-white/80 transition-colors hover:text-white"
             >
               {t('nav.transparency')}
             </a>
@@ -114,7 +112,7 @@ const year = new Date().getFullYear();
           <li>
             <a
               href={path('blog', locale)}
-              class="hover:text-sun-400 text-white/85 transition-colors"
+              class="text-white/80 transition-colors hover:text-white"
             >
               {t('nav.blog')}
             </a>
@@ -122,7 +120,7 @@ const year = new Date().getFullYear();
           <li>
             <a
               href={path('contact', locale)}
-              class="hover:text-sun-400 text-white/85 transition-colors"
+              class="text-white/80 transition-colors hover:text-white"
             >
               {t('nav.contact')}
             </a>
@@ -130,7 +128,7 @@ const year = new Date().getFullYear();
           <li class="pt-1">
             <a
               href={path('donate', locale)}
-              class="text-sun-400 font-extrabold hover:underline"
+              class="text-mint-400 font-extrabold hover:underline"
             >
               ♥ {t('nav.donate')}
             </a>
@@ -140,8 +138,7 @@ const year = new Date().getFullYear();
 
       <!-- Column 3: Beach Class Locations & Schedule -->
       <div>
-        <h2 class="scrap-tag scrap-tag-lilac px-3 py-1 text-xs">
-          <span class="scrap-bg" aria-hidden="true"></span>
+        <h2 class="text-xs font-black tracking-wider text-white/60 uppercase">
           {t('footer.location')}
         </h2>
         <div class="mt-4 space-y-3 text-sm text-white/85">
@@ -164,7 +161,7 @@ const year = new Date().getFullYear();
           <p class="pt-1">
             <a
               href={`mailto:${settings.email}`}
-              class="text-mint-400 font-bold hover:underline"
+              class="font-bold text-white underline decoration-white/35 underline-offset-4 transition-colors hover:decoration-white"
             >
               {settings.email}
             </a>
@@ -179,8 +176,7 @@ const year = new Date().getFullYear();
 
       <!-- Column 4: Socials & Solid Cut-Paper Support CTA -->
       <div>
-        <h2 class="scrap-tag scrap-tag-coral px-3 py-1 text-xs">
-          <span class="scrap-bg" aria-hidden="true"></span>
+        <h2 class="text-xs font-black tracking-wider text-white/60 uppercase">
           {t('footer.social')}
         </h2>
         <div class="mt-4 flex flex-wrap gap-3">
@@ -203,7 +199,7 @@ const year = new Date().getFullYear();
                 href={settings.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="scrap-btn scrap-btn-mint scrap-btn-alt px-3.5 py-1.5 text-xs"
+                class="scrap-btn scrap-btn-paper scrap-btn-alt px-3.5 py-1.5 text-xs"
               >
                 <span class="scrap-bg" aria-hidden="true" />
                 LinkedIn
@@ -216,7 +212,7 @@ const year = new Date().getFullYear();
                 href={settings.socials.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="scrap-btn scrap-btn-lilac px-3.5 py-1.5 text-xs"
+                class="scrap-btn scrap-btn-paper px-3.5 py-1.5 text-xs"
               >
                 <span class="scrap-bg" aria-hidden="true" />
                 YouTube
@@ -224,9 +220,12 @@ const year = new Date().getFullYear();
             )
           }
         </div>
-        <div class="scrap-card scrap-card-sun scrap-shape-2 mt-6 p-5">
+        <div
+          class="scrap-card scrap-shape-2 mt-6 p-5"
+          style="--scrap-bg: #2a3238;"
+        >
           <span class="scrap-bg" aria-hidden="true"></span>
-          <p class="text-ink text-xs leading-relaxed font-bold">
+          <p class="text-xs leading-relaxed font-semibold text-white/90">
             {
               locale === 'pt-br'
                 ? 'Sua empresa tributa pelo Lucro Real? Apoie via Lei de Incentivo ao Esporte.'
@@ -235,7 +234,7 @@ const year = new Date().getFullYear();
           </p>
           <a
             href={path('partners', locale)}
-            class="text-ink mt-3 inline-flex items-center gap-1 text-xs font-extrabold underline decoration-2 underline-offset-4 hover:opacity-80"
+            class="text-mint-400 mt-3 inline-flex items-center gap-1 text-xs font-extrabold underline decoration-2 underline-offset-4 hover:opacity-85"
           >
             <span>{t('nav.partners')}</span>
             <span aria-hidden="true">→</span>
@@ -251,13 +250,13 @@ const year = new Date().getFullYear();
       <div class="flex items-center gap-5">
         <a
           href={locale === 'en' ? '/en/blog/rss.xml' : '/blog/rss.xml'}
-          class="hover:text-sun-400 font-bold transition-colors"
+          class="font-bold transition-colors hover:text-white"
         >
           RSS
         </a>
         <a
           href={path('transparency', locale)}
-          class="hover:text-sun-400 font-bold transition-colors"
+          class="font-bold transition-colors hover:text-white"
         >
           {t('nav.transparency')}
         </a>

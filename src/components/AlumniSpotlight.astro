@@ -12,11 +12,15 @@ export interface Props {
 const { badge, title, story, quote, memberName, memberRole, cta } = Astro.props;
 ---
 
-<div class="scrap-card scrap-card-sun scrap-shape-1 p-7 sm:p-10 lg:p-12">
+<div
+  class="scrap-card scrap-card-paper scrap-backed scrap-shape-1 p-7 sm:p-10 lg:p-12"
+  style="--scrap-backing: var(--color-sun-400);"
+>
   <span class="scrap-bg" aria-hidden="true"></span>
+  <span class="scrap-backing" aria-hidden="true"></span>
   <div class="relative grid items-center gap-8 lg:grid-cols-12">
     <div class:list={[quote ? 'lg:col-span-7' : 'lg:col-span-12']}>
-      <span class="scrap-tag scrap-tag-ink px-4 py-1.5 text-xs"
+      <span class="scrap-tag scrap-tag-sun px-4 py-1.5 text-xs"
         ><span class="scrap-bg" aria-hidden="true"></span>
         <span aria-hidden="true">★</span>
         <span>{badge}</span>
@@ -24,7 +28,7 @@ const { badge, title, story, quote, memberName, memberRole, cta } = Astro.props;
       <h2 class="text-ink mt-4 text-2xl font-black tracking-tight sm:text-3xl">
         {title}
       </h2>
-      <p class="text-ink/90 mt-3 text-base leading-relaxed font-semibold">
+      <p class="text-ink-muted mt-3 text-base leading-relaxed font-semibold">
         {story}
       </p>
       {
@@ -32,7 +36,7 @@ const { badge, title, story, quote, memberName, memberRole, cta } = Astro.props;
           <div class="mt-7">
             <a
               href={cta.href}
-              class="scrap-btn scrap-btn-coral px-6 py-3 text-sm"
+              class="scrap-btn scrap-btn-ink px-6 py-3 text-sm"
             >
               <span class="scrap-bg" aria-hidden="true" />
               <span>{cta.label}</span>
@@ -46,7 +50,7 @@ const { badge, title, story, quote, memberName, memberRole, cta } = Astro.props;
     {
       quote && (
         <div class="lg:col-span-5">
-          <blockquote class="scrap-card scrap-card-mint scrap-shape-2 p-6 sm:p-7">
+          <blockquote class="scrap-card scrap-card-warm scrap-shape-2 p-6 sm:p-7">
             <span class="scrap-bg" aria-hidden="true" />
             <p class="text-ink text-base leading-relaxed font-bold italic">
               “{quote}”
@@ -57,7 +61,7 @@ const { badge, title, story, quote, memberName, memberRole, cta } = Astro.props;
                   <p class="text-ink text-sm font-black">{memberName}</p>
                 )}
                 {memberRole && (
-                  <p class="text-ink/85 text-xs font-bold">{memberRole}</p>
+                  <p class="text-ink-muted text-xs font-bold">{memberRole}</p>
                 )}
               </footer>
             )}

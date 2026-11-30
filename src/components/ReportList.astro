@@ -37,15 +37,17 @@ const cardThemes = [
       >
         <span class="scrap-bg" aria-hidden="true" />
         <div class="min-w-0 flex-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="scrap-tag scrap-tag-coral px-2.5 py-0.5 text-xs">
-              <span class="scrap-bg" aria-hidden="true" />
-              {report.year}
-            </span>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="text-ink font-black">{report.year}</span>
             {report.category && (
-              <span class="text-mint-800 text-xs font-extrabold tracking-wide uppercase">
-                {report.category}
-              </span>
+              <>
+                <span class="text-ink-muted font-bold" aria-hidden="true">
+                  •
+                </span>
+                <span class="text-mint-800 font-extrabold tracking-wide uppercase">
+                  {report.category}
+                </span>
+              </>
             )}
           </div>
           <h3 class="text-ink mt-2.5 text-base font-black">{report.title}</h3>
@@ -54,7 +56,7 @@ const cardThemes = [
         <a
           href={report.file}
           download
-          class="scrap-btn scrap-btn-sun shrink-0 px-4 py-2 text-xs"
+          class="scrap-btn scrap-btn-ink shrink-0 px-4 py-2 text-xs"
         >
           <span class="scrap-bg" aria-hidden="true" />
           <span>{t('action.downloadPdf')}</span>

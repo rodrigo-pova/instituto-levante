@@ -21,10 +21,16 @@ const organizations = (await getOrganizations({ activeOnly: true })).map(
 );
 
 const whyThemes = [
-  'scrap-card-sun scrap-shape-1',
-  'scrap-card-mint scrap-shape-2',
-  'scrap-card-lilac scrap-shape-3',
-  'scrap-card-coral scrap-shape-4',
+  {
+    card: 'scrap-card-paper scrap-shape-1',
+    underline: 'scrap-underline-coral',
+  },
+  { card: 'scrap-card-paper scrap-shape-2', underline: 'scrap-underline-mint' },
+  { card: 'scrap-card-paper scrap-shape-3', underline: 'scrap-underline-sun' },
+  {
+    card: 'scrap-card-paper scrap-shape-4',
+    underline: 'scrap-underline-lilac',
+  },
 ];
 ---
 
@@ -62,26 +68,19 @@ const whyThemes = [
     <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
       {
         data.whyPartner.items.map((item, idx) => {
-          const isCoral = idx % 4 === 3;
+          const theme = whyThemes[idx % whyThemes.length];
           return (
-            <div
-              class:list={['scrap-card p-6', whyThemes[idx % whyThemes.length]]}
-            >
+            <div class:list={['scrap-card p-6', theme.card]}>
               <span class="scrap-bg" aria-hidden="true" />
               <h3
                 class:list={[
-                  'text-lg font-black',
-                  isCoral ? 'text-white' : 'text-ink',
+                  'scrap-underline text-ink text-lg font-black',
+                  theme.underline,
                 ]}
               >
                 {item.title}
               </h3>
-              <p
-                class:list={[
-                  'mt-2.5 text-sm leading-relaxed font-semibold',
-                  isCoral ? 'text-white/95' : 'text-ink/90',
-                ]}
-              >
+              <p class="text-ink-muted mt-3.5 text-sm leading-relaxed font-semibold">
                 {item.body}
               </p>
             </div>
@@ -193,17 +192,21 @@ const whyThemes = [
   <!-- 6. Testimonials -->
   {
     data.testimonials && data.testimonials.length > 0 && (
-      <Section bg="coral">
+      <Section bg="warm">
         <div class="mx-auto max-w-3xl space-y-6">
           {data.testimonials.map((tItem) => (
-            <blockquote class="scrap-card scrap-card-lilac scrap-shape-2 p-8 text-center sm:p-10">
+            <blockquote
+              class="scrap-card scrap-card-paper scrap-backed scrap-shape-2 p-8 text-center sm:p-10"
+              style="--scrap-backing: var(--color-lilac-400);"
+            >
               <span class="scrap-bg" aria-hidden="true" />
+              <span class="scrap-backing" aria-hidden="true" />
               <p class="text-ink text-lg leading-relaxed font-bold italic">
                 “{tItem.quote}”
               </p>
               <footer class="mt-5">
                 <p class="text-ink text-sm font-black">{tItem.author}</p>
-                <p class="text-ink/85 text-xs font-extrabold tracking-wide uppercase">
+                <p class="text-ink-muted text-xs font-extrabold tracking-wide uppercase">
                   {[tItem.role, tItem.company].filter(Boolean).join(' • ')}
                 </p>
               </footer>

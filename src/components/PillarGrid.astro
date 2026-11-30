@@ -14,36 +14,32 @@ const { pillars } = Astro.props;
 
 const cardThemes = [
   {
-    card: 'scrap-card-coral scrap-shape-1',
+    card: 'scrap-card-paper scrap-shape-1',
+    stamp: '--stamp-bg: var(--color-coral-500);',
+    stampText: 'text-white',
+    titleText: 'text-ink',
+    bodyText: 'text-ink-muted',
+  },
+  {
+    card: 'scrap-card-paper scrap-shape-2',
+    stamp: '--stamp-bg: var(--color-mint-400);',
+    stampText: 'text-ink',
+    titleText: 'text-ink',
+    bodyText: 'text-ink-muted',
+  },
+  {
+    card: 'scrap-card-paper scrap-shape-3',
     stamp: '--stamp-bg: var(--color-sun-400);',
     stampText: 'text-ink',
-    tag: 'scrap-tag-paper',
-    titleText: 'text-white',
-    bodyText: 'text-white/95',
+    titleText: 'text-ink',
+    bodyText: 'text-ink-muted',
   },
   {
-    card: 'scrap-card-mint scrap-shape-2',
-    stamp: '--stamp-bg: #ffffff;',
-    stampText: 'text-mint-800',
-    tag: 'scrap-tag-ink',
+    card: 'scrap-card-paper scrap-shape-4',
+    stamp: '--stamp-bg: var(--color-lilac-400);',
+    stampText: 'text-ink',
     titleText: 'text-ink',
-    bodyText: 'text-ink/90',
-  },
-  {
-    card: 'scrap-card-sun scrap-shape-3',
-    stamp: '--stamp-bg: var(--color-coral-600);',
-    stampText: 'text-white',
-    tag: 'scrap-tag-paper',
-    titleText: 'text-ink',
-    bodyText: 'text-ink/90',
-  },
-  {
-    card: 'scrap-card-lilac scrap-shape-4',
-    stamp: '--stamp-bg: #ffffff;',
-    stampText: 'text-lilac-800',
-    tag: 'scrap-tag-sun',
-    titleText: 'text-ink',
-    bodyText: 'text-ink/90',
+    bodyText: 'text-ink-muted',
   },
 ];
 const gridColsClass =
@@ -184,10 +180,7 @@ const gridColsClass =
               </span>
 
               {pillar.highlight && (
-                <span
-                  class:list={['scrap-tag px-3 py-1 text-[11px]', theme.tag]}
-                >
-                  <span class="scrap-bg" aria-hidden="true" />
+                <span class="text-ink-muted text-right text-[11px] font-extrabold tracking-wider uppercase">
                   {pillar.highlight}
                 </span>
               )}

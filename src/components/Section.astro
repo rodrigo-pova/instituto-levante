@@ -40,12 +40,7 @@ const isDark = bg === 'coral' || bg === 'ink';
       (tag || title || intro) && (
         <div class="mx-auto mb-12 max-w-3xl text-center">
           {tag && (
-            <span
-              class:list={[
-                'scrap-tag px-4 py-1.5 text-xs',
-                isDark ? 'scrap-tag-paper' : 'scrap-tag-sun',
-              ]}
-            >
+            <span class="scrap-tag scrap-tag-paper px-4 py-1.5 text-xs">
               <span class="scrap-bg" aria-hidden="true" />
               {tag}
             </span>
@@ -54,7 +49,7 @@ const isDark = bg === 'coral' || bg === 'ink';
             <h2
               class:list={[
                 'mt-4 text-2xl font-black tracking-tight text-balance sm:text-3xl lg:text-4xl',
-                isDark ? 'text-white' : 'text-coral-600',
+                isDark ? 'text-white' : 'text-ink',
               ]}
             >
               {title}

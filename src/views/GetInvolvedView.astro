@@ -15,24 +15,20 @@ const data = pageEntry.data;
 
 const cardThemes = [
   {
-    card: 'scrap-card-sun scrap-shape-1',
-    btn: 'scrap-btn-coral',
-    isDark: false,
+    card: 'scrap-card-paper scrap-shape-1',
+    underline: 'scrap-underline-coral',
   },
   {
-    card: 'scrap-card-mint scrap-shape-2',
-    btn: 'scrap-btn-ink',
-    isDark: false,
+    card: 'scrap-card-paper scrap-shape-2',
+    underline: 'scrap-underline-mint',
   },
   {
-    card: 'scrap-card-lilac scrap-shape-3',
-    btn: 'scrap-btn-ink',
-    isDark: false,
+    card: 'scrap-card-paper scrap-shape-3',
+    underline: 'scrap-underline-sun',
   },
   {
-    card: 'scrap-card-coral scrap-shape-4',
-    btn: 'scrap-btn-sun',
-    isDark: true,
+    card: 'scrap-card-paper scrap-shape-4',
+    underline: 'scrap-underline-lilac',
   },
 ];
 ---
@@ -61,28 +57,20 @@ const cardThemes = [
               <div>
                 <h2
                   class:list={[
-                    'text-xl font-black sm:text-2xl',
-                    theme.isDark ? 'text-white' : 'text-ink',
+                    'scrap-underline text-ink text-xl font-black sm:text-2xl',
+                    theme.underline,
                   ]}
                 >
                   {way.title}
                 </h2>
-                <p
-                  class:list={[
-                    'mt-3 text-sm leading-relaxed font-semibold sm:text-base',
-                    theme.isDark ? 'text-white/95' : 'text-ink/90',
-                  ]}
-                >
+                <p class="text-ink-muted mt-4 text-sm leading-relaxed font-semibold sm:text-base">
                   {way.description}
                 </p>
               </div>
               <div class="mt-7 pt-2">
                 <a
                   href={way.cta.href}
-                  class:list={[
-                    'scrap-btn px-6 py-3 text-xs sm:text-sm',
-                    theme.btn,
-                  ]}
+                  class="scrap-btn scrap-btn-ink px-6 py-3 text-xs sm:text-sm"
                 >
                   <span class="scrap-bg" aria-hidden="true" />
                   <span>{way.cta.label}</span>

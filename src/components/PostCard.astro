@@ -75,16 +75,18 @@ const photoFrameClass = photoFrames[index % photoFrames.length];
   }
   <div class="flex flex-1 flex-col justify-between pt-4">
     <div>
-      <div class="flex flex-wrap items-center gap-2">
-        <time
-          datetime={pubDate.toISOString()}
-          class="scrap-tag scrap-tag-mint px-2.5 py-0.5 text-[11px]"
-          ><span class="scrap-bg" aria-hidden="true"></span>
+      <div
+        class="text-ink-muted flex flex-wrap items-center gap-1.5 text-xs font-bold tracking-wide uppercase"
+      >
+        <time datetime={pubDate.toISOString()}>
           {formatDate(pubDate, locale)}
         </time>
         {
           author && (
-            <span class="text-ink-muted text-xs font-bold">{author}</span>
+            <>
+              <span aria-hidden="true">•</span>
+              <span>{author}</span>
+            </>
           )
         }
       </div>

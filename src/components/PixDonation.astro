@@ -56,25 +56,29 @@ const keyTypeLabels: Record<
 };
 ---
 
-<div class="scrap-card scrap-card-coral scrap-shape-1 p-6 sm:p-10">
+<div
+  class="scrap-card scrap-card-paper scrap-backed scrap-shape-1 p-6 sm:p-10"
+  style="--scrap-backing: var(--color-mint-400);"
+>
   <span class="scrap-bg" aria-hidden="true"></span>
+  <span class="scrap-backing" aria-hidden="true"></span>
   <div class="grid items-center gap-8 lg:grid-cols-12">
     <div class="space-y-4 lg:col-span-7">
-      <div class="scrap-tag scrap-tag-paper px-4 py-1 text-xs">
+      <div class="scrap-tag scrap-tag-mint px-4 py-1 text-xs">
         <span class="scrap-bg" aria-hidden="true"></span>
         <span>PIX • Brasil</span>
       </div>
-      <h2 class="text-2xl font-black tracking-tight text-white sm:text-3xl">
+      <h2 class="text-ink text-2xl font-black tracking-tight sm:text-3xl">
         {title}
       </h2>
       <p
-        class="text-sm leading-relaxed font-semibold text-white/95 sm:text-base"
+        class="text-ink-muted text-sm leading-relaxed font-semibold sm:text-base"
       >
         {body}
       </p>
 
       <!-- PIX Key Cut-Paper Slab -->
-      <div class="scrap-card scrap-card-paper scrap-shape-2 p-5">
+      <div class="scrap-card scrap-card-warm scrap-shape-2 p-5">
         <span class="scrap-bg" aria-hidden="true"></span>
         <p
           class="text-mint-800 text-xs font-extrabold tracking-wider uppercase"
@@ -100,7 +104,7 @@ const keyTypeLabels: Record<
             data-copy-value={settings.pixKey}
             data-copied-label={t('action.copied')}
             data-track="pix-copy-key"
-            class="pix-copy-btn scrap-btn scrap-btn-coral px-5 py-2.5 text-xs"
+            class="pix-copy-btn scrap-btn scrap-btn-mint px-5 py-2.5 text-xs"
           >
             <span class="scrap-bg" aria-hidden="true"></span>
             <span class="pix-copy-label">{t('action.copyPixKey')}</span>
@@ -111,7 +115,7 @@ const keyTypeLabels: Record<
             data-copy-value={pixPayload}
             data-copied-label={t('action.copied')}
             data-track="pix-copy-code"
-            class="pix-copy-btn scrap-btn scrap-btn-sun scrap-btn-alt px-5 py-2.5 text-xs"
+            class="pix-copy-btn scrap-btn scrap-btn-ink scrap-btn-alt px-5 py-2.5 text-xs"
           >
             <span class="scrap-bg" aria-hidden="true"></span>
             <span class="pix-copy-label">{t('action.copyPixCode')}</span>
@@ -127,15 +131,15 @@ const keyTypeLabels: Record<
 
       {
         securityNote && (
-          <p class="text-xs font-semibold text-white/90">🔒 {securityNote}</p>
+          <p class="text-ink-muted text-xs font-semibold">🔒 {securityNote}</p>
         )
       }
     </div>
 
-    <!-- QR Code Column (Pure white flat canvas inside torn-paper backing for 100% reliable scanning) -->
+    <!-- QR Code Column (Pure white flat canvas inside warm cut-paper backing for 100% reliable scanning) -->
     <div class="flex flex-col items-center justify-center lg:col-span-5">
       <div
-        class="scrap-card scrap-card-paper scrap-shape-3 flex flex-col items-center p-6"
+        class="scrap-card scrap-card-warm scrap-shape-3 flex flex-col items-center p-6"
       >
         <span class="scrap-bg" aria-hidden="true"></span>
         {
@@ -145,11 +149,11 @@ const keyTypeLabels: Record<
               alt="QR Code PIX Instituto Levante"
               width="220"
               height="220"
-              class="h-52 w-52 bg-white object-contain"
+              class="h-52 w-52 bg-white object-contain p-2"
             />
           ) : (
             <div
-              class="h-52 w-52 bg-white [&>svg]:h-full [&>svg]:w-full"
+              class="h-52 w-52 bg-white p-2 [&>svg]:h-full [&>svg]:w-full"
               role="img"
               aria-label="QR Code PIX Instituto Levante"
               set:html={qrSvg}

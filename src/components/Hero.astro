@@ -78,23 +78,14 @@ const isCoral = variant === 'coral';
       </>
     ) : (
       <>
-        {/* Clean torn-paper collage wedges (no net photo, keeping net texture sparse) */}
+        {/* Clean torn-paper bottom-right corner wedge (clear of the Header Donate CTA) */}
         <div
           aria-hidden="true"
-          class="scrap-torn-edge pointer-events-none absolute -top-4 -right-6 h-28 w-44 sm:h-36 sm:w-64"
+          class="scrap-torn-edge pointer-events-none absolute -right-6 -bottom-6 h-24 w-44 sm:h-28 sm:w-64"
         >
           <div
             class="bg-sun-400 h-full w-full"
-            style="clip-path: polygon(14% 0%, 100% 0%, 100% 100%, 0% 76%);"
-          />
-        </div>
-        <div
-          aria-hidden="true"
-          class="scrap-torn-edge pointer-events-none absolute -bottom-6 -left-6 h-20 w-52 sm:h-24 sm:w-72"
-        >
-          <div
-            class="bg-lilac-400 h-full w-full"
-            style="clip-path: polygon(0% 15%, 92% 0%, 100% 100%, 0% 100%);"
+            style="clip-path: polygon(16% 14%, 100% 0%, 100% 100%, 0% 100%);"
           />
         </div>
       </>
@@ -148,10 +139,7 @@ const isCoral = variant === 'coral';
                 <a
                   href={primaryCta.href}
                   data-track={primaryCta.track}
-                  class:list={[
-                    'scrap-btn px-7 py-3.5 text-sm',
-                    isCoral ? 'scrap-btn-sun' : 'scrap-btn-coral',
-                  ]}
+                  class="scrap-btn scrap-btn-mint px-7 py-3.5 text-sm"
                 >
                   <span class="scrap-bg" aria-hidden="true" />
                   <span>{primaryCta.label}</span>
@@ -165,7 +153,7 @@ const isCoral = variant === 'coral';
                   data-track={secondaryCta.track}
                   class:list={[
                     'scrap-btn scrap-btn-alt px-7 py-3.5 text-sm',
-                    isCoral ? 'scrap-btn-mint' : 'scrap-btn-paper',
+                    isCoral ? 'scrap-btn-paper' : 'scrap-btn-ink',
                   ]}
                 >
                   <span class="scrap-bg" aria-hidden="true" />
@@ -180,17 +168,8 @@ const isCoral = variant === 'coral';
       {
         image && (
           <div class="lg:col-span-5">
-            {/* Layered scrapbook photo frame inspired by Slides 5 & 6 */}
+            {/* Single colored torn-paper photo frame */}
             <div class="relative mx-auto max-w-lg px-3 py-3">
-              <div
-                aria-hidden="true"
-                class="scrap-torn-edge pointer-events-none absolute -right-1 -bottom-1 h-2/3 w-2/3"
-              >
-                <div
-                  class="bg-lilac-400 h-full w-full"
-                  style="clip-path: polygon(2% 4%, 100% 0%, 97% 100%, 0% 96%);"
-                />
-              </div>
               <div class="scrap-photo scrap-photo-mint">
                 <span class="scrap-photo-bg" aria-hidden="true" />
                 <div

@@ -13,28 +13,20 @@ const { stats } = Astro.props;
 
 const cardVariants = [
   {
-    card: 'scrap-card-sun scrap-shape-1',
-    valueClass: 'text-ink',
-    labelClass: 'text-ink',
-    sublabelClass: 'text-ink/80',
+    card: 'scrap-card-paper scrap-shape-1',
+    underline: 'scrap-underline-coral',
   },
   {
-    card: 'scrap-card-mint scrap-shape-2',
-    valueClass: 'text-ink',
-    labelClass: 'text-ink',
-    sublabelClass: 'text-ink/80',
+    card: 'scrap-card-paper scrap-shape-2',
+    underline: 'scrap-underline-mint',
   },
   {
-    card: 'scrap-card-lilac scrap-shape-3',
-    valueClass: 'text-ink',
-    labelClass: 'text-ink',
-    sublabelClass: 'text-ink/80',
+    card: 'scrap-card-paper scrap-shape-3',
+    underline: 'scrap-underline-sun',
   },
   {
-    card: 'scrap-card-coral scrap-shape-4',
-    valueClass: 'text-white',
-    labelClass: 'text-white',
-    sublabelClass: 'text-white/90',
+    card: 'scrap-card-paper scrap-shape-4',
+    underline: 'scrap-underline-lilac',
   },
 ];
 ---
@@ -53,22 +45,15 @@ const cardVariants = [
           <span class="scrap-bg" aria-hidden="true" />
           <p
             class:list={[
-              'scrap-underline text-3xl font-black tracking-tight sm:text-4xl',
-              theme.valueClass,
+              'scrap-underline text-ink text-3xl font-black tracking-tight sm:text-4xl',
+              theme.underline,
             ]}
           >
             {stat.value}
           </p>
-          <p class:list={['mt-4 text-base font-extrabold', theme.labelClass]}>
-            {stat.label}
-          </p>
+          <p class="text-ink mt-4 text-base font-extrabold">{stat.label}</p>
           {stat.sublabel && (
-            <p
-              class:list={[
-                'mt-1.5 text-xs leading-snug font-semibold',
-                theme.sublabelClass,
-              ]}
-            >
+            <p class="text-ink-muted mt-1.5 text-xs leading-snug font-semibold">
               {stat.sublabel}
             </p>
           )}

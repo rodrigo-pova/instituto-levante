@@ -14,17 +14,17 @@ const platform = settings.crowdfundingPlatform?.trim();
 
 {
   url && (
-    <div class="scrap-card scrap-card-sun scrap-shape-2 flex flex-col justify-between p-6 sm:p-8">
+    <div class="scrap-card scrap-card-paper scrap-shape-2 flex flex-col justify-between p-6 sm:p-8">
       <span class="scrap-bg" aria-hidden="true" />
       <div>
         {platform && (
-          <span class="scrap-tag scrap-tag-ink px-3.5 py-1 text-xs">
+          <span class="scrap-tag scrap-tag-sun px-3.5 py-1 text-xs">
             <span class="scrap-bg" aria-hidden="true" />
             {platform}
           </span>
         )}
         <h3 class="text-ink mt-4 text-xl font-black sm:text-2xl">{title}</h3>
-        <p class="text-ink/90 mt-2.5 text-sm leading-relaxed font-semibold">
+        <p class="text-ink-muted mt-2.5 text-sm leading-relaxed font-semibold">
           {body}
         </p>
       </div>

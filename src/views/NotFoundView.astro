@@ -21,20 +21,26 @@ const t = useTranslations(locale);
 >
   <Section bg="warm" class="py-20 sm:py-28">
     <div
-      class="scrap-card scrap-card-sun scrap-shape-2 mx-auto max-w-lg p-8 text-center sm:p-12"
+      class="scrap-card scrap-card-paper scrap-backed scrap-shape-2 mx-auto max-w-lg p-8 text-center sm:p-12"
+      style="--scrap-backing: var(--color-coral-500);"
     >
       <span class="scrap-bg" aria-hidden="true"></span>
-      <p class="text-coral-600 scrap-underline text-5xl font-black">404</p>
+      <span class="scrap-backing" aria-hidden="true"></span>
+      <p
+        class="text-ink scrap-underline scrap-underline-coral text-5xl font-black"
+      >
+        404
+      </p>
       <h1 class="text-ink mt-5 text-2xl font-black tracking-tight sm:text-3xl">
         {t('404.title')}
       </h1>
-      <p class="text-ink/90 mt-3 text-base font-semibold">
+      <p class="text-ink-muted mt-3 text-base font-semibold">
         {t('404.description')}
       </p>
       <div class="mt-9">
         <a
           href={path('home', locale)}
-          class="scrap-btn scrap-btn-coral px-7 py-3.5 text-sm"
+          class="scrap-btn scrap-btn-mint px-7 py-3.5 text-sm"
           ><span class="scrap-bg" aria-hidden="true"></span>
           <span>{t('404.backHome')}</span>
         </a>

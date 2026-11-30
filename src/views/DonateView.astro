@@ -19,24 +19,20 @@ const data = pageEntry.data;
 
 const impactThemes = [
   {
-    card: 'scrap-card-sun scrap-shape-1',
-    tag: 'scrap-tag-ink',
-    text: 'text-ink',
-  },
-  {
-    card: 'scrap-card-mint scrap-shape-2',
-    tag: 'scrap-tag-paper',
-    text: 'text-ink',
-  },
-  {
-    card: 'scrap-card-lilac scrap-shape-3',
-    tag: 'scrap-tag-ink',
-    text: 'text-ink',
-  },
-  {
-    card: 'scrap-card-coral scrap-shape-4',
+    card: 'scrap-card-paper scrap-shape-1',
     tag: 'scrap-tag-sun',
-    text: 'text-white',
+  },
+  {
+    card: 'scrap-card-paper scrap-shape-2',
+    tag: 'scrap-tag-mint',
+  },
+  {
+    card: 'scrap-card-paper scrap-shape-3',
+    tag: 'scrap-tag-lilac',
+  },
+  {
+    card: 'scrap-card-paper scrap-shape-4',
+    tag: 'scrap-tag-coral',
   },
 ];
 ---
@@ -112,12 +108,7 @@ const impactThemes = [
                   <span class="scrap-bg" aria-hidden="true" />
                   {item.amount}
                 </span>
-                <p
-                  class:list={[
-                    'mt-5 text-sm leading-relaxed font-bold',
-                    theme.text,
-                  ]}
-                >
+                <p class="text-ink-muted mt-5 text-sm leading-relaxed font-bold">
                   {item.description}
                 </p>
               </div>
@@ -129,9 +120,11 @@ const impactThemes = [
 
     <!-- Corporate Sponsorship Cross-Link -->
     <div
-      class="scrap-card scrap-card-mint scrap-shape-2 mt-14 p-7 text-center sm:p-10"
+      class="scrap-card scrap-card-paper scrap-backed scrap-shape-2 mt-14 p-7 text-center sm:p-10"
+      style="--scrap-backing: var(--color-mint-400);"
     >
       <span class="scrap-bg" aria-hidden="true"></span>
+      <span class="scrap-backing" aria-hidden="true"></span>
       <h3 class="text-ink text-xl font-black sm:text-2xl">
         {
           locale === 'pt-br'
@@ -140,7 +133,7 @@ const impactThemes = [
         }
       </h3>
       <p
-        class="text-ink/90 mx-auto mt-2.5 max-w-2xl text-sm font-semibold sm:text-base"
+        class="text-ink-muted mx-auto mt-2.5 max-w-2xl text-sm font-semibold sm:text-base"
       >
         {
           locale === 'pt-br'
@@ -151,7 +144,7 @@ const impactThemes = [
       <div class="mt-6">
         <a
           href={path('partners', locale)}
-          class="scrap-btn scrap-btn-coral px-7 py-3.5 text-xs sm:text-sm"
+          class="scrap-btn scrap-btn-ink px-7 py-3.5 text-xs sm:text-sm"
           ><span class="scrap-bg" aria-hidden="true"></span>
           <span>
             {

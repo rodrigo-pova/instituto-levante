@@ -58,7 +58,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-sun-400);
+    outline: 3px solid var(--color-mint-400);
     outline-offset: 3px;
   }
 }
@@ -108,7 +108,7 @@
     );
   }
 
-  /* Nav link with Mint cut-paper stamp reveal on hover & Sun Yellow active tab */
+  /* Nav link with White cut-paper stamp reveal on hover & active tab (leaving Mint for Donate CTA) */
   .scrap-nav-link {
     position: relative;
     isolation: isolate;
@@ -137,13 +137,13 @@
     content: '';
     position: absolute;
     inset: 0;
-    background-color: var(--color-mint-400);
+    background-color: #ffffff;
     clip-path: var(--poly-tag);
   }
 
   .scrap-nav-link:hover,
   .scrap-nav-link:focus-visible {
-    color: var(--color-ink);
+    color: var(--color-coral-600);
   }
 
   .scrap-nav-link:hover > .scrap-bg,
@@ -156,8 +156,17 @@
     color: var(--color-ink);
   }
 
-  .scrap-nav-link-active {
+  .scrap-nav-link-dark > .scrap-bg::before {
+    background-color: var(--color-mint-100);
+  }
+
+  .scrap-nav-link-dark:hover,
+  .scrap-nav-link-dark:focus-visible {
     color: var(--color-ink);
+  }
+
+  .scrap-nav-link-active {
+    color: var(--color-coral-600);
   }
 
   .scrap-nav-link-active > .scrap-bg {
@@ -166,7 +175,15 @@
   }
 
   .scrap-nav-link-active > .scrap-bg::before {
-    background-color: var(--color-mint-400);
+    background-color: #ffffff;
+  }
+
+  .scrap-nav-link-dark.scrap-nav-link-active {
+    color: var(--color-ink);
+  }
+
+  .scrap-nav-link-dark.scrap-nav-link-active > .scrap-bg::before {
+    background-color: var(--color-mint-100);
   }
 
   .scrap-nav-link-active:hover > .scrap-bg {
@@ -352,7 +369,7 @@
 
   .scrap-btn-mint {
     --btn-bg: var(--color-mint-400);
-    --btn-bg-hover: #49b7a5;
+    --btn-bg-hover: #43b5a3;
     color: var(--color-ink);
   }
 
@@ -364,13 +381,13 @@
 
   .scrap-btn-ink {
     --btn-bg: var(--color-ink);
-    --btn-bg-hover: var(--color-coral-600);
+    --btn-bg-hover: #2f383e;
     color: #ffffff;
   }
 
   .scrap-btn-paper {
     --btn-bg: #ffffff;
-    --btn-bg-hover: var(--color-sun-100);
+    --btn-bg-hover: var(--color-surface-warm);
     color: var(--color-ink);
   }
 
@@ -393,7 +410,7 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    filter: url(#torn-edge-sm);
+    filter: url(#torn-edge-sm) drop-shadow(0 2px 4px rgba(30, 36, 40, 0.1));
   }
 
   .scrap-tag > .scrap-bg::before {
@@ -514,8 +531,21 @@
     right: 0;
     bottom: 0;
     height: 5px;
-    background-color: currentColor;
+    background-color: var(--underline-color, currentColor);
     clip-path: polygon(0% 25%, 100% 0%, 98% 100%, 2% 80%);
+  }
+
+  .scrap-underline-coral {
+    --underline-color: var(--color-coral-500);
+  }
+  .scrap-underline-mint {
+    --underline-color: var(--color-mint-400);
+  }
+  .scrap-underline-sun {
+    --underline-color: var(--color-sun-400);
+  }
+  .scrap-underline-lilac {
+    --underline-color: var(--color-lilac-400);
   }
 
   /* --- 7. Perspective Volleyball Net Texture Mask (Pages 1 & 8 — use sparingly!) --- */
