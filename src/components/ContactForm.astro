@@ -60,7 +60,7 @@ const subjects =
         name="name"
         type="text"
         required
-        class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
+        class="scrap-input mt-1.5 w-full px-4 py-3 text-base font-medium sm:text-sm"
       />
     </div>
 
@@ -76,7 +76,7 @@ const subjects =
         name="email"
         type="email"
         required
-        class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
+        class="scrap-input mt-1.5 w-full px-4 py-3 text-base font-medium sm:text-sm"
       />
     </div>
   </div>
@@ -93,7 +93,7 @@ const subjects =
         id="contact-phone"
         name="phone"
         type="tel"
-        class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
+        class="scrap-input mt-1.5 w-full px-4 py-3 text-base font-medium sm:text-sm"
       />
     </div>
 
@@ -108,7 +108,7 @@ const subjects =
         id="contact-subject"
         name="subject"
         required
-        class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
+        class="scrap-input mt-1.5 w-full px-4 py-3 text-base font-medium sm:text-sm"
       >
         {subjects.map((subj) => <option value={subj}>{subj}</option>)}
       </select>
@@ -127,7 +127,7 @@ const subjects =
       name="message"
       rows="4"
       required
-      class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
+      class="scrap-input mt-1.5 w-full px-4 py-3 text-base font-medium sm:text-sm"
     ></textarea>
   </div>
 

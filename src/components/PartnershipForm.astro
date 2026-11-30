@@ -78,7 +78,7 @@ const interestOptions =
           name="company"
           type="text"
           required
-          class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
+          class="scrap-input mt-1.5 w-full px-4 py-3 text-base font-medium sm:text-sm"
         />
       </div>
 
@@ -94,7 +94,7 @@ const interestOptions =
           name="name"
           type="text"
           required
-          class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
+          class="scrap-input mt-1.5 w-full px-4 py-3 text-base font-medium sm:text-sm"
         />
       </div>
     </div>
@@ -111,7 +111,7 @@ const interestOptions =
           id="partner-role"
           name="role"
           type="text"
-          class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
+          class="scrap-input mt-1.5 w-full px-4 py-3 text-base font-medium sm:text-sm"
         />
       </div>
 
@@ -127,7 +127,7 @@ const interestOptions =
           name="email"
           type="email"
           required
-          class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
+          class="scrap-input mt-1.5 w-full px-4 py-3 text-base font-medium sm:text-sm"
         />
       </div>
 
@@ -142,7 +142,7 @@ const interestOptions =
           id="partner-phone"
           name="phone"
           type="tel"
-          class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
+          class="scrap-input mt-1.5 w-full px-4 py-3 text-base font-medium sm:text-sm"
         />
       </div>
     </div>
@@ -159,7 +159,7 @@ const interestOptions =
           id="partner-interest"
           name="interest"
           required
-          class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
+          class="scrap-input mt-1.5 w-full px-4 py-3 text-base font-medium sm:text-sm"
         >
           {interestOptions.map((opt) => <option value={opt}>{opt}</option>)}
         </select>
@@ -175,7 +175,7 @@ const interestOptions =
         <select
           id="partner-tier"
           name="tier"
-          class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
+          class="scrap-input mt-1.5 w-full px-4 py-3 text-base font-medium sm:text-sm"
         >
           <option value="custom">
             {
@@ -201,7 +201,7 @@ const interestOptions =
         name="message"
         rows="4"
         required
-        class="scrap-input mt-1.5 w-full px-4 py-3 text-sm font-medium"
+        class="scrap-input mt-1.5 w-full px-4 py-3 text-base font-medium sm:text-sm"
       ></textarea>
     </div>
 

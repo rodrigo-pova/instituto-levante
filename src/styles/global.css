@@ -566,6 +566,7 @@
     border: 2px solid var(--color-ink);
     background-color: #ffffff;
     color: var(--color-ink);
+    font-size: 1rem; /* >= 16px on mobile prevents iOS Safari auto-zoom on focus */
     box-shadow: 3px 3px 0 0 rgba(30, 36, 40, 0.14);
     transition:
       border-color 150ms ease,
