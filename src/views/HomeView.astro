@@ -1,5 +1,6 @@
 ---
 import AlumniSpotlight from '@/components/AlumniSpotlight.astro';
+import CmsImage from '@/components/CmsImage.astro';
 import Hero from '@/components/Hero.astro';
 import InstagramGallery from '@/components/InstagramGallery.astro';
 import LevanteLogo from '@/components/LevanteLogo.astro';
@@ -153,11 +154,11 @@ const orgShapes = [
               ]}
             >
               <span class="scrap-bg" aria-hidden="true" />
-              <img
+              <CmsImage
                 src={org.data.logo}
                 alt={org.data.name}
-                width="200"
-                height="60"
+                width={200}
+                height={60}
                 loading="lazy"
                 decoding="async"
                 class="h-12 w-auto object-contain"

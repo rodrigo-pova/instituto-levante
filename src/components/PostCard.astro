@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '@/i18n/config';
 import { formatDate, path, useTranslations } from '@/i18n/utils';
+import CmsImage from './CmsImage.astro';
 
 export interface Props {
   locale: Locale;
@@ -60,11 +61,11 @@ const photoFrameClass = photoFrames[index % photoFrames.length];
           class="bg-surface-warm block overflow-hidden"
           style="clip-path: var(--poly-photo-1);"
         >
-          <img
+          <CmsImage
             src={cover}
             alt={coverAlt || title}
-            width="800"
-            height="500"
+            width={800}
+            height={500}
             loading="lazy"
             decoding="async"
             class="aspect-16/10 w-full object-cover transition-transform duration-300 group-hover:scale-105"

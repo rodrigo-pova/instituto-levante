@@ -1,4 +1,6 @@
 ---
+import CmsImage from './CmsImage.astro';
+
 export interface GalleryPhoto {
   src: string;
   alt: string;
@@ -41,11 +43,11 @@ const gridColsClass =
               class:list={['scrap-photo block', theme.frame]}
             >
               <span class="scrap-photo-bg" aria-hidden="true" />
-              <img
+              <CmsImage
                 src={photo.src}
                 alt={photo.alt}
-                width="640"
-                height="480"
+                width={640}
+                height={480}
                 loading="lazy"
                 decoding="async"
                 style={theme.poly}

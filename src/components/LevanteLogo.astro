@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+
 export interface Props {
   variant?: 'badge' | 'wordmark';
   class?: string;
@@ -14,11 +16,12 @@ const {
 
 {
   variant === 'badge' ? (
-    <img
+    <Image
       src="/uploads/levante-badge.svg"
       alt={alt}
-      width="200"
-      height="100"
+      width={200}
+      height={100}
+      loading="eager"
       decoding="async"
       class:list={['block select-none', className]}
     />

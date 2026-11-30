@@ -1,6 +1,7 @@
 ---
 import type { OrgCategory, TierKey } from '@/content.config';
 import type { Locale } from '@/i18n/config';
+import CmsImage from './CmsImage.astro';
 
 export interface OrgItem {
   name: string;
@@ -101,11 +102,11 @@ const cardShapes = [
                       {tierLabels[locale][org.tier]}
                     </span>
                   )}
-                  <img
+                  <CmsImage
                     src={org.logo}
                     alt={org.name}
-                    width="200"
-                    height="60"
+                    width={200}
+                    height={60}
                     loading="lazy"
                     decoding="async"
                     class="h-14 w-auto max-w-full object-contain transition-transform group-hover:scale-105"

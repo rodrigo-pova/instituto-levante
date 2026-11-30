@@ -1,4 +1,6 @@
 ---
+import CmsImage from './CmsImage.astro';
+
 export interface Props {
   badge?: string;
   title: string;
@@ -176,11 +178,11 @@ const isCoral = variant === 'coral';
                   class="bg-surface-warm overflow-hidden"
                   style="clip-path: var(--poly-photo-1);"
                 >
-                  <img
+                  <CmsImage
                     src={image}
                     alt={imageAlt || title}
-                    width="800"
-                    height="500"
+                    width={800}
+                    height={500}
                     loading="eager"
                     decoding="async"
                     class="aspect-16/10 w-full object-cover"

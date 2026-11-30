@@ -1,5 +1,6 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
+import CmsImage from '@/components/CmsImage.astro';
 import Prose from '@/components/Prose.astro';
 import Section from '@/components/Section.astro';
 import type { Locale } from '@/i18n/config';
@@ -111,11 +112,11 @@ const availableLocales: Locale[] = translatedPost ? ['pt-br', 'en'] : [locale];
                 class="bg-surface-warm overflow-hidden"
                 style="clip-path: var(--poly-photo-1);"
               >
-                <img
+                <CmsImage
                   src={post.data.cover}
                   alt={post.data.coverAlt || post.data.title}
-                  width="800"
-                  height="500"
+                  width={960}
+                  height={600}
                   loading="eager"
                   decoding="async"
                   class="aspect-16/10 w-full object-cover"

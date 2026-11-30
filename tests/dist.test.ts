@@ -248,4 +248,26 @@ describe('Production Build Verification (dist/)', () => {
     expect(ptDonateHtml).not.toContain('scrap-net-mask');
     expect(ptTeamHtml).not.toContain('scrap-net-mask');
   });
+
+  it('optimizes CMS raster photos to WebP in dist/_astro and resolves valid og:image files', () => {
+    const ptHomeHtml = readFileSync(resolve(distDir, 'index.html'), 'utf-8');
+    const ptTeamHtml = readFileSync(
+      resolve(distDir, 'equipe', 'index.html'),
+      'utf-8',
+    );
+
+    // Hero, blog cards, gallery, and team avatars render sharp-optimized /_astro/*.webp assets
+    expect(ptHomeHtml).toMatch(
+      /\/_astro\/hero-beach-volleyball\.[^"'\s]+\.webp/,
+    );
+    expect(ptTeamHtml).toMatch(/\/_astro\/team-carol-solberg\.[^"'\s]+\.webp/);
+
+    // Verify og:image points to an existing built JPEG file in dist/_astro/
+    const ogMatch = ptHomeHtml.match(
+      /<meta property="og:image" content="https?:\/\/[^/]+(\/_astro\/[^"]+\.jpg)"/,
+    );
+    expect(ogMatch).not.toBeNull();
+    const ogRelPath = ogMatch![1].replace(/^\//, '');
+    expect(existsSync(resolve(distDir, ogRelPath))).toBe(true);
+  });
 });

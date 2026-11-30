@@ -2,6 +2,7 @@
 import type { TeamGroup } from '@/content.config';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
+import CmsImage from './CmsImage.astro';
 
 export interface TeamMember {
   name: string;
@@ -90,11 +91,11 @@ const regularCardThemes = [
                       {hasPhoto ? (
                         <div class="scrap-photo scrap-photo-coral shrink-0">
                           <span class="scrap-photo-bg" aria-hidden="true" />
-                          <img
-                            src={member.photo}
+                          <CmsImage
+                            src={member.photo!}
                             alt={member.photoAlt || member.name}
-                            width="80"
-                            height="80"
+                            width={80}
+                            height={80}
                             loading="lazy"
                             decoding="async"
                             style="clip-path: var(--poly-photo-1);"

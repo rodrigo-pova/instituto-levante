@@ -2,6 +2,7 @@
 import { bcp47, type Locale } from '@/i18n/config';
 import type { AlternateLink } from '@/i18n/utils';
 import { shouldIndex, siteUrl as fallbackSiteUrl } from '@/lib/env';
+import { resolveOgImageUrl } from '@/lib/images';
 import { settings } from '@/lib/settings';
 
 export interface Props {
@@ -22,9 +23,9 @@ const {
   noindex = false,
 } = Astro.props;
 
-const siteUrl = Astro.site ?? new URL(fallbackSiteUrl);
+const siteUrl = new URL(Astro.site ?? fallbackSiteUrl);
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
-const ogImageUrl = new URL(image, siteUrl).toString();
+const ogImageUrl = await resolveOgImageUrl(image, siteUrl);
 const fullTitle = title.includes(settings.name)
   ? title
   : `${title} | ${settings.name}`;

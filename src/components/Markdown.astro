@@ -1,5 +1,7 @@
 ---
+import { getImage } from 'astro:assets';
 import { marked } from 'marked';
+import { resolveUploadedAsset } from '@/lib/images';
 
 export interface Props {
   content: string;
@@ -7,7 +9,26 @@ export interface Props {
 }
 
 const { content, class: className = '' } = Astro.props;
-const html = await marked.parse(content ?? '');
+let html = await marked.parse(content ?? '');
+
+const imgSrcMatches = [...html.matchAll(/src="(\/uploads\/[^"]+)"/g)];
+for (const match of imgSrcMatches) {
+  const originalSrc = match[1];
+  const asset = resolveUploadedAsset(originalSrc);
+  if (!asset) continue;
+  const optimizedSrc =
+    asset.format === 'svg'
+      ? asset.src
+      : (
+          await getImage({
+            src: asset,
+            width: Math.min(asset.width, 960),
+            format: 'webp',
+            quality: 82,
+          })
+        ).src;
+  html = html.replaceAll(`src="${originalSrc}"`, `src="${optimizedSrc}"`);
+}
 ---
 
 <div

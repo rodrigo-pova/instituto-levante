@@ -4,6 +4,7 @@ import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
 import { buildPixPayload } from '@/lib/pix';
 import { settings } from '@/lib/settings';
+import CmsImage from './CmsImage.astro';
 
 export interface Props {
   locale: Locale;
@@ -144,11 +145,12 @@ const keyTypeLabels: Record<
         <span class="scrap-bg" aria-hidden="true"></span>
         {
           hasCustomQr ? (
-            <img
-              src={settings.pixQrImage}
+            <CmsImage
+              src={settings.pixQrImage!}
               alt="QR Code PIX Instituto Levante"
-              width="220"
-              height="220"
+              width={220}
+              height={220}
+              loading="eager"
               class="h-52 w-52 bg-white object-contain p-2"
             />
           ) : (

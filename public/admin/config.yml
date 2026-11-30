@@ -4,7 +4,7 @@ backend:
   branch: main
   base_url: https://instituto-levante.pages.dev
   auth_endpoint: oauth/authorize
-media_folder: public/uploads
+media_folder: src/assets/uploads
 public_folder: /uploads
 output:
   omit_empty_optional_fields: true
@@ -631,6 +631,8 @@ collections:
                   - label: Arquivo PDF
                     name: file
                     widget: file
+                    media_folder: public/uploads/docs
+                    public_folder: /uploads/docs
                     i18n: duplicate
                 i18n: true
             i18n: true
@@ -1030,6 +1032,8 @@ collections:
               - label: Arquivo PDF
                 name: file
                 widget: file
+                media_folder: public/uploads/docs
+                public_folder: /uploads/docs
                 i18n: duplicate
             i18n: true
         i18n: true
@@ -1177,6 +1181,8 @@ collections:
       - label: Conteúdo do Artigo
         name: body
         widget: markdown
+        media_folder: /src/assets/uploads/blog
+        public_folder: ../../../assets/uploads/blog
         i18n: true
   - name: settings
     label: Configurações Gerais & PIX
