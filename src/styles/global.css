@@ -74,482 +74,488 @@
    unclipped downward shadows, and 100% razor-sharp foreground text & inputs.
    ========================================================================== */
 
-/* --- 0. Coral Top Bar with Irregular Torn Bottom Edge --- */
-.scrap-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  isolation: isolate;
-}
+@layer components {
+  /* --- 0. Coral Top Bar with Irregular Torn Bottom Edge --- */
+  .scrap-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    isolation: isolate;
+  }
 
-.scrap-header-bg {
-  position: absolute;
-  inset: -4px 0 -10px 0;
-  z-index: -1;
-  pointer-events: none;
-  filter: url(#torn-edge) drop-shadow(0 6px 10px rgba(30, 36, 40, 0.24));
-}
+  .scrap-header-bg {
+    position: absolute;
+    inset: -4px 0 -10px 0;
+    z-index: -1;
+    pointer-events: none;
+    filter: url(#torn-edge) drop-shadow(0 6px 10px rgba(30, 36, 40, 0.24));
+  }
 
-.scrap-header-bg::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: var(--color-coral-500);
-  clip-path: polygon(
-    0% 0%,
-    100% 0%,
-    100% 88%,
-    84% 96%,
-    66% 89%,
-    44% 97%,
-    22% 90%,
-    0% 95%
-  );
-}
+  .scrap-header-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-coral-500);
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      100% 88%,
+      84% 96%,
+      66% 89%,
+      44% 97%,
+      22% 90%,
+      0% 95%
+    );
+  }
 
-/* Nav link with Mint cut-paper stamp reveal on hover & Sun Yellow active tab */
-.scrap-nav-link {
-  position: relative;
-  isolation: isolate;
-  z-index: 0;
-  display: inline-flex;
-  align-items: center;
-  color: #ffffff;
-  font-weight: 800;
-  transition: color 160ms ease;
-}
+  /* Nav link with Mint cut-paper stamp reveal on hover & Sun Yellow active tab */
+  .scrap-nav-link {
+    position: relative;
+    isolation: isolate;
+    z-index: 0;
+    display: inline-flex;
+    align-items: center;
+    color: #ffffff;
+    font-weight: 800;
+    transition: color 160ms ease;
+  }
 
-.scrap-nav-link > .scrap-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  filter: url(#torn-edge-sm);
-  opacity: 0;
-  transform: scale(0.86) rotate(-2deg);
-  transition:
-    opacity 160ms ease,
-    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-}
+  .scrap-nav-link > .scrap-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    filter: url(#torn-edge-sm);
+    opacity: 0;
+    transform: scale(0.86) rotate(-2deg);
+    transition:
+      opacity 160ms ease,
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
-.scrap-nav-link > .scrap-bg::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: var(--color-mint-400);
-  clip-path: var(--poly-tag);
-}
+  .scrap-nav-link > .scrap-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-mint-400);
+    clip-path: var(--poly-tag);
+  }
 
-.scrap-nav-link:hover,
-.scrap-nav-link:focus-visible {
-  color: var(--color-ink);
-}
+  .scrap-nav-link:hover,
+  .scrap-nav-link:focus-visible {
+    color: var(--color-ink);
+  }
 
-.scrap-nav-link:hover > .scrap-bg,
-.scrap-nav-link:focus-visible > .scrap-bg {
-  opacity: 1;
-  transform: scale(1) rotate(1.4deg);
-}
+  .scrap-nav-link:hover > .scrap-bg,
+  .scrap-nav-link:focus-visible > .scrap-bg {
+    opacity: 1;
+    transform: scale(1) rotate(1.4deg);
+  }
 
-.scrap-nav-link-active {
-  color: var(--color-ink);
-}
+  .scrap-nav-link-dark {
+    color: var(--color-ink);
+  }
 
-.scrap-nav-link-active > .scrap-bg {
-  opacity: 1;
-  transform: scale(1) rotate(-1.2deg);
-}
+  .scrap-nav-link-active {
+    color: var(--color-ink);
+  }
 
-.scrap-nav-link-active > .scrap-bg::before {
-  background-color: var(--color-sun-400);
-}
+  .scrap-nav-link-active > .scrap-bg {
+    opacity: 1;
+    transform: scale(1) rotate(-1.2deg);
+  }
 
-.scrap-nav-link-active:hover > .scrap-bg {
-  transform: scale(1.03) rotate(-1.6deg);
-}
+  .scrap-nav-link-active > .scrap-bg::before {
+    background-color: var(--color-mint-400);
+  }
 
-/* --- 1. Cut-Paper Cards --- */
-.scrap-card {
-  --scrap-bg: var(--color-surface);
-  --scrap-poly: var(--poly-card-1);
-  position: relative;
-  isolation: isolate;
-  z-index: 0;
-  transition: transform 200ms ease;
-}
+  .scrap-nav-link-active:hover > .scrap-bg {
+    transform: scale(1.03) rotate(-1.6deg);
+  }
 
-.scrap-card > .scrap-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  filter: url(#torn-edge) drop-shadow(0 6px 12px rgba(30, 36, 40, 0.16));
-  transition: filter 200ms ease;
-}
+  /* --- 1. Cut-Paper Cards --- */
+  .scrap-card {
+    --scrap-bg: var(--color-surface);
+    --scrap-poly: var(--poly-card-1);
+    position: relative;
+    isolation: isolate;
+    z-index: 0;
+    transition: transform 200ms ease;
+  }
 
-.scrap-card > .scrap-bg::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: var(--scrap-bg);
-  clip-path: var(--scrap-poly);
-  transition: background-color 200ms ease;
-}
+  .scrap-card > .scrap-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    filter: url(#torn-edge) drop-shadow(0 6px 12px rgba(30, 36, 40, 0.16));
+    transition: filter 200ms ease;
+  }
 
-.scrap-card-interactive:hover {
-  transform: translateY(-2px);
-}
+  .scrap-card > .scrap-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--scrap-bg);
+    clip-path: var(--scrap-poly);
+    transition: background-color 200ms ease;
+  }
 
-.scrap-card-interactive:hover > .scrap-bg {
-  filter: url(#torn-edge) drop-shadow(0 12px 20px rgba(30, 36, 40, 0.22));
-}
+  .scrap-card-interactive:hover {
+    transform: translateY(-2px);
+  }
 
-/* Opt-in colored torn-paper backing ONLY for flagship LIE callout (Slide 7) — strictly downward +y */
-.scrap-backed {
-  --scrap-backing: var(--color-lilac-400);
-}
+  .scrap-card-interactive:hover > .scrap-bg {
+    filter: url(#torn-edge) drop-shadow(0 12px 20px rgba(30, 36, 40, 0.22));
+  }
 
-.scrap-backed > .scrap-backing {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  transform: translate(10px, 10px);
-  filter: url(#torn-edge) drop-shadow(0 6px 12px rgba(30, 36, 40, 0.12));
-}
+  /* Opt-in colored torn-paper backing ONLY for flagship LIE callout (Slide 7) — strictly downward +y */
+  .scrap-backed {
+    --scrap-backing: var(--color-lilac-400);
+  }
 
-.scrap-backed > .scrap-backing::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: var(--scrap-backing);
-  clip-path: var(--scrap-poly);
-}
+  .scrap-backed > .scrap-backing {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    transform: translate(10px, 10px);
+    filter: url(#torn-edge) drop-shadow(0 6px 12px rgba(30, 36, 40, 0.12));
+  }
 
-/* Card Solid Color Variants */
-.scrap-card-coral {
-  --scrap-bg: var(--color-coral-500);
-  color: #ffffff;
-}
-.scrap-card-mint {
-  --scrap-bg: var(--color-mint-400);
-  color: var(--color-ink);
-}
-.scrap-card-sun {
-  --scrap-bg: var(--color-sun-400);
-  color: var(--color-ink);
-}
-.scrap-card-lilac {
-  --scrap-bg: var(--color-lilac-400);
-  color: var(--color-ink);
-}
-.scrap-card-paper {
-  --scrap-bg: #ffffff;
-  color: var(--color-ink);
-}
-.scrap-card-warm {
-  --scrap-bg: var(--color-surface-warm);
-  color: var(--color-ink);
-}
-.scrap-card-ink {
-  --scrap-bg: var(--color-ink);
-  color: #ffffff;
-}
+  .scrap-backed > .scrap-backing::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--scrap-backing);
+    clip-path: var(--scrap-poly);
+  }
 
-/* Non-rectangular Card Polygon Shapes */
-.scrap-shape-1 {
-  --scrap-poly: var(--poly-card-1);
-}
-.scrap-shape-2 {
-  --scrap-poly: var(--poly-card-2);
-}
-.scrap-shape-3 {
-  --scrap-poly: var(--poly-card-3);
-}
-.scrap-shape-4 {
-  --scrap-poly: var(--poly-card-4);
-}
-.scrap-shape-trapezoid {
-  --scrap-poly: var(--poly-trapezoid);
-}
+  /* Card Solid Color Variants */
+  .scrap-card-coral {
+    --scrap-bg: var(--color-coral-500);
+    color: #ffffff;
+  }
+  .scrap-card-mint {
+    --scrap-bg: var(--color-mint-400);
+    color: var(--color-ink);
+  }
+  .scrap-card-sun {
+    --scrap-bg: var(--color-sun-400);
+    color: var(--color-ink);
+  }
+  .scrap-card-lilac {
+    --scrap-bg: var(--color-lilac-400);
+    color: var(--color-ink);
+  }
+  .scrap-card-paper {
+    --scrap-bg: #ffffff;
+    color: var(--color-ink);
+  }
+  .scrap-card-warm {
+    --scrap-bg: var(--color-surface-warm);
+    color: var(--color-ink);
+  }
+  .scrap-card-ink {
+    --scrap-bg: var(--color-ink);
+    color: #ffffff;
+  }
 
-/* --- 2. Cut-Paper Solid Buttons --- */
-.scrap-btn {
-  --btn-bg: var(--color-coral-600);
-  --btn-bg-hover: var(--color-coral-700);
-  --btn-poly: var(--poly-btn-1);
-  position: relative;
-  isolation: isolate;
-  z-index: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-weight: 800;
-  cursor: pointer;
-  text-decoration: none;
-  transition: transform 160ms ease;
-}
+  /* Non-rectangular Card Polygon Shapes */
+  .scrap-shape-1 {
+    --scrap-poly: var(--poly-card-1);
+  }
+  .scrap-shape-2 {
+    --scrap-poly: var(--poly-card-2);
+  }
+  .scrap-shape-3 {
+    --scrap-poly: var(--poly-card-3);
+  }
+  .scrap-shape-4 {
+    --scrap-poly: var(--poly-card-4);
+  }
+  .scrap-shape-trapezoid {
+    --scrap-poly: var(--poly-trapezoid);
+  }
 
-.scrap-btn > .scrap-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  filter: url(#torn-edge-sm) drop-shadow(2px 4px 0 rgba(30, 36, 40, 0.28));
-  transition: filter 160ms ease;
-}
+  /* --- 2. Cut-Paper Solid Buttons --- */
+  .scrap-btn {
+    --btn-bg: var(--color-coral-600);
+    --btn-bg-hover: var(--color-coral-700);
+    --btn-poly: var(--poly-btn-1);
+    position: relative;
+    isolation: isolate;
+    z-index: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 160ms ease;
+  }
 
-.scrap-btn > .scrap-bg::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: var(--btn-bg);
-  clip-path: var(--btn-poly);
-  transition: background-color 160ms ease;
-}
+  .scrap-btn > .scrap-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    filter: url(#torn-edge-sm) drop-shadow(2px 4px 0 rgba(30, 36, 40, 0.28));
+    transition: filter 160ms ease;
+  }
 
-.scrap-btn:hover {
-  transform: translateY(-2px);
-}
+  .scrap-btn > .scrap-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--btn-bg);
+    clip-path: var(--btn-poly);
+    transition: background-color 160ms ease;
+  }
 
-.scrap-btn:hover > .scrap-bg {
-  filter: url(#torn-edge-sm) drop-shadow(3px 6px 0 rgba(30, 36, 40, 0.32));
-}
+  .scrap-btn:hover {
+    transform: translateY(-2px);
+  }
 
-.scrap-btn:hover > .scrap-bg::before {
-  background-color: var(--btn-bg-hover);
-}
+  .scrap-btn:hover > .scrap-bg {
+    filter: url(#torn-edge-sm) drop-shadow(3px 6px 0 rgba(30, 36, 40, 0.32));
+  }
 
-.scrap-btn:active {
-  transform: translateY(1.5px);
-}
+  .scrap-btn:hover > .scrap-bg::before {
+    background-color: var(--btn-bg-hover);
+  }
 
-.scrap-btn:active > .scrap-bg {
-  filter: url(#torn-edge-sm) drop-shadow(1px 2px 0 rgba(30, 36, 40, 0.22));
-}
+  .scrap-btn:active {
+    transform: translateY(1.5px);
+  }
 
-.scrap-btn-alt {
-  --btn-poly: var(--poly-btn-2);
-}
+  .scrap-btn:active > .scrap-bg {
+    filter: url(#torn-edge-sm) drop-shadow(1px 2px 0 rgba(30, 36, 40, 0.22));
+  }
 
-.scrap-btn-coral {
-  --btn-bg: var(--color-coral-600);
-  --btn-bg-hover: var(--color-coral-700);
-  color: #ffffff;
-}
+  .scrap-btn-alt {
+    --btn-poly: var(--poly-btn-2);
+  }
 
-.scrap-btn-sun {
-  --btn-bg: var(--color-sun-400);
-  --btn-bg-hover: var(--color-sun-500);
-  color: var(--color-ink);
-}
+  .scrap-btn-coral {
+    --btn-bg: var(--color-coral-600);
+    --btn-bg-hover: var(--color-coral-700);
+    color: #ffffff;
+  }
 
-.scrap-btn-mint {
-  --btn-bg: var(--color-mint-400);
-  --btn-bg-hover: #49b7a5;
-  color: var(--color-ink);
-}
+  .scrap-btn-sun {
+    --btn-bg: var(--color-sun-400);
+    --btn-bg-hover: var(--color-sun-500);
+    color: var(--color-ink);
+  }
 
-.scrap-btn-lilac {
-  --btn-bg: var(--color-lilac-400);
-  --btn-bg-hover: #bd85c9;
-  color: var(--color-ink);
-}
+  .scrap-btn-mint {
+    --btn-bg: var(--color-mint-400);
+    --btn-bg-hover: #49b7a5;
+    color: var(--color-ink);
+  }
 
-.scrap-btn-ink {
-  --btn-bg: var(--color-ink);
-  --btn-bg-hover: var(--color-coral-600);
-  color: #ffffff;
-}
+  .scrap-btn-lilac {
+    --btn-bg: var(--color-lilac-400);
+    --btn-bg-hover: #bd85c9;
+    color: var(--color-ink);
+  }
 
-.scrap-btn-paper {
-  --btn-bg: #ffffff;
-  --btn-bg-hover: var(--color-sun-100);
-  color: var(--color-ink);
-}
+  .scrap-btn-ink {
+    --btn-bg: var(--color-ink);
+    --btn-bg-hover: var(--color-coral-600);
+    color: #ffffff;
+  }
 
-/* --- 3. Cut-Paper Tags & Label Strips (like Page 7 & Page 8) --- */
-.scrap-tag {
-  --tag-bg: var(--color-sun-400);
-  position: relative;
-  isolation: isolate;
-  z-index: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
+  .scrap-btn-paper {
+    --btn-bg: #ffffff;
+    --btn-bg-hover: var(--color-sun-100);
+    color: var(--color-ink);
+  }
 
-.scrap-tag > .scrap-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  filter: url(#torn-edge-sm);
-}
+  /* --- 3. Cut-Paper Tags & Label Strips (like Page 7 & Page 8) --- */
+  .scrap-tag {
+    --tag-bg: var(--color-sun-400);
+    position: relative;
+    isolation: isolate;
+    z-index: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
 
-.scrap-tag > .scrap-bg::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: var(--tag-bg);
-  clip-path: var(--poly-tag);
-}
+  .scrap-tag > .scrap-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    filter: url(#torn-edge-sm);
+  }
 
-.scrap-tag-sun {
-  --tag-bg: var(--color-sun-400);
-  color: var(--color-ink);
-}
-.scrap-tag-mint {
-  --tag-bg: var(--color-mint-400);
-  color: var(--color-ink);
-}
-.scrap-tag-lilac {
-  --tag-bg: var(--color-lilac-400);
-  color: var(--color-ink);
-}
-.scrap-tag-coral {
-  --tag-bg: var(--color-coral-600);
-  color: #ffffff;
-}
-.scrap-tag-paper {
-  --tag-bg: #ffffff;
-  color: var(--color-coral-600);
-}
-.scrap-tag-ink {
-  --tag-bg: var(--color-ink);
-  color: #ffffff;
-}
+  .scrap-tag > .scrap-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--tag-bg);
+    clip-path: var(--poly-tag);
+  }
 
-/* --- 4. Photo Frames with Colored Torn-Paper Backing (Slides 4, 5, 6 — strictly downward +y) --- */
-.scrap-photo {
-  --photo-frame-bg: var(--color-mint-400);
-  --photo-poly: var(--poly-photo-1);
-  --photo-offset-x: 10px;
-  --photo-offset-y: 10px;
-  position: relative;
-  isolation: isolate;
-  z-index: 0;
-}
+  .scrap-tag-sun {
+    --tag-bg: var(--color-sun-400);
+    color: var(--color-ink);
+  }
+  .scrap-tag-mint {
+    --tag-bg: var(--color-mint-400);
+    color: var(--color-ink);
+  }
+  .scrap-tag-lilac {
+    --tag-bg: var(--color-lilac-400);
+    color: var(--color-ink);
+  }
+  .scrap-tag-coral {
+    --tag-bg: var(--color-coral-600);
+    color: #ffffff;
+  }
+  .scrap-tag-paper {
+    --tag-bg: #ffffff;
+    color: var(--color-coral-600);
+  }
+  .scrap-tag-ink {
+    --tag-bg: var(--color-ink);
+    color: #ffffff;
+  }
 
-.scrap-photo > .scrap-photo-bg {
-  position: absolute;
-  inset: -4px;
-  z-index: -1;
-  pointer-events: none;
-  transform: translate(var(--photo-offset-x), var(--photo-offset-y));
-  filter: url(#torn-edge) drop-shadow(0 6px 12px rgba(30, 36, 40, 0.16));
-}
+  /* --- 4. Photo Frames with Colored Torn-Paper Backing (Slides 4, 5, 6 — strictly downward +y) --- */
+  .scrap-photo {
+    --photo-frame-bg: var(--color-mint-400);
+    --photo-poly: var(--poly-photo-1);
+    --photo-offset-x: 10px;
+    --photo-offset-y: 10px;
+    position: relative;
+    isolation: isolate;
+    z-index: 0;
+  }
 
-.scrap-photo > .scrap-photo-bg::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: var(--photo-frame-bg);
-  clip-path: var(--photo-poly);
-}
+  .scrap-photo > .scrap-photo-bg {
+    position: absolute;
+    inset: -4px;
+    z-index: -1;
+    pointer-events: none;
+    transform: translate(var(--photo-offset-x), var(--photo-offset-y));
+    filter: url(#torn-edge) drop-shadow(0 6px 12px rgba(30, 36, 40, 0.16));
+  }
 
-.scrap-photo-mint {
-  --photo-frame-bg: var(--color-mint-400);
-  --photo-offset-x: -10px;
-  --photo-offset-y: 10px;
-}
-.scrap-photo-lilac {
-  --photo-frame-bg: var(--color-lilac-400);
-  --photo-offset-x: 10px;
-  --photo-offset-y: 10px;
-}
-.scrap-photo-sun {
-  --photo-frame-bg: var(--color-sun-400);
-  --photo-offset-x: 10px;
-  --photo-offset-y: 10px;
-}
-.scrap-photo-coral {
-  --photo-frame-bg: var(--color-coral-500);
-  --photo-offset-x: 8px;
-  --photo-offset-y: 8px;
-}
+  .scrap-photo > .scrap-photo-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--photo-frame-bg);
+    clip-path: var(--photo-poly);
+  }
 
-/* --- 5. Circular Cut-Paper Icon Stamp (Page 9 Contrapartida) --- */
-.scrap-stamp {
-  --stamp-bg: var(--color-coral-500);
-  position: relative;
-  isolation: isolate;
-  z-index: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
+  .scrap-photo-mint {
+    --photo-frame-bg: var(--color-mint-400);
+    --photo-offset-x: -10px;
+    --photo-offset-y: 10px;
+  }
+  .scrap-photo-lilac {
+    --photo-frame-bg: var(--color-lilac-400);
+    --photo-offset-x: 10px;
+    --photo-offset-y: 10px;
+  }
+  .scrap-photo-sun {
+    --photo-frame-bg: var(--color-sun-400);
+    --photo-offset-x: 10px;
+    --photo-offset-y: 10px;
+  }
+  .scrap-photo-coral {
+    --photo-frame-bg: var(--color-coral-500);
+    --photo-offset-x: 8px;
+    --photo-offset-y: 8px;
+  }
 
-.scrap-stamp::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-color: var(--stamp-bg);
-  border-radius: 50%;
-  filter: url(#torn-edge-sm);
-  pointer-events: none;
-}
+  /* --- 5. Circular Cut-Paper Icon Stamp (Page 9 Contrapartida) --- */
+  .scrap-stamp {
+    --stamp-bg: var(--color-coral-500);
+    position: relative;
+    isolation: isolate;
+    z-index: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 
-/* --- 6. Bold Cut-Paper Stat Underline (Page 3: "4 anos", "+ de 160") --- */
-.scrap-underline {
-  position: relative;
-  display: inline-block;
-  padding-bottom: 0.2rem;
-}
+  .scrap-stamp::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--stamp-bg);
+    border-radius: 50%;
+    filter: url(#torn-edge-sm);
+    pointer-events: none;
+  }
 
-.scrap-underline::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 5px;
-  background-color: currentColor;
-  clip-path: polygon(0% 25%, 100% 0%, 98% 100%, 2% 80%);
-}
+  /* --- 6. Bold Cut-Paper Stat Underline (Page 3: "4 anos", "+ de 160") --- */
+  .scrap-underline {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.2rem;
+  }
 
-/* --- 7. Perspective Volleyball Net Texture Mask (Pages 1 & 8 — use sparingly!) --- */
-.scrap-net-mask {
-  -webkit-mask-image: url('/uploads/volleyball-net-mask.png');
-  mask-image: url('/uploads/volleyball-net-mask.png');
-  -webkit-mask-size: cover;
-  mask-size: cover;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-}
+  .scrap-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 5px;
+    background-color: currentColor;
+    clip-path: polygon(0% 25%, 100% 0%, 98% 100%, 2% 80%);
+  }
 
-/* --- 8. Cut-Paper Form Inputs --- */
-.scrap-input {
-  border-radius: 0;
-  border: 2px solid var(--color-ink);
-  background-color: #ffffff;
-  color: var(--color-ink);
-  box-shadow: 3px 3px 0 0 rgba(30, 36, 40, 0.14);
-  transition:
-    border-color 150ms ease,
-    box-shadow 150ms ease;
-}
+  /* --- 7. Perspective Volleyball Net Texture Mask (Pages 1 & 8 — use sparingly!) --- */
+  .scrap-net-mask {
+    -webkit-mask-image: url('/uploads/volleyball-net-mask.png');
+    mask-image: url('/uploads/volleyball-net-mask.png');
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
 
-.scrap-input:focus {
-  border-color: var(--color-coral-600);
-  box-shadow: 4px 4px 0 0 var(--color-mint-400);
-  outline: none;
-}
+  /* --- 8. Cut-Paper Form Inputs --- */
+  .scrap-input {
+    border-radius: 0;
+    border: 2px solid var(--color-ink);
+    background-color: #ffffff;
+    color: var(--color-ink);
+    box-shadow: 3px 3px 0 0 rgba(30, 36, 40, 0.14);
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
 
-/* --- 9. Torn Edge Helpers --- */
-.scrap-torn-edge {
-  filter: url(#torn-edge);
-}
+  .scrap-input:focus {
+    border-color: var(--color-coral-600);
+    box-shadow: 4px 4px 0 0 var(--color-mint-400);
+    outline: none;
+  }
 
-.scrap-torn-edge-sm {
-  filter: url(#torn-edge-sm);
+  /* --- 9. Torn Edge Helpers --- */
+  .scrap-torn-edge {
+    filter: url(#torn-edge);
+  }
+
+  .scrap-torn-edge-sm {
+    filter: url(#torn-edge-sm);
+  }
 }
 
 /* Respect reduced motion preferences */

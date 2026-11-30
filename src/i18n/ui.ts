@@ -1,6 +1,7 @@
 export const ui = {
   'pt-br': {
     // Navigation
+    'nav.home': 'Início',
     'nav.about': 'Sobre',
     'nav.team': 'Equipe',
     'nav.partners': 'Parcerias & Patrocínio',
@@ -71,6 +72,7 @@ export const ui = {
   },
   en: {
     // Navigation
+    'nav.home': 'Home',
     'nav.about': 'About',
     'nav.team': 'Team',
     'nav.partners': 'Partners & Sponsorship',

@@ -17,6 +17,7 @@ const { locale, routeKey, alternates } = Astro.props;
 const t = useTranslations(locale);
 
 const navItems: Array<{ key: RouteKey; labelKey: UIKey }> = [
+  { key: 'home', labelKey: 'nav.home' },
   { key: 'about', labelKey: 'nav.about' },
   { key: 'team', labelKey: 'nav.team' },
   { key: 'partners', labelKey: 'nav.partners' },
@@ -60,7 +61,7 @@ const isActive = (key: RouteKey) =>
               href={path(item.key, locale)}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'scrap-nav-link px-3.5 py-2 text-sm',
+                'scrap-nav-link px-2.5 py-2 text-sm whitespace-nowrap xl:px-3.5',
                 active && 'scrap-nav-link-active',
               ]}
             >
@@ -123,39 +124,38 @@ const isActive = (key: RouteKey) =>
               d="M6 18L18 6M6 6l12 12"></path>
           </svg>
         </summary>
-        <div
-          class="scrap-card scrap-card-paper scrap-shape-2 absolute right-0 mt-3 w-64 origin-top-right p-4"
-        >
-          <span class="scrap-bg" aria-hidden="true"></span>
-          <nav aria-label="Mobile" class="flex flex-col gap-1.5">
-            {
-              navItems.map((item) => {
-                const active = isActive(item.key);
-                return (
-                  <a
-                    href={path(item.key, locale)}
-                    aria-current={active ? 'page' : undefined}
-                    class:list={[
-                      'px-3.5 py-2.5 text-sm font-extrabold transition-colors',
-                      active
-                        ? 'scrap-tag scrap-tag-sun text-ink'
-                        : 'text-ink hover:bg-mint-100',
-                    ]}
-                  >
-                    <span class="scrap-bg" aria-hidden="true" />
-                    {t(item.labelKey)}
-                  </a>
-                );
-              })
-            }
-            <hr class="border-ink/15 my-1.5 border-t-2" />
-            <a
-              href={path('getInvolved', locale)}
-              class="text-coral-600 hover:bg-sun-100 px-3.5 py-2 text-sm font-extrabold"
-            >
-              {t('nav.getInvolved')} →
-            </a>
-          </nav>
+        <div class="absolute top-full right-0 z-50 mt-3 w-64 origin-top-right">
+          <div class="scrap-card scrap-card-paper scrap-shape-2 p-4">
+            <span class="scrap-bg" aria-hidden="true"></span>
+            <nav aria-label="Mobile" class="flex flex-col gap-1.5">
+              {
+                navItems.map((item) => {
+                  const active = isActive(item.key);
+                  return (
+                    <a
+                      href={path(item.key, locale)}
+                      aria-current={active ? 'page' : undefined}
+                      class:list={[
+                        'scrap-nav-link scrap-nav-link-dark w-full px-3.5 py-2.5 text-sm',
+                        active && 'scrap-nav-link-active',
+                      ]}
+                    >
+                      <span class="scrap-bg" aria-hidden="true" />
+                      {t(item.labelKey)}
+                    </a>
+                  );
+                })
+              }
+              <hr class="border-ink/15 my-1.5 border-t-2" />
+              <a
+                href={path('getInvolved', locale)}
+                class="scrap-nav-link scrap-nav-link-dark text-coral-600 hover:text-ink w-full px-3.5 py-2 text-sm"
+              >
+                <span class="scrap-bg" aria-hidden="true"></span>
+                {t('nav.getInvolved')} →
+              </a>
+            </nav>
+          </div>
         </div>
       </details>
     </div>
