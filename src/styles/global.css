@@ -79,6 +79,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
     color: var(--color-ink);
     background-color: var(--color-surface-warm);
     font-family: var(--font-sans);
@@ -110,10 +111,17 @@
     isolation: isolate;
   }
 
+  .scrap-header-wrap {
+    position: absolute;
+    inset: -6px 0 -28px 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
   .scrap-header-bg {
     position: absolute;
-    inset: -6px -6px -12px -6px;
-    z-index: -1;
+    inset: 0 -6px 16px -6px;
     pointer-events: none;
     filter: url(#torn-edge) drop-shadow(0 3px 7px rgba(30, 36, 40, 0.12));
     will-change: filter;
