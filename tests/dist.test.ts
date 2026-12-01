@@ -208,7 +208,7 @@ describe('Production Build Verification (dist/)', () => {
     expect(ptHomeHtml).toContain('hreflang="en-US"');
   });
 
-  it('includes extracted scrapbook brand assets, SVG torn-edge filters, and sparse net texture', () => {
+  it('includes extracted scrapbook brand assets and sparse net texture', () => {
     expect(existsSync(resolve(distDir, 'uploads', 'levante-badge.svg'))).toBe(
       true,
     );
@@ -233,8 +233,6 @@ describe('Production Build Verification (dist/)', () => {
       'utf-8',
     );
 
-    expect(ptHomeHtml).toContain('id="torn-edge"');
-    expect(ptHomeHtml).toContain('id="torn-edge-sm"');
     expect(ptHomeHtml).toContain('/uploads/levante-badge.svg');
     expect(ptHomeHtml).toContain('scrap-header');
     expect(ptHomeHtml).toContain('scrap-nav-link');

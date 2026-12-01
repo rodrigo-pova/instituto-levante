@@ -79,7 +79,6 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    overflow-x: clip;
     color: var(--color-ink);
     background-color: var(--color-surface-warm);
     font-family: var(--font-sans);
@@ -92,18 +91,18 @@
 }
 
 /* ==========================================================================
-   UNIFIED SCRAPBOOK & TORN-PAPER ARCHITECTURE (APRESENTACAO 2026)
-   Every cut-paper element (Header, Cards, Buttons, Tags, Nav Stamps, Photos,
-   Hero/Footer Wedges) uses the exact same 2-layer pipeline:
+   UNIFIED SCRAPBOOK CUT-PAPER ARCHITECTURE (APRESENTACAO 2026)
+   Every cut-paper element (Header, Cards, Buttons, Tags, Nav Stamps, Photos)
+   uses a fast GPU-composited 2-layer pipeline:
      1. Inner ::before clips the solid fill to a 2D polygon (clip-path).
      2. Outer .scrap-bg / .scrap-photo-bg / .scrap-header-bg applies
-        filter: url(#torn-edge) + drop-shadow() AFTER the polygon clip!
-   Result: exact 2D non-rectangular polygons, 100% unclipped soft torn edges,
-   unclipped downward shadows, and 100% razor-sharp foreground text & inputs.
+        drop-shadow() AFTER the polygon clip so shadows follow the cut edge.
+   Result: exact 2D non-rectangular polygons, unclipped downward shadows,
+   60fps scrolling/hover, and 100% razor-sharp foreground text & inputs.
    ========================================================================== */
 
 @layer components {
-  /* --- 0. Coral Top Bar with Irregular Torn Bottom Edge --- */
+  /* --- 0. Coral Top Bar with Cut-Paper Bottom Edge --- */
   .scrap-header {
     position: sticky;
     top: 0;
@@ -111,20 +110,12 @@
     isolation: isolate;
   }
 
-  .scrap-header-wrap {
-    position: absolute;
-    inset: -6px 0 -28px 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
   .scrap-header-bg {
     position: absolute;
-    inset: 0 -6px 16px -6px;
+    inset: -6px 0 -12px 0;
+    z-index: -1;
     pointer-events: none;
-    filter: url(#torn-edge) drop-shadow(0 3px 7px rgba(30, 36, 40, 0.12));
-    will-change: filter;
+    filter: drop-shadow(0 3px 7px rgba(30, 36, 40, 0.12));
   }
 
   .scrap-header-bg::before {
@@ -144,51 +135,45 @@
     );
   }
 
-  /* Coral Hero Sheet with Subtle Organic Torn Bottom Edge */
-  .scrap-hero-bg {
+  /* Coral Hero Sheet with Subtle Organic Cut-Paper Bottom Edge (pure clip-path, no full-bleed SVG filter) */
+  .scrap-hero-sheet {
     position: absolute;
-    inset: -4px -6px -6px -6px;
+    inset: -4px 0 -6px 0;
     z-index: -1;
-    pointer-events: none;
-    filter: url(#torn-edge) drop-shadow(0 4px 10px rgba(30, 36, 40, 0.09));
-  }
-
-  .scrap-hero-bg-inner {
-    position: absolute;
-    inset: 0;
     overflow: hidden;
+    pointer-events: none;
     background-color: var(--color-coral-500);
     clip-path: polygon(
       0% 0%,
       100% 0%,
       100% calc(100% - 4px),
-      74% calc(100% - 2px),
-      46% calc(100% - 5px),
-      21% calc(100% - 2.5px),
-      0% calc(100% - 4.5px)
+      86% calc(100% - 1.5px),
+      72% calc(100% - 4.5px),
+      58% calc(100% - 2px),
+      44% calc(100% - 5px),
+      30% calc(100% - 2px),
+      15% calc(100% - 4px),
+      0% calc(100% - 2.5px)
     );
   }
 
-  /* Closing Coral Callout Sheet with Subtle Organic Torn Top Edge */
-  .scrap-band-bg {
+  /* Closing Coral Callout Sheet with Subtle Organic Cut-Paper Top Edge (pure clip-path, no full-bleed SVG filter) */
+  .scrap-band-sheet {
     position: absolute;
-    inset: -6px -6px 0 -6px;
+    inset: -6px 0 0 0;
     z-index: -1;
-    pointer-events: none;
-    filter: url(#torn-edge) drop-shadow(0 -3px 10px rgba(30, 36, 40, 0.08));
-  }
-
-  .scrap-band-bg-inner {
-    position: absolute;
-    inset: 0;
     overflow: hidden;
+    pointer-events: none;
     background-color: var(--color-coral-500);
     clip-path: polygon(
       0% 4px,
-      26% 2px,
-      54% 5px,
-      79% 2.5px,
-      100% 4.5px,
+      14% 1.5px,
+      28% 4.5px,
+      42% 2px,
+      56% 5px,
+      70% 2px,
+      85% 4px,
+      100% 2.5px,
       100% 100%,
       0% 100%
     );
@@ -211,7 +196,6 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    filter: url(#torn-edge-sm);
     opacity: 0;
     transform: scale(0.86) rotate(-2deg);
     transition:
@@ -292,8 +276,7 @@
     margin: 0 !important;
     z-index: -1;
     pointer-events: none;
-    filter: url(#torn-edge) drop-shadow(0 6px 12px rgba(30, 36, 40, 0.16));
-    transition: filter 200ms ease;
+    filter: drop-shadow(0 6px 12px rgba(30, 36, 40, 0.16));
   }
 
   .scrap-card > .scrap-bg::before {
@@ -310,10 +293,10 @@
   }
 
   .scrap-card-interactive:hover > .scrap-bg {
-    filter: url(#torn-edge) drop-shadow(0 12px 20px rgba(30, 36, 40, 0.22));
+    filter: drop-shadow(0 12px 20px rgba(30, 36, 40, 0.22));
   }
 
-  /* Opt-in colored torn-paper backing ONLY for flagship LIE callout (Slide 7) — strictly downward +y */
+  /* Opt-in colored cut-paper backing ONLY for flagship LIE callout (Slide 7) — strictly downward +y */
   .scrap-backed {
     --scrap-backing: var(--color-lilac-400);
   }
@@ -325,7 +308,7 @@
     z-index: -2;
     pointer-events: none;
     transform: translate(10px, 10px);
-    filter: url(#torn-edge) drop-shadow(0 6px 12px rgba(30, 36, 40, 0.12));
+    filter: drop-shadow(0 6px 12px rgba(30, 36, 40, 0.12));
   }
 
   .scrap-backed > .scrap-backing::before {
@@ -406,8 +389,7 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    filter: url(#torn-edge-sm) drop-shadow(2px 4px 0 rgba(30, 36, 40, 0.28));
-    transition: filter 160ms ease;
+    filter: drop-shadow(2px 4px 0 rgba(30, 36, 40, 0.28));
   }
 
   .scrap-btn > .scrap-bg::before {
@@ -424,7 +406,7 @@
   }
 
   .scrap-btn:hover > .scrap-bg {
-    filter: url(#torn-edge-sm) drop-shadow(3px 6px 0 rgba(30, 36, 40, 0.32));
+    filter: drop-shadow(3px 6px 0 rgba(30, 36, 40, 0.32));
   }
 
   .scrap-btn:hover > .scrap-bg::before {
@@ -436,7 +418,7 @@
   }
 
   .scrap-btn:active > .scrap-bg {
-    filter: url(#torn-edge-sm) drop-shadow(1px 2px 0 rgba(30, 36, 40, 0.22));
+    filter: drop-shadow(1px 2px 0 rgba(30, 36, 40, 0.22));
   }
 
   .scrap-btn-alt {
@@ -498,7 +480,7 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    filter: url(#torn-edge-sm) drop-shadow(0 2px 4px rgba(30, 36, 40, 0.1));
+    filter: drop-shadow(0 2px 4px rgba(30, 36, 40, 0.1));
   }
 
   .scrap-tag > .scrap-bg::before {
@@ -551,7 +533,7 @@
     z-index: -1;
     pointer-events: none;
     transform: translate(var(--photo-offset-x), var(--photo-offset-y));
-    filter: url(#torn-edge) drop-shadow(0 6px 12px rgba(30, 36, 40, 0.16));
+    filter: drop-shadow(0 6px 12px rgba(30, 36, 40, 0.16));
   }
 
   .scrap-photo > .scrap-photo-bg::before {
@@ -601,7 +583,6 @@
     z-index: -1;
     background-color: var(--stamp-bg);
     border-radius: 50%;
-    filter: url(#torn-edge-sm);
     pointer-events: none;
   }
 
@@ -670,15 +651,6 @@
   /* Subtle paper-sheet seam between consecutive sections */
   .scrap-section + .scrap-section {
     border-top: 1px solid rgba(30, 36, 40, 0.07);
-  }
-
-  /* --- 9. Torn Edge Helpers --- */
-  .scrap-torn-edge {
-    filter: url(#torn-edge);
-  }
-
-  .scrap-torn-edge-sm {
-    filter: url(#torn-edge-sm);
   }
 }
 
