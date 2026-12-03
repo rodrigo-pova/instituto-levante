@@ -33,18 +33,17 @@ const isActive = (key: RouteKey) =>
 <header class="scrap-header">
   <div class="scrap-header-bg" aria-hidden="true"></div>
   <div
-    class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 pt-3 pb-4 sm:px-6 lg:px-8"
+    class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 pt-3 pb-4 sm:gap-4 sm:px-6 lg:px-8"
   >
-    <!-- Authentic Sticker Badge Logo (complete 4-sided Mint frame + white cut-paper halo) -->
     <a
       href={path('home', locale)}
-      class="group flex items-center gap-3 transition-transform hover:-rotate-2"
+      class="group flex shrink-0 items-center gap-3 transition-transform hover:-rotate-2"
       aria-label={settings.name}
     >
       <LevanteLogo
         variant="badge"
         alt={settings.name}
-        class="h-11 w-auto drop-shadow-xs sm:h-13"
+        class="h-10 w-auto drop-shadow-xs sm:h-13"
       />
     </a>
 
@@ -86,21 +85,22 @@ const isActive = (key: RouteKey) =>
     </div>
 
     <!-- Mobile Menu & Quick Actions -->
-    <div class="flex items-center gap-2.5 lg:hidden">
+    <div class="flex items-center gap-2 sm:gap-3 lg:hidden">
       <LanguageSwitcher locale={locale} alternates={alternates} />
       <a
         href={path('donate', locale)}
-        class="scrap-btn scrap-btn-mint px-3.5 py-1.5 text-xs"
+        class="scrap-btn scrap-btn-mint min-h-11 min-w-18 touch-manipulation px-4 py-2.5 text-sm"
         ><span class="scrap-bg" aria-hidden="true"></span>
-        {t('nav.donate')}
+        <span aria-hidden="true">♥</span>
+        <span>{t('nav.donate')}</span>
       </a>
       <details class="group relative">
         <summary
-          class="scrap-btn scrap-btn-paper flex list-none items-center justify-center p-2 [&::-webkit-details-marker]:hidden"
+          class="scrap-btn scrap-btn-paper flex h-11 w-11 touch-manipulation list-none items-center justify-center [&::-webkit-details-marker]:hidden"
           aria-label={t('nav.menu')}
           ><span class="scrap-bg" aria-hidden="true"></span>
           <svg
-            class="h-5 w-5 group-open:hidden"
+            class="h-6 w-6 group-open:hidden"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -112,7 +112,7 @@ const isActive = (key: RouteKey) =>
               d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
           <svg
-            class="hidden h-5 w-5 group-open:block"
+            class="hidden h-6 w-6 group-open:block"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -136,7 +136,7 @@ const isActive = (key: RouteKey) =>
                       href={path(item.key, locale)}
                       aria-current={active ? 'page' : undefined}
                       class:list={[
-                        'scrap-nav-link scrap-nav-link-dark w-full px-3.5 py-2.5 text-sm',
+                        'scrap-nav-link scrap-nav-link-dark min-h-11 w-full touch-manipulation px-4 py-3 text-base',
                         active && 'scrap-nav-link-active',
                       ]}
                     >
