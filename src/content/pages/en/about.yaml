@@ -1,6 +1,6 @@
 hero:
   title: 'About Instituto Levante'
-  subtitle: 'Born on the sand in 2021 to unite beach volleyball, education, culture, and care for children and teenagers from Rio de Janeiro communities.'
+  subtitle: 'Born on the sand in 2021 to unite volleyball, education, culture, and care for children and teenagers from Rio de Janeiro communities.'
   image: '/uploads/about-beach-community.jpg'
 
 story:
@@ -8,25 +8,25 @@ story:
   body: |
     **Instituto Levante** was founded in **2021** by Olympic beach volleyball athlete **Carol Solberg** with the purpose of creating real pathways for social transformation through sport and education.
 
-    Over **4 years of continuous work**, we have grown to serve **more than 160 children and adolescents** from **Rocinha, Vidigal, Cruzada São Sebastião, Pavão-Pavãozinho, and Ladeira dos Guararapes**, offering completely free classes across two training hubs in Rio de Janeiro.
+    Since then, we have grown to serve **more than 160 children and adolescents** from **Rocinha, Vidigal, Cruzada São Sebastião, Pavão-Pavãozinho, and Ladeira dos Guararapes**, offering 100% free classes at **Leblon Beach** and, since **April 2025**, at our **Guararapes Hub** in Cosme Velho.
 
-    Beach volleyball is our starting point. Around the court, we built a holistic care ecosystem combining **nutritious snacks every class**, **Biblioteca Levante**, **pedagogical workshops**, **environmental education** (*“Take your trash, leave love ♥”*), **monthly birthday celebrations**, **cultural outings**, and an **18-person multidisciplinary team** — including coaches, a psychologist, a social worker, university interns, volunteers, and paid alumni monitors.
+    Volleyball is our starting point. Around it, we built a holistic care ecosystem combining **snacks at the end of every class**, **Biblioteca Levante**, **pedagogical workshops**, **environmental education**, **monthly birthday celebrations**, **cultural outings**, and an **18-person multidisciplinary team** — including coaches, a psychologist, a social worker, university interns, volunteers, and paid alumni monitors.
 
 locations:
   tag: 'Where We Work'
   title: 'Two training hubs in Rio de Janeiro'
-  intro: 'We operate weekly at Leblon Beach and inside Comunidade dos Guararapes, bringing sport close to the families and neighborhoods we serve.'
+  intro: 'We operate across two neighborhoods in Rio, adapting our program to bring free sport closer to the families we serve.'
   hubs:
-    - badge: 'Beach Hub • Ages 6–17'
-      name: 'Praia do Leblon'
+    - badge: 'Since 2021 • Ages 6–17'
+      name: 'Leblon Beach Hub'
       address: 'Av. Delfim Moreira, 12 — Leblon, Rio de Janeiro, RJ (22441-000)'
       schedule: 'Regular classes: Tuesdays & Thursdays, 5:30 PM – 7:30 PM'
-      details: 'Free beach volleyball for ages 6 to 17, plus our dedicated High Performance squad training Mondays, Tuesdays, Thursdays, and Fridays.'
-    - badge: 'Community Hub'
-      name: 'Comunidade dos Guararapes'
-      address: 'Ladeira dos Guararapes — Cosme Velho, Rio de Janeiro, RJ'
-      schedule: 'Regular classes: Mondays & Wednesdays, 4:40 PM – 6:00 PM'
-      details: 'Neighborhood court inside the community with regular volleyball classes, snacks, community gathering, and pedagogical activities.'
+      details: 'Our founding hub on the sand at Leblon, featuring free classes, Biblioteca Levante, pedagogical workshops, post-class snacks, and access to our High Performance squad.'
+    - badge: 'Since Apr 2025 • Ages 6–17'
+      name: 'Guararapes Hub'
+      address: 'Rua Conselheiro Lampréia, 581 — Ladeira dos Guararapes, Cosme Velho, Rio de Janeiro, RJ'
+      schedule: 'Regular classes: Mondays & Wednesdays, 4:30 PM – 6:00 PM'
+      details: 'Our newest and growing hub: it currently serves 40 students right on the community’s own court, with a snack served to every student at the end of each class. Ladeira dos Guararapes still faces a major shortage of social programs and volunteering — which is precisely why Levante focuses there: bringing sport, routine, and opportunity where the need is greatest.'
 
 highPerformance:
   badge: 'High Performance'
@@ -35,24 +35,24 @@ highPerformance:
 
 routine:
   title: 'A typical session at Levante'
-  intro: 'Every practice afternoon blends warm welcome, beach volleyball, reading, shoreline care, and nutritious food.'
+  intro: 'Every practice afternoon blends warm welcome, sport, reading, citizenship, and good nutrition.'
   steps:
     - time: 'Arrival & Welcome'
       title: 'Check-in & Biblioteca Levante'
-      description: 'Students are welcomed by our multidisciplinary staff, borrow books from Biblioteca Levante, and take part in dialogue circles and pedagogical workshops.'
-    - time: 'On the Sand'
-      title: 'Beach Volleyball Training'
-      description: 'Age-grouped sessions (ages 6–17) led by coaches and alumni monitors, focusing on fundamentals, teamwork, and mutual respect.'
+      description: 'Students are welcomed by our team, borrow or return books from our library, and take part in dialogue circles and pedagogical workshops.'
+    - time: 'On the Court'
+      title: 'Volleyball Training'
+      description: 'Age-grouped sessions (ages 6–17) led by coaches and alumni monitors, building fundamentals, teamwork, and mutual respect.'
     - time: 'Wrap-up'
       title: 'Shared Snack & Environmental Care'
-      description: 'After training, everyone shares a nutritious snack and tidies the beach together under our motto: “Take your trash, leave love ♥”.'
+      description: 'At the end of every class, everyone shares a nutritious snack and tidies the training space together under our motto: “Take your trash, leave love”.'
 
 values:
   - title: 'Sport as a Right'
-    description: 'We guarantee free, structured, high-quality beach volleyball access for children and youth across Rio de Janeiro communities.'
+    description: 'We guarantee free, structured, high-quality volleyball access for children and youth across Rio de Janeiro communities.'
   - title: 'Holistic Care'
     description: 'We look after the whole child — nutrition, reading, psychosocial support, and strong partnerships with families.'
   - title: 'Environmental Citizenship'
-    description: 'Caring for the beach and shared public spaces is part of our everyday practice from an early age.'
+    description: 'Caring for the beach, our courts, and shared public spaces is part of our everyday routine from an early age.'
   - title: 'Real Future Pathways'
     description: 'From High Performance competition to hiring 18+ alumni as paid monitors, we open lasting opportunities on and off the court.'

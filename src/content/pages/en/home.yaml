@@ -1,7 +1,7 @@
 hero:
-  badge: 'Since 2021 • Rio de Janeiro'
+  badge: 'Sport & Citizenship • Rio de Janeiro'
   title: 'Sports, care, and education transforming young futures.'
-  subtitle: 'Founded in 2021 by Olympic beach volleyball athlete Carol Solberg, Instituto Levante provides free beach volleyball classes, nutritious snacks, a community library, cultural outings, and multidisciplinary care for over 160 children and teens across Rio de Janeiro.'
+  subtitle: 'Founded by Olympic athlete Carol Solberg, Instituto Levante provides free volleyball, education, and holistic care for over 160 children and teens in Rio de Janeiro.'
   image: '/uploads/hero-beach-volleyball.jpg'
   cta:
     label: 'Support Levante'
@@ -12,39 +12,39 @@ hero:
 
 mission:
   tag: 'What We Do'
-  title: 'Far beyond the sand court'
-  body: 'We believe in sports as a welcoming starting point for autonomy, belonging, and brighter horizons. Every week at Instituto Levante combines beach volleyball, daily nutrition, reading, culture, environmental care, and pedagogical workshops.'
+  title: 'Far beyond the court'
+  body: 'We believe in sport as a starting point for autonomy, belonging, and brighter horizons. At Leblon Beach and our Guararapes Hub, volleyball opens the door to a broader network of everyday care.'
 
 pillars:
   - icon: 'book-open'
     title: 'Biblioteca Levante'
     highlight: 'Open book lending'
-    description: 'A children’s and youth book collection with free lending and reading mediation, nurturing curiosity and literacy on and off the beach.'
+    description: 'A children’s and youth book collection with guided reading, sparking curiosity and literacy on and off the court.'
   - icon: 'utensils'
     title: 'Snacks Every Class'
     highlight: 'Food security'
-    description: 'Nutritious snacks served at every single practice session to support health, energy, and well-being for every student.'
+    description: 'Nutritious food served at the end of every session to support health, energy, and well-being.'
   - icon: 'ticket'
     title: 'Cultural Outings'
     highlight: 'Theater, cinema & sports'
-    description: 'Guided cultural trips to plays, movies, museums, and major sporting events across Rio de Janeiro, including matches at Maracanãzinho.'
+    description: 'Group trips to plays, movies, museums, and major sporting events across Rio, including matches at Maracanãzinho.'
   - icon: 'cake'
     title: 'Monthly Birthdays'
     highlight: 'Belonging & joy'
-    description: 'Collective monthly birthday celebrations with cake, music, and warmth — strengthening bonds and celebrating every child.'
+    description: 'Group celebrations with cake, music, and warmth — honoring every child and strengthening community bonds.'
   - icon: 'leaf'
     title: 'Environmental Education'
-    highlight: 'Take your trash, leave love ♥'
-    description: 'Daily beach stewardship practices that teach young athletes to care for the shoreline and the shared public spaces we love.'
+    highlight: 'Take your trash, leave love'
+    description: 'Everyday stewardship practices that teach young athletes to care for the shoreline, our courts, and shared public spaces.'
   - icon: 'lightbulb'
     title: 'Pedagogical Workshops'
     highlight: 'Holistic care'
     description: 'Dialogue circles, socio-educational workshops, and psychosocial support led by our multidisciplinary staff.'
 
 stats:
-  - value: '4 years'
+  - value: '{{years}} years'
     label: 'Of impact in Rio'
-    sublabel: 'Founded in 2021 by Carol Solberg'
+    sublabel: 'Founded in {{foundedYear}} by Carol Solberg'
   - value: '160+'
     label: 'Children & youth'
     sublabel: 'Rocinha, Vidigal, Cruzada, Pavão-Pavãozinho & Guararapes'
@@ -92,7 +92,7 @@ sponsorBand:
 
 donateBand:
   title: 'Every contribution keeps the net standing.'
-  body: 'Your support helps fund snacks at every class, new books for Biblioteca Levante, cultural outings, and free coaching for over 160 children and teens.'
+  body: 'Your support keeps classes free, snacks on the table, our library growing, and cultural experiences happening all year long.'
   cta:
     label: 'Make a Donation'
     href: '/en/donate/'

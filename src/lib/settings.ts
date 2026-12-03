@@ -4,13 +4,17 @@ import { cleanAscii, normalizePixKey } from './pix';
 
 export const locationSchema = z.object({
   name: z.string(),
+  nameEn: z.string().optional(),
   address: z.string(),
   schedule: z.string(),
+  scheduleEn: z.string().optional(),
   notes: z.string().optional(),
+  notesEn: z.string().optional(),
 });
 
 export const settingsSchema = z.object({
   name: z.string(),
+  foundedYear: z.number().int().min(1900).max(2100).default(2021),
   email: z.string().email(),
   partnershipsEmail: z.string().email(),
   phone: z.string().optional(),
@@ -49,3 +53,20 @@ export const settings: SiteSettings = {
   pixCity: cleanAscii(parsed.data.pixCity, 15),
   pixKey: normalizePixKey(parsed.data.pixKey, parsed.data.pixKeyType),
 };
+
+export function getYearsActive(
+  foundedYear = settings.foundedYear,
+  now: Date = new Date(),
+): number {
+  return Math.max(1, now.getFullYear() - foundedYear);
+}
+
+export function interpolateSiteTokens(
+  text: string,
+  now: Date = new Date(),
+): string {
+  const years = getYearsActive(settings.foundedYear, now);
+  return text
+    .replaceAll('{{years}}', String(years))
+    .replaceAll('{{foundedYear}}', String(settings.foundedYear));
+}

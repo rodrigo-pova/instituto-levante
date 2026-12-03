@@ -1,4 +1,6 @@
 ---
+import { interpolateSiteTokens } from '@/lib/settings';
+
 export interface StatItem {
   value: string;
   label: string;
@@ -49,12 +51,14 @@ const cardVariants = [
               theme.underline,
             ]}
           >
-            {stat.value}
+            {interpolateSiteTokens(stat.value)}
           </p>
-          <p class="text-ink mt-4 text-base font-extrabold">{stat.label}</p>
+          <p class="text-ink mt-4 text-base font-extrabold">
+            {interpolateSiteTokens(stat.label)}
+          </p>
           {stat.sublabel && (
             <p class="text-ink-muted mt-1.5 text-xs leading-snug font-semibold">
-              {stat.sublabel}
+              {interpolateSiteTokens(stat.sublabel)}
             </p>
           )}
         </div>

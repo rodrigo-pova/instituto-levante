@@ -63,7 +63,7 @@ export const ui = {
     'footer.cnpj': 'CNPJ',
     'footer.social': 'Redes Sociais',
     'footer.quickLinks': 'Acesso Rápido',
-    'footer.location': 'Aulas na praia',
+    'footer.location': 'Nossos Polos',
 
     // 404
     '404.title': 'Página não encontrada',
@@ -133,7 +133,7 @@ export const ui = {
     'footer.cnpj': 'CNPJ (Tax ID)',
     'footer.social': 'Social Media',
     'footer.quickLinks': 'Quick Links',
-    'footer.location': 'Beach classes location',
+    'footer.location': 'Our Hubs',
 
     // 404
     '404.title': 'Page not found',

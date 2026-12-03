@@ -54,8 +54,8 @@ const year = new Date().getFullYear();
         <p class="text-sm leading-relaxed text-white/85">
           {
             locale === 'pt-br'
-              ? 'Esporte, alimentação nutritiva, biblioteca comunitária e cultura para crianças e jovens na praia.'
-              : 'Beach volleyball, nutritious meals, community library, and cultural outings for children and youth.'
+              ? 'Vôlei gratuito, alimentação nutritiva, biblioteca comunitária e cultura para crianças e jovens no Rio de Janeiro.'
+              : 'Free volleyball, nutritious snacks, community library, and cultural outings for children and youth in Rio de Janeiro.'
           }
         </p>
         <p class="text-xs font-bold tracking-wide text-white/60">
@@ -146,9 +146,15 @@ const year = new Date().getFullYear();
             settings.locations.length > 0 ? (
               settings.locations.map((loc) => (
                 <div class="space-y-0.5">
-                  <p class="font-bold text-white">{loc.name}</p>
+                  <p class="font-bold text-white">
+                    {locale === 'en' && loc.nameEn ? loc.nameEn : loc.name}
+                  </p>
                   <p class="text-xs text-white/80">{loc.address}</p>
-                  <p class="text-xs text-white/70">{loc.schedule}</p>
+                  <p class="text-xs text-white/70">
+                    {locale === 'en' && loc.scheduleEn
+                      ? loc.scheduleEn
+                      : loc.schedule}
+                  </p>
                 </div>
               ))
             ) : (

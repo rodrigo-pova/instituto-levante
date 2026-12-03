@@ -8,14 +8,14 @@ hero:
 
 whyPartner:
   title: 'Why partner with Instituto Levante?'
-  intro: 'Backing Levante connects your organization to a proven grassroots program founded by Olympic athlete Carol Solberg, delivering year-round impact in Rio de Janeiro.'
+  intro: 'Backing Levante connects your organization to a proven grassroots program led by Carol Solberg and steadily growing across Rio de Janeiro.'
   items:
     - title: 'Ministry-Approved Project'
       body: 'Full legal compliance under Brazil’s Federal Sports Incentive Law (Law 11.438/2006), with official tax receipts and audited reporting.'
-    - title: 'Holistic Social Impact'
-      body: 'Over 160 children and teens from 5 Rio communities served with volleyball, daily snacks, a library, cultural outings, and an 18-person team.'
+    - title: 'Growing Social Impact'
+      body: 'Over 160 children and teens from 5 Rio communities — including 40 students at our Guararapes Hub (launched April 2025) — supported by an 18-person team.'
     - title: 'Meaningful Brand Presence'
-      body: 'Visibility on Leblon Beach nets, uniforms, windflags, joint community events, and collaborative posts on @institutolevante.'
+      body: 'Visibility on volleyball nets, uniforms, windflags, joint community events, and collaborative posts on @institutolevante.'
     - title: 'ESG & UN SDG Alignment'
       body: 'Direct contribution to Quality Education, Good Health & Well-Being, Reduced Inequalities, and Environmental Stewardship.'
 
@@ -32,7 +32,7 @@ incentiveFocus:
     cnpj: '42.494.296/0001-94'
     city: 'Rio de Janeiro, RJ'
     deadline: '03/12/2028'
-    note: 'Our full institutional deck, detailed budget, and official funding instructions are shared directly with prospective partners.'
+    note: 'Detailed budgets and official Ministry-regulated deposit instructions are shared directly with prospective partners.'
   steps:
     - number: '01'
       title: 'Discovery & Proposal'
@@ -46,7 +46,7 @@ incentiveFocus:
     - number: '04'
       title: 'Activations & Reporting'
       description: 'We execute agreed partner deliverables and provide transparent annual activity and impact reports.'
-  callout: 'Would you like our full 2026 partnership deck and tier investment details? Reach out using the form below and our team will respond promptly.'
+  callout: 'Ready to explore sponsorship tier values or discuss how tax-incentive and direct grants work?'
 
 tiers:
   - key: 'cota_01'
@@ -54,17 +54,17 @@ tiers:
     price: ''
     highlighted: true
     benefits:
-      - 'Headline brand placement on beach volleyball nets and official uniforms'
-      - 'Windflag visibility across our beach hub and special events'
+      - 'Headline brand placement on volleyball nets and official uniforms'
+      - 'Windflag visibility across our hubs and special events'
       - 'Institutional communication rights and collaborative posts on @institutolevante'
-      - 'Co-hosted events and employee volunteer activations on the sand'
+      - 'Co-hosted events and employee volunteer activations'
       - 'Comprehensive annual impact and accountability report'
   - key: 'cota_02'
     name: 'Tier 02 • Tax Incentive (LIE)'
     price: ''
     highlighted: false
     benefits:
-      - 'Brand placement on nets, uniforms, and beach windflags'
+      - 'Brand placement on nets, uniforms, and windflags'
       - 'Institutional rights to communicate the partnership'
       - 'Collaborative social media content on @institutolevante'
       - 'Participation in community events and cultural initiatives'
@@ -92,9 +92,9 @@ deliverables:
   title: 'What we build together'
   intro: 'Deliverables are tailored to your chosen sponsorship tier or direct funding format and may include:'
   items:
-    - 'Company logo on the beach volleyball net during practices and events'
+    - 'Company logo on volleyball nets during practices and events'
     - 'Logo placement on official student and staff uniforms'
-    - 'Brand visibility on beach windflags at Leblon Beach and special activations'
+    - 'Brand visibility on windflags across our hubs and special activations'
     - 'Rights to showcase the partnership across your institutional and ESG channels'
     - 'Collaborative Instagram posts on our official handle (@institutolevante)'
     - 'Co-hosted events, beach clinics, and joint community experiences'
@@ -107,5 +107,5 @@ partnerGroups:
 testimonials: []
 
 form:
-  title: 'Request the full presentation and connect with our team'
-  intro: 'Fill out the form below to receive our full 2026 sponsorship deck, Sports Incentive Law tier values, or to design a custom Direct Funding partnership.'
+  title: 'Request our deck and connect with our team'
+  intro: 'Fill out the form below to receive our sponsorship deck, Sports Incentive Law tier values, or to design a custom Direct Funding partnership.'

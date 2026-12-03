@@ -8,7 +8,7 @@ author: 'Instituto Levante'
 draft: false
 ---
 
-At **Instituto Levante**, beach volleyball begins as an open, welcoming space for children and teens aged **6 to 17** across our **Leblon Beach** and **Comunidade dos Guararapes** hubs. For many young people who fall in love with the game, the sand court also opens doors to competitive growth and future leadership.
+At **Instituto Levante**, volleyball begins as an open, welcoming space for children and teens aged **6 to 17** across our **Leblon Beach** and **Guararapes** hubs. For many young people who fall in love with the game, the sand court also opens doors to competitive growth and future leadership.
 
 ## High Performance Squad
 

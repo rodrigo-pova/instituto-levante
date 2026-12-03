@@ -151,6 +151,10 @@ describe('Production Build Verification (dist/)', () => {
       resolve(distDir, 'sobre', 'index.html'),
       'utf-8',
     );
+    const enAboutHtml = readFileSync(
+      resolve(distDir, 'en', 'about', 'index.html'),
+      'utf-8',
+    );
     const ptContactHtml = readFileSync(
       resolve(distDir, 'contato', 'index.html'),
       'utf-8',
@@ -168,11 +172,21 @@ describe('Production Build Verification (dist/)', () => {
     expect(enPartnersHtml).not.toContain('1.449.929');
     expect(enPartnersHtml).not.toContain('38440-8');
 
-    // Both Rio training hubs appear on About and Contact
+    // Both Rio training hubs appear on About and Contact with updated Polo Guararapes details
     expect(ptAboutHtml).toContain('Leblon');
-    expect(ptAboutHtml).toContain('Guararapes');
+    expect(ptAboutHtml).toContain('Polo Guararapes');
+    expect(ptAboutHtml).toContain('Conselheiro Lampréia, 581');
+    expect(ptAboutHtml).toContain('16h30');
+    expect(ptAboutHtml).toContain('abril de 2025');
+    expect(enAboutHtml).toContain('Guararapes Hub');
+    expect(enAboutHtml).not.toContain('Polo Guararapes');
+    expect(enAboutHtml).toContain('Conselheiro Lampréia, 581');
+    expect(enAboutHtml).toContain('4:30 PM');
+    expect(enAboutHtml).toContain('April 2025');
     expect(ptContactHtml).toContain('Leblon');
-    expect(ptContactHtml).toContain('Guararapes');
+    expect(ptContactHtml).toContain('Polo Guararapes');
+    expect(ptContactHtml).toContain('Conselheiro Lampréia, 581');
+    expect(ptContactHtml).toContain('16h30');
 
     // Option A nav parity: Participe/Get Involved & Parceiros/Partners appear in both desktop and mobile navs
     const ptMainNav = ptHomeHtml.match(
@@ -267,5 +281,24 @@ describe('Production Build Verification (dist/)', () => {
     expect(ogMatch).not.toBeNull();
     const ogRelPath = ogMatch![1].replace(/^\//, '');
     expect(existsSync(resolve(distDir, ogRelPath))).toBe(true);
+  });
+
+  it('computes years active at build time on localized home pages', () => {
+    const ptHomeHtml = readFileSync(resolve(distDir, 'index.html'), 'utf-8');
+    const enHomeHtml = readFileSync(
+      resolve(distDir, 'en', 'index.html'),
+      'utf-8',
+    );
+    const expectedYears = Math.max(1, new Date().getFullYear() - 2021);
+
+    expect(ptHomeHtml).toContain(`${expectedYears} anos`);
+    expect(ptHomeHtml).toContain('Fundado em 2021 por Carol Solberg');
+    expect(ptHomeHtml).not.toContain('{{years}}');
+    expect(ptHomeHtml).not.toContain('{{foundedYear}}');
+
+    expect(enHomeHtml).toContain(`${expectedYears} years`);
+    expect(enHomeHtml).toContain('Founded in 2021 by Carol Solberg');
+    expect(enHomeHtml).not.toContain('{{years}}');
+    expect(enHomeHtml).not.toContain('{{foundedYear}}');
   });
 });

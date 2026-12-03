@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import { marked } from 'marked';
 import { resolveUploadedAsset } from '@/lib/images';
+import { interpolateSiteTokens } from '@/lib/settings';
 
 export interface Props {
   content: string;
@@ -9,7 +10,7 @@ export interface Props {
 }
 
 const { content, class: className = '' } = Astro.props;
-let html = await marked.parse(content ?? '');
+let html = await marked.parse(interpolateSiteTokens(content ?? ''));
 
 const imgSrcMatches = [...html.matchAll(/src="(\/uploads\/[^"]+)"/g)];
 for (const match of imgSrcMatches) {

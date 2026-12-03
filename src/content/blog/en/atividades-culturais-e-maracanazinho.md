@@ -8,7 +8,7 @@ author: 'Instituto Levante'
 draft: false
 ---
 
-At **Instituto Levante**, educating through sport means ensuring our children and adolescents experience all the cultural life Rio de Janeiro has to offer. That is why **cultural outings** are a core part of our calendar alongside weekly beach volleyball sessions.
+At **Instituto Levante**, educating through sport means ensuring our children and adolescents experience all the cultural life Rio de Janeiro has to offer. That is why **cultural outings** are a core part of our calendar alongside weekly volleyball sessions.
 
 ## Theater, cinema, and iconic sports venues
 
@@ -18,7 +18,7 @@ Every outing is guided by our **18-person multidisciplinary team** (coaches, psy
 
 ## Monthly birthdays and belonging
 
-Right on the beach, we also gather for our **Monthly Birthday** celebration — honoring every student born that month with cake, music, and warmth.
+Alongside our weekly practices, we also gather for our **Monthly Birthday** celebration — honoring every student born that month with cake, music, and warmth.
 
 Paired with **nutritious snacks served at every class**, these moments ensure that every session at Levante stands for holistic care and belonging.
 

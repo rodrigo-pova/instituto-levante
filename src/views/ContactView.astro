@@ -36,7 +36,7 @@ const data = pageEntry.data;
           <span class="scrap-backing" aria-hidden="true"></span>
           <span class="scrap-tag scrap-tag-mint px-3.5 py-1 text-xs"
             ><span class="scrap-bg" aria-hidden="true"></span>
-            {locale === 'pt-br' ? 'Na Praia' : 'On the Beach'}
+            {locale === 'pt-br' ? 'Onde Estamos' : 'Where We Are'}
           </span>
           <h2 class="text-ink mt-4 text-xl font-black sm:text-2xl">
             {
@@ -55,22 +55,32 @@ const data = pageEntry.data;
           <dl class="border-ink/15 mt-6 space-y-4 border-t-2 pt-5 text-sm">
             {
               settings.locations.length > 0 ? (
-                settings.locations.map((loc) => (
-                  <div>
-                    <dt class="text-ink text-xs font-black tracking-wider uppercase">
-                      {loc.name}
-                    </dt>
-                    <dd class="text-ink mt-1 font-bold">{loc.address}</dd>
-                    <dd class="text-ink-muted mt-0.5 text-xs font-semibold">
-                      {loc.schedule}
-                    </dd>
-                    {loc.notes && (
-                      <dd class="text-ink-muted mt-0.5 text-xs font-medium">
-                        {loc.notes}
+                settings.locations.map((loc) => {
+                  const locName =
+                    locale === 'en' && loc.nameEn ? loc.nameEn : loc.name;
+                  const locSchedule =
+                    locale === 'en' && loc.scheduleEn
+                      ? loc.scheduleEn
+                      : loc.schedule;
+                  const locNotes =
+                    locale === 'en' && loc.notesEn ? loc.notesEn : loc.notes;
+                  return (
+                    <div>
+                      <dt class="text-ink text-xs font-black tracking-wider uppercase">
+                        {locName}
+                      </dt>
+                      <dd class="text-ink mt-1 font-bold">{loc.address}</dd>
+                      <dd class="text-ink-muted mt-0.5 text-xs font-semibold">
+                        {locSchedule}
                       </dd>
-                    )}
-                  </div>
-                ))
+                      {locNotes && (
+                        <dd class="text-ink-muted mt-0.5 text-xs font-medium">
+                          {locNotes}
+                        </dd>
+                      )}
+                    </div>
+                  );
+                })
               ) : (
                 <>
                   <div>

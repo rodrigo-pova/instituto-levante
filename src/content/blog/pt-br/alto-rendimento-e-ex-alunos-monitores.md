@@ -8,7 +8,7 @@ author: 'Instituto Levante'
 draft: false
 ---
 
-No **Instituto Levante**, o vôlei de praia começa como espaço aberto de acolhimento, convivência e cidadania para crianças e adolescentes de **6 a 17 anos** nos núcleos da **Praia do Leblon** e da **Comunidade dos Guararapes**. Mas, para muitos jovens que descobrem no esporte uma paixão diária, o caminho na areia pode ir ainda mais longe.
+No **Instituto Levante**, o vôlei começa como espaço aberto de acolhimento, convivência e cidadania para crianças e adolescentes de **6 a 17 anos** na **Praia do Leblon** e no **Polo Guararapes** (Ladeira dos Guararapes, Cosme Velho). Mas, para muitos jovens que descobrem no esporte uma paixão diária, o caminho na areia pode ir ainda mais longe.
 
 ## Turma de Alto Rendimento
 

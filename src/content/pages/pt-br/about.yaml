@@ -1,6 +1,6 @@
 hero:
   title: 'Sobre o Instituto Levante'
-  subtitle: 'Nascemos na areia em 2021 para unir vôlei de praia, educação, cultura e acolhimento para crianças e adolescentes de comunidades do Rio de Janeiro.'
+  subtitle: 'Nascemos na areia em 2021 para unir vôlei, educação, cultura e acolhimento para crianças e adolescentes de comunidades do Rio de Janeiro.'
   image: '/uploads/about-beach-community.jpg'
 
 story:
@@ -8,25 +8,25 @@ story:
   body: |
     O **Instituto Levante** foi fundado em **2021** pela atleta olímpica de vôlei de praia **Carol Solberg**, com o propósito de abrir caminhos reais de transformação social por meio do esporte e da educação.
 
-    Hoje, ao longo de **4 anos de atuação**, atendemos **mais de 160 crianças e adolescentes** moradores da **Rocinha, Vidigal, Cruzada São Sebastião, Pavão-Pavãozinho e Ladeira dos Guararapes**, com aulas totalmente gratuitas em dois núcleos no Rio de Janeiro.
+    Desde então, crescemos para atender **mais de 160 crianças e adolescentes** da **Rocinha, Vidigal, Cruzada São Sebastião, Pavão-Pavãozinho e Ladeira dos Guararapes**, com aulas 100% gratuitas na **Praia do Leblon** e, desde **abril de 2025**, também no **Polo Guararapes**, no Cosme Velho.
 
-    Na areia, o vôlei de praia é o ponto de partida. Ao redor dele construímos um ecossistema de cuidado integral que reúne **lanches nutritivos em todas as aulas**, a **Biblioteca Levante**, **oficinas pedagógicas**, **educação ambiental** (*“Leve seu lixo, deixe amor ♥”*), **aniversário do mês**, **atividades culturais** e acompanhamento por uma equipe multidisciplinar de **18 pessoas** — incluindo professores, psicóloga, assistente social, estagiários, voluntários e monitoria remunerada para ex-alunos.
+    O vôlei é o nosso ponto de partida. Ao redor dele construímos um ecossistema de cuidado integral que reúne **lanches ao final de todas as aulas**, a **Biblioteca Levante**, **oficinas pedagógicas**, **educação ambiental**, **aniversário do mês**, **atividades culturais** e uma equipe multidisciplinar de **18 pessoas** — incluindo professores, psicóloga, assistente social, estagiários, voluntários e monitoria remunerada para ex-alunos.
 
 locations:
   tag: 'Onde Atuamos'
-  title: 'Dois núcleos no Rio de Janeiro'
-  intro: 'Nossas atividades acontecem na Praia do Leblon e na Comunidade dos Guararapes, aproximando o esporte das famílias e comunidades atendidas.'
+  title: 'Dois polos no Rio de Janeiro'
+  intro: 'Atuamos em dois territórios da cidade, adaptando nossa rotina para aproximar o esporte das famílias atendidas.'
   hubs:
-    - badge: 'Núcleo Praia • 6 a 17 anos'
-      name: 'Praia do Leblon'
+    - badge: 'Desde 2021 • 6 a 17 anos'
+      name: 'Polo Praia do Leblon'
       address: 'Av. Delfim Moreira, 12 — Leblon, Rio de Janeiro, RJ (CEP 22441-000)'
       schedule: 'Aulas regulares: terças e quintas, das 17h30 às 19h30'
-      details: 'Atendimento gratuito para crianças e adolescentes de 6 a 17 anos, além dos treinos da turma de Alto Rendimento às segundas, terças, quintas e sextas.'
-    - badge: 'Núcleo Comunitário'
-      name: 'Comunidade dos Guararapes'
-      address: 'Ladeira dos Guararapes — Cosme Velho, Rio de Janeiro, RJ'
-      schedule: 'Aulas regulares: segundas e quartas, das 16h40 às 18h00'
-      details: 'Núcleo dentro da comunidade com aulas regulares de vôlei, convivência comunitária, lanches e atividades pedagógicas.'
+      details: 'Nosso primeiro polo, na areia do Leblon, com aulas gratuitas, Biblioteca Levante, oficinas pedagógicas, lanche ao final e acesso à turma de Alto Rendimento.'
+    - badge: 'Desde Abr/2025 • 6 a 17 anos'
+      name: 'Polo Guararapes'
+      address: 'Rua Conselheiro Lampréia, 581 — Ladeira dos Guararapes, Cosme Velho, Rio de Janeiro, RJ'
+      schedule: 'Aulas regulares: segundas e quartas, das 16h30 às 18h00'
+      details: 'Nosso polo mais novo e já em crescimento: atende hoje 40 alunos na quadra da própria comunidade, com lanche servido a todos ao final de cada aula. A Ladeira dos Guararapes ainda tem grande carência de ações sociais e de voluntariado — por isso focamos nela para levar esporte, rotina e oportunidade para onde a necessidade é maior.'
 
 highPerformance:
   badge: 'Alto Rendimento'
@@ -35,24 +35,24 @@ highPerformance:
 
 routine:
   title: 'Como é um encontro no Levante'
-  intro: 'Cada tarde de aula combina acolhimento, esporte, leitura, cuidado com a praia e alimentação nutritiva.'
+  intro: 'Cada tarde de aula combina acolhimento, esporte, leitura, cidadania e boa alimentação.'
   steps:
     - time: 'Chegada e Acolhimento'
       title: 'Roda inicial e Biblioteca Levante'
-      description: 'As crianças são recebidas pela equipe multidisciplinar, trocam livros na Biblioteca Levante e participam de oficinas pedagógicas e rodas de conversa.'
+      description: 'As crianças são recebidas pela equipe, escolhem ou devolvem livros do nosso acervo e participam de rodas de conversa e oficinas pedagógicas.'
     - time: 'Na Quadra'
-      title: 'Treino de Vôlei de Praia'
-      description: 'Aulas divididas por faixa etária (6 a 17 anos) conduzidas por professores e monitores, trabalhando fundamentos do vôlei, cooperação e respeito.'
+      title: 'Treino de Vôlei'
+      description: 'Turmas divididas por faixa etária (6 a 17 anos), conduzidas por professores e monitores para desenvolver técnica, cooperação e respeito.'
     - time: 'Encerramento'
       title: 'Lanche coletivo e Educação Ambiental'
-      description: 'Após o treino, todos compartilham um lanche nutritivo e cuidam juntos do espaço da praia com nosso lema: “Leve seu lixo, deixe amor ♥”.'
+      description: 'Ao final de cada aula, todos recebem um lanche nutritivo e organizam juntos o espaço onde treinamos sob o lema: “Leve seu lixo, deixe amor”.'
 
 values:
   - title: 'Esporte como Direito'
-    description: 'Garantimos acesso gratuito, estruturado e de qualidade ao vôlei de praia para crianças e jovens de comunidades do Rio de Janeiro.'
+    description: 'Garantimos acesso gratuito, estruturado e de qualidade ao vôlei para crianças e jovens de comunidades do Rio de Janeiro.'
   - title: 'Cuidado Integral'
     description: 'Olhamos para cada criança por inteiro: saúde, alimentação, leitura, acompanhamento psicossocial e fortalecimento de vínculos familiares.'
   - title: 'Educação Ambiental e Cidadania'
-    description: 'Cuidar da praia e do coletivo faz parte da nossa rotina diária, cultivando responsabilidade socioambiental desde a infância.'
+    description: 'Cuidar da praia, da quadra e do bem comum faz parte da nossa rotina diária, cultivando responsabilidade socioambiental desde a infância.'
   - title: 'Oportunidades Reais de Futuro'
     description: 'Da turma de Alto Rendimento à contratação de ex-alunos maiores de 18 anos como monitores, abrimos horizontes dentro e fora das quadras.'

@@ -1,7 +1,7 @@
 hero:
-  badge: 'Desde 2021 • Rio de Janeiro'
+  badge: 'Esporte & Cidadania • Rio de Janeiro'
   title: 'Esporte, acolhimento e educação para transformar futuros.'
-  subtitle: 'Fundado em 2021 pela atleta olímpica Carol Solberg, o Instituto Levante oferece vôlei de praia gratuito, alimentação, biblioteca, cultura e acompanhamento multidisciplinar para mais de 160 crianças e adolescentes de comunidades do Rio de Janeiro.'
+  subtitle: 'Idealizado pela atleta olímpica Carol Solberg, o Instituto Levante oferece aulas gratuitas de vôlei, educação e acolhimento para mais de 160 crianças e adolescentes no Rio de Janeiro.'
   image: '/uploads/hero-beach-volleyball.jpg'
   cta:
     label: 'Apoie o Levante'
@@ -12,46 +12,46 @@ hero:
 
 mission:
   tag: 'O Que Fazemos'
-  title: 'Muito além da quadra de areia'
-  body: 'Acreditamos no esporte como ponto de encontro para construir autonomia, afeto e novas perspectivas. No Instituto Levante, cada aula une vôlei de praia, cuidado alimentar, leitura, cultura, consciência ambiental e oficinas pedagógicas.'
+  title: 'Muito além da quadra'
+  body: 'Acreditamos no esporte como ponto de encontro para construir autonomia, afeto e novas perspectivas. Na Praia do Leblon e no Polo Guararapes, o vôlei é a porta de entrada para uma rede de cuidado integral.'
 
 pillars:
   - icon: 'book-open'
     title: 'Biblioteca Levante'
     highlight: 'Empréstimo livre'
-    description: 'Acervo infantil e juvenil com empréstimo de livros e mediação de leitura, incentivando o hábito de ler dentro e fora da praia.'
+    description: 'Acervo infantil e juvenil com mediação de leitura, despertando o prazer de ler dentro e fora das quadras.'
   - icon: 'utensils'
     title: 'Lanches Toda Aula'
     highlight: 'Segurança alimentar'
-    description: 'Lanches nutritivos servidos em todas as aulas para garantir energia, saúde e acolhimento às crianças e adolescentes.'
+    description: 'Alimentação nutritiva servida ao final de cada encontro para garantir energia, saúde e acolhimento.'
   - icon: 'ticket'
     title: 'Atividades Culturais'
     highlight: 'Cinema, teatro e esporte'
-    description: 'Passeios culturais para peças de teatro, cinemas, museus e grandes eventos esportivos no Rio de Janeiro, como jogos no Maracanãzinho.'
+    description: 'Saídas coletivas para peças de teatro, cinema, museus e grandes eventos esportivos no Rio, como jogos no Maracanãzinho.'
   - icon: 'cake'
     title: 'Aniversário do Mês'
     highlight: 'Vínculo e pertencimento'
-    description: 'Celebração coletiva mensal dos aniversariantes com bolo, música e carinho — fortalecendo o afeto e o senso de comunidade.'
+    description: 'Festa coletiva com bolo, música e carinho para celebrar cada criança e fortalecer o senso de comunidade.'
   - icon: 'leaf'
     title: 'Educação Ambiental'
-    highlight: 'Leve seu lixo, deixe amor ♥'
-    description: 'Práticas cotidianas de preservação da praia e do meio ambiente, cultivando cuidado coletivo com o espaço público que compartilhamos.'
+    highlight: 'Leve seu lixo, deixe amor'
+    description: 'Práticas cotidianas de cuidado com a praia, a quadra e o meio ambiente, cultivando respeito pelo espaço público que compartilhamos.'
   - icon: 'lightbulb'
     title: 'Oficinas Pedagógicas'
     highlight: 'Cuidado integral'
     description: 'Rodas de conversa, atividades socioeducativas e acompanhamento psicossocial conduzidos por nossa equipe multidisciplinar.'
 
 stats:
-  - value: '4 anos'
+  - value: '{{years}} anos'
     label: 'De história no Rio'
-    sublabel: 'Fundado em 2021 por Carol Solberg'
+    sublabel: 'Fundado em {{foundedYear}} por Carol Solberg'
   - value: '+160'
     label: 'Crianças e jovens'
     sublabel: 'Rocinha, Vidigal, Cruzada, Pavão-Pavãozinho e Guararapes'
   - value: '18'
     label: 'Pessoas na equipe'
     sublabel: 'Professores, psicologia, serviço social, monitoria e voluntários'
-  - value: '2 núcleos'
+  - value: '2 polos'
     label: 'Leblon & Guararapes'
     sublabel: 'Aulas regulares (6 a 17 anos) + Alto Rendimento'
 
@@ -92,7 +92,7 @@ sponsorBand:
 
 donateBand:
   title: 'Cada contribuição mantém a rede erguida.'
-  body: 'Sua doação direta ajuda a garantir lanches em todas as aulas, livros na Biblioteca Levante, passeios culturais e treinos gratuitos para mais de 160 crianças e jovens.'
+  body: 'Sua doação direta mantém as aulas gratuitas, os lanches ao final de cada treino, o acervo da biblioteca e novas vivências culturais ao longo do ano.'
   cta:
     label: 'Fazer uma Doação via PIX'
     href: '/doe/'

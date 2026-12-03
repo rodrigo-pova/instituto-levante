@@ -8,14 +8,14 @@ hero:
 
 whyPartner:
   title: 'Por que investir no Instituto Levante?'
-  intro: 'Associar sua marca ao Levante é investir em um projeto consolidado, liderado pela atleta olímpica Carol Solberg e com atendimento contínuo em duas regiões do Rio de Janeiro.'
+  intro: 'Associar sua marca ao Levante é apoiar um projeto consolidado, liderado por Carol Solberg e em crescimento contínuo no Rio de Janeiro.'
   items:
     - title: 'Projeto Aprovado na LIE'
       body: 'Segurança jurídica e conformidade total junto ao Ministério do Esporte, com prestação de contas rigorosa e recibo oficial de mecenato.'
-    - title: 'Impacto Social Contínuo'
-      body: 'Mais de 160 crianças e jovens de 5 comunidades atendidos com vôlei, lanches toda aula, biblioteca, cultura e equipe de 18 profissionais.'
+    - title: 'Impacto Social em Expansão'
+      body: 'Mais de 160 crianças e jovens de 5 comunidades — incluindo 40 alunos no Polo Guararapes (criado em abril de 2025) — atendidos por uma equipe de 18 pessoas.'
     - title: 'Visibilidade Qualificada'
-      body: 'Presença de marca na Praia do Leblon, nos uniformes, redes, windflags, eventos conjuntos e comunicação digital em collab no @institutolevante.'
+      body: 'Presença de marca nos uniformes, redes, windflags, eventos conjuntos e comunicação digital em collab no @institutolevante.'
     - title: 'Alinhamento ESG e ODS'
       body: 'Contribuição direta para agendas de Educação, Saúde e Bem-Estar, Redução das Desigualdades e Educação Ambiental.'
 
@@ -32,7 +32,7 @@ incentiveFocus:
     cnpj: '42.494.296/0001-94'
     city: 'Rio de Janeiro, RJ'
     deadline: '12/03/2028'
-    note: 'A apresentação institucional completa, o orçamento detalhado e os dados de captação são compartilhados diretamente com empresas interessadas.'
+    note: 'O orçamento detalhado e os dados bancários da conta vinculada são enviados diretamente às empresas interessadas.'
   steps:
     - number: '01'
       title: 'Alinhamento e Proposta'
@@ -46,7 +46,7 @@ incentiveFocus:
     - number: '04'
       title: 'Ativações e Relatórios'
       description: 'Entregamos as contrapartidas acordadas e relatórios transparentes de atividades, impacto e prestação de contas.'
-  callout: 'Quer receber a apresentação institucional completa e os valores de cada cota? Preencha o formulário abaixo e nossa equipe retorna rapidamente.'
+  callout: 'Quer conhecer os valores de cada cota e tirar dúvidas com nossa equipe fiscal e de projetos?'
 
 tiers:
   - key: 'cota_01'
@@ -55,7 +55,7 @@ tiers:
     highlighted: true
     benefits:
       - 'Destaque principal de marca na rede e nos uniformes do Instituto'
-      - 'Presença em windflags nos núcleos e eventos oficiais'
+      - 'Presença em windflags nos polos e eventos oficiais'
       - 'Direito de divulgação institucional e posts em collab no @institutolevante'
       - 'Possibilidade de promover eventos e ativações conjuntas na praia'
       - 'Relatório anual de impacto social e prestação de contas'
@@ -92,9 +92,9 @@ deliverables:
   title: 'O que construímos juntos na parceria'
   intro: 'As entregas variam conforme a cota ou o formato de apoio selecionado e podem incluir:'
   items:
-    - 'Logo da empresa na rede de vôlei de praia nos treinos e eventos'
+    - 'Logo da empresa nas redes de vôlei nos treinos e eventos'
     - 'Logo aplicada nos uniformes das crianças, jovens e equipe'
-    - 'Exposição da marca em windflags na Praia do Leblon e ações especiais'
+    - 'Exposição da marca em windflags nos polos e ações especiais'
     - 'Direito de divulgação institucional da parceria nos canais da empresa'
     - 'Posts em collab no Instagram oficial (@institutolevante)'
     - 'Promoção de eventos, vivências esportivas e ações conjuntas com voluntários'
@@ -107,5 +107,5 @@ partnerGroups:
 testimonials: []
 
 form:
-  title: 'Solicite a apresentação completa e converse com nossa equipe'
+  title: 'Receba a apresentação e converse com nossa equipe'
   intro: 'Preencha os dados abaixo para receber a proposta detalhada de cotas da Lei de Incentivo ao Esporte ou desenhar uma parceria de Verba Direta sob medida.'

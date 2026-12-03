@@ -8,11 +8,11 @@ author: 'Instituto Levante'
 draft: false
 ---
 
-The beach is our court, our classroom, and a shared treasure of Rio de Janeiro. At **Instituto Levante**, caring for the environment where we train is woven into every practice — summed up by our motto: **“Take your trash, leave love ♥”**.
+The beach is our court, our classroom, and a shared treasure of Rio de Janeiro. At **Instituto Levante**, caring for the environment where we train is woven into every practice — summed up by our motto: **“Take your trash, leave love”**.
 
 ## Everyday environmental stewardship
 
-At the end of every session at **Leblon Beach** and **Comunidade dos Guararapes**, students and staff come together to tidy the sand, dispose of litter responsibly, and talk about ocean conservation and shared civic responsibility.
+At the end of every session at **Leblon Beach** and **Ladeira dos Guararapes** (Cosme Velho), students and staff gather after sharing their snack to tidy the space, dispose of litter responsibly, and talk about environmental conservation and shared civic responsibility.
 
 Environmental education is never a one-off event — it is practiced every single week through respect for the shoreline and everyone who shares it.
 

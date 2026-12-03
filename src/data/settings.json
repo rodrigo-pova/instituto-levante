@@ -1,21 +1,29 @@
 {
   "name": "Instituto Levante",
+  "foundedYear": 2021,
   "email": "contato.institutolevante@gmail.com",
   "partnershipsEmail": "contato.institutolevante@gmail.com",
   "phone": "",
-  "address": "Praia do Leblon — Av. Delfim Moreira, 12, Leblon, Rio de Janeiro, RJ (e Comunidade dos Guararapes, Cosme Velho)",
-  "classSchedule": "Leblon: ter e qui, 17h30–19h30 (Alto Rendimento: seg, ter, qui e sex) • Guararapes: seg e qua, 16h40–18h",
+  "address": "Praia do Leblon — Av. Delfim Moreira, 12, Leblon • Polo Guararapes — Rua Conselheiro Lampréia, 581, Cosme Velho, Rio de Janeiro, RJ",
+  "classSchedule": "Leblon: ter e qui, 17h30–19h30 (Alto Rendimento: seg, ter, qui e sex) • Polo Guararapes: seg e qua, 16h30–18h",
   "locations": [
     {
-      "name": "Núcleo Praia do Leblon",
+      "name": "Polo Praia do Leblon",
+      "nameEn": "Leblon Beach Hub",
       "address": "Av. Delfim Moreira, 12 — Leblon, Rio de Janeiro, RJ, 22441-000",
       "schedule": "Aulas regulares (6 a 17 anos): terças e quintas, 17h30 às 19h30",
-      "notes": "Turma específica de Alto Rendimento: segundas, terças, quintas e sextas"
+      "scheduleEn": "Regular classes (ages 6–17): Tuesdays & Thursdays, 5:30 PM – 7:30 PM",
+      "notes": "Turma específica de Alto Rendimento: segundas, terças, quintas e sextas",
+      "notesEn": "Dedicated High Performance squad: Mondays, Tuesdays, Thursdays & Fridays"
     },
     {
-      "name": "Núcleo Comunidade dos Guararapes",
-      "address": "Comunidade dos Guararapes — Cosme Velho, Rio de Janeiro, RJ",
-      "schedule": "Segundas e quartas-feiras, 16h40 às 18h"
+      "name": "Polo Guararapes",
+      "nameEn": "Guararapes Hub",
+      "address": "Rua Conselheiro Lampréia, 581 — Ladeira dos Guararapes, Cosme Velho, Rio de Janeiro, RJ",
+      "schedule": "Aulas regulares (6 a 17 anos): segundas e quartas, 16h30 às 18h",
+      "scheduleEn": "Regular classes (ages 6–17): Mondays & Wednesdays, 4:30 PM – 6:00 PM",
+      "notes": "Criado em abril de 2025 • 40 alunos na quadra da comunidade e lanche ao final",
+      "notesEn": "Launched April 2025 • 40 students on the community court & post-class snack"
     }
   ],
   "cnpj": "42.494.296/0001-94",

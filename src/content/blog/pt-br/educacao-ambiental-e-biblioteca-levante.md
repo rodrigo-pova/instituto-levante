@@ -8,11 +8,11 @@ author: 'Instituto Levante'
 draft: false
 ---
 
-A praia é a nossa quadra, a nossa sala de aula e um patrimônio coletivo do Rio de Janeiro. No **Instituto Levante**, cuidar do espaço onde treinamos faz parte de cada encontro — sintetizado em um lema que acompanha as nossas turmas: **“Leve seu lixo, deixe amor ♥”**.
+A praia é a nossa quadra, a nossa sala de aula e um patrimônio coletivo do Rio de Janeiro. No **Instituto Levante**, cuidar do espaço onde treinamos faz parte de cada encontro — sintetizado em um lema que acompanha as nossas turmas: **“Leve seu lixo, deixe amor”**.
 
 ## Educação ambiental na prática
 
-Ao final de cada treino na **Praia do Leblon** e das atividades na **Comunidade dos Guararapes**, crianças, jovens e equipe se reúnem para recolher resíduos, organizar o espaço e conversar sobre preservação marinha e convivência cidadã.
+Ao final de cada treino na **Praia do Leblon** e no **Polo Guararapes** (na Ladeira dos Guararapes, Cosme Velho), crianças, jovens e equipe se reúnem após o lanche para recolher resíduos, organizar o espaço e conversar sobre preservação ambiental e convivência cidadã.
 
 A educação ambiental não fica restrita a uma data comemorativa: ela acontece no gesto cotidiano de respeitar a areia, o mar e todas as pessoas que compartilham o espaço público.
 

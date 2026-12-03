@@ -8,7 +8,7 @@ author: 'Instituto Levante'
 draft: false
 ---
 
-Para o **Instituto Levante**, educar pelo esporte significa garantir que nossas crianças e adolescentes ocupem e vivam toda a cidade do Rio de Janeiro. Por isso, as **atividades culturais** fazem parte do nosso calendário regular junto aos treinos de vôlei de praia.
+Para o **Instituto Levante**, educar pelo esporte significa garantir que nossas crianças e adolescentes ocupem e vivam toda a cidade do Rio de Janeiro. Por isso, as **atividades culturais** fazem parte do nosso calendário regular junto aos treinos de vôlei.
 
 ## Cinema, teatro e grandes palcos do esporte
 
@@ -18,7 +18,7 @@ Cada saída é preparada pela nossa equipe multidisciplinar de **18 pessoas** (p
 
 ## Aniversário do mês e vínculos de afeto
 
-Dentro da nossa rotina na areia, também celebramos o **Aniversário do Mês** — um momento simples e cheio de significado em que cada criança é festejada coletivamente com bolo, música e carinho.
+Na nossa rotina, também celebramos o **Aniversário do Mês** — um momento simples e cheio de significado em que cada criança é festejada coletivamente com bolo, música e carinho.
 
 Essas vivências culturais e afetivas caminham lado a lado com os **lanches servidos em todas as aulas**, garantindo que cada encontro no Levante seja sinônimo de cuidado integral.
 

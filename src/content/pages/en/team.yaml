@@ -1,10 +1,10 @@
 title: 'Our Team'
-intro: 'Instituto Levante is powered by an 18-person multidisciplinary team uniting sports coaching, education, psychology, social work, alumni mentorship, and volunteers.'
+intro: 'Meet the people who make Instituto Levante happen every week — uniting sport, care, and holistic support for our students and families.'
 
 breakdown:
-  badge: '2026 Structure • 18 People'
-  title: 'A complete multidisciplinary team'
-  subtitle: 'Beyond coaches on the sand, our students and families are supported by technical, pedagogical, psychosocial, and community professionals.'
+  badge: '18 Team Members'
+  title: 'A multidisciplinary approach'
+  subtitle: 'Beyond coaches on the court, our students and families are supported by technical, pedagogical, psychosocial, and community professionals.'
   items:
     - count: '6'
       label: 'Coaches'
@@ -29,7 +29,7 @@ alumniSpotlight:
 
 groups:
   founder: 'Founder & Leadership'
-  teacher: 'Coordination & Beach Volleyball Coaches'
+  teacher: 'Coordination & Volleyball Coaches'
   tutor: 'Alumni Monitors'
   staff: 'Pedagogical, Psychosocial & Communications Staff'
 
@@ -39,21 +39,21 @@ members:
     group: 'founder'
     photo: '/uploads/team-carol-solberg.jpg'
     photoAlt: 'Carol Solberg high-fiving a young student beside the beach volleyball net at Leblon Beach'
-    bio: 'Olympic beach volleyball athlete who founded Instituto Levante in 2021 to turn the sand court into a free space for sports, culture, care, and opportunity for Rio de Janeiro youth.'
+    bio: 'Founded Instituto Levante in 2021 to turn the court into a free space for sport, culture, care, and opportunity for Rio de Janeiro youth.'
     isAlumni: false
     order: 1
 
   - name: 'Program Coordinator [CMS Example]'
     role: 'General Coordination & Methodology'
     group: 'teacher'
-    bio: 'Editable CMS placeholder (/admin) for the coordinator overseeing daily operations across the Leblon Beach and Comunidade dos Guararapes hubs.'
+    bio: 'Editable CMS placeholder (/admin) for the coordinator overseeing daily operations across the Leblon Beach and Guararapes hubs.'
     isAlumni: false
     order: 2
 
-  - name: 'Beach Volleyball Coaches [CMS Example]'
+  - name: 'Volleyball Coaches [CMS Example]'
     role: 'Coaching Staff • Regular Classes & High Performance'
     group: 'teacher'
-    bio: 'Editable CMS placeholder highlighting the 6 coaches and 2 Physical Education interns leading regular 6–17 classes and High Performance training.'
+    bio: 'Editable CMS placeholder highlighting the 6 coaches and 2 Physical Education interns leading regular 6–17 classes across both hubs and High Performance training.'
     isAlumni: false
     order: 3
 
