@@ -49,7 +49,7 @@ const isActive = (key: RouteKey) =>
 
     <!-- Desktop Navigation (White cut-paper stamp reveal on hover & active tab) -->
     <nav
-      aria-label="Main"
+      aria-label={t('nav.mainLabel')}
       class="hidden lg:flex lg:items-center lg:gap-1 xl:gap-1.5"
     >
       {
@@ -127,7 +127,10 @@ const isActive = (key: RouteKey) =>
         <div class="absolute top-full right-0 z-50 mt-3 w-64 origin-top-right">
           <div class="scrap-card scrap-card-paper scrap-shape-2 p-4">
             <span class="scrap-bg" aria-hidden="true"></span>
-            <nav aria-label="Mobile" class="flex flex-col gap-1.5">
+            <nav
+              aria-label={t('nav.mobileLabel')}
+              class="flex flex-col gap-1.5"
+            >
               {
                 navItems.map((item) => {
                   const active = isActive(item.key);

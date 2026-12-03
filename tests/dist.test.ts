@@ -193,10 +193,10 @@ describe('Production Build Verification (dist/)', () => {
 
     // Option A nav parity: Participe/Get Involved & Parceiros/Partners appear in both desktop and mobile navs
     const ptMainNav = ptHomeHtml.match(
-      /<nav aria-label="Main"[\s\S]*?<\/nav>/,
+      /<nav aria-label="Principal"[\s\S]*?<\/nav>/,
     )?.[0];
     const ptMobileNav = ptHomeHtml.match(
-      /<nav aria-label="Mobile"[\s\S]*?<\/nav>/,
+      /<nav aria-label="Menu móvel"[\s\S]*?<\/nav>/,
     )?.[0];
     expect(ptMainNav).toBeDefined();
     expect(ptMobileNav).toBeDefined();

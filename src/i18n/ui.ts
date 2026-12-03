@@ -12,6 +12,8 @@ export const ui = {
     'nav.donate': 'Doe',
     'nav.menu': 'Menu',
     'nav.close': 'Fechar menu',
+    'nav.mainLabel': 'Principal',
+    'nav.mobileLabel': 'Menu móvel',
     'nav.skipToContent': 'Pular para o conteúdo',
 
     // Language switcher
@@ -83,6 +85,8 @@ export const ui = {
     'nav.donate': 'Donate',
     'nav.menu': 'Menu',
     'nav.close': 'Close menu',
+    'nav.mainLabel': 'Main',
+    'nav.mobileLabel': 'Mobile',
     'nav.skipToContent': 'Skip to content',
 
     // Language switcher
