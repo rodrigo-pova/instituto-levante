@@ -44,7 +44,7 @@ const availableLocales: Locale[] = translatedPost ? ['pt-br', 'en'] : [locale];
       <div class="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <a
           href={path('blog', locale)}
-          class="scrap-tag scrap-tag-paper px-3.5 py-1 text-xs transition-transform hover:-translate-x-0.5"
+          class="scrap-tag scrap-tag-paper px-3.5 py-1 text-xs motion-safe:transition-transform motion-safe:hover:-translate-x-0.5"
           ><span class="scrap-bg" aria-hidden="true"></span>
           <span aria-hidden="true">←</span>
           <span>{t('action.backToBlog')}</span>

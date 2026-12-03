@@ -667,14 +667,31 @@
 
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
-  .scrap-btn,
-  .scrap-btn > .scrap-bg,
-  .scrap-btn > .scrap-bg::before,
-  .scrap-card,
-  .scrap-card > .scrap-bg,
-  .scrap-card > .scrap-bg::before,
-  .scrap-nav-link,
-  .scrap-nav-link > .scrap-bg {
-    transition: none;
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .scrap-btn:hover,
+  .scrap-btn:active,
+  .scrap-card-interactive:hover,
+  .scrap-card-interactive:focus-within,
+  .scrap-nav-link > .scrap-bg,
+  .scrap-nav-link:hover > .scrap-bg,
+  .scrap-nav-link:focus-visible > .scrap-bg {
+    transform: none;
+  }
+
+  .scrap-nav-link-active > .scrap-bg,
+  .scrap-nav-link-active:hover > .scrap-bg,
+  .scrap-nav-link-active:focus-visible > .scrap-bg {
+    transform: rotate(-1.2deg);
   }
 }

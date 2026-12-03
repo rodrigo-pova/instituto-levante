@@ -42,7 +42,7 @@ const year = new Date().getFullYear();
       <div class="space-y-4">
         <a
           href={path('home', locale)}
-          class="inline-flex flex-col items-start gap-2 transition-transform hover:-rotate-1"
+          class="inline-flex flex-col items-start gap-2 motion-safe:transition-transform motion-safe:hover:-rotate-1"
           aria-label={settings.name}
         >
           <LevanteLogo

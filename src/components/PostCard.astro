@@ -67,7 +67,7 @@ const photoFrameClass = photoFrames[index % photoFrames.length];
             height={500}
             loading="lazy"
             decoding="async"
-            class="aspect-16/10 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            class="aspect-16/10 w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
           />
         </div>
       </div>
@@ -113,7 +113,10 @@ const photoFrameClass = photoFrames[index % photoFrames.length];
         class="text-coral-600 group-hover:text-coral-700 inline-flex items-center gap-1.5 text-sm font-black tracking-wide uppercase"
       >
         <span>{t('action.readMore')}</span>
-        <span class="transition-transform group-hover:translate-x-1">→</span>
+        <span
+          class="motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+          >→</span
+        >
       </span>
     </div>
   </div>

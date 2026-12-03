@@ -113,7 +113,8 @@ const cardShapes = [
                     decoding="async"
                     class:list={[
                       'h-14 w-auto max-w-full object-contain',
-                      isLink && 'transition-transform group-hover:scale-105',
+                      isLink &&
+                        'motion-safe:transition-transform motion-safe:group-hover:scale-105',
                     ]}
                   />
                   <span class="text-ink mt-2.5 text-xs font-extrabold">

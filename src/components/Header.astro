@@ -37,7 +37,7 @@ const isActive = (key: RouteKey) =>
   >
     <a
       href={path('home', locale)}
-      class="group flex shrink-0 items-center gap-3 transition-transform hover:-rotate-2"
+      class="group flex shrink-0 items-center gap-3 motion-safe:transition-transform motion-safe:hover:-rotate-2"
       aria-label={settings.name}
     >
       <LevanteLogo
