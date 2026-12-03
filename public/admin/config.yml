@@ -2,8 +2,8 @@ backend:
   name: github
   repo: rodrigo-pova/instituto-levante
   branch: main
-  base_url: https://instituto-levante.pages.dev
-  auth_endpoint: oauth/authorize
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.rodrigopova94.workers.dev
 media_folder: src/assets/uploads
 public_folder: /uploads
 output:
@@ -135,6 +135,7 @@ collections:
               - label: Valor / Número
                 name: value
                 widget: string
+                hint: 'Use {{years}} para calcular automaticamente os anos desde a fundação no build.'
                 i18n: true
               - label: Rótulo Principal
                 name: label
@@ -1196,6 +1197,12 @@ collections:
           - label: Nome Oficial da Instituição
             name: name
             widget: string
+          - label: Ano de Fundação
+            name: foundedYear
+            widget: number
+            value_type: int
+            default: 2021
+            required: false
           - label: E-mail Geral
             name: email
             widget: string
@@ -1220,14 +1227,26 @@ collections:
               - label: Nome do Núcleo
                 name: name
                 widget: string
+              - label: Nome do Núcleo (Inglês)
+                name: nameEn
+                widget: string
+                required: false
               - label: Endereço
                 name: address
                 widget: string
               - label: Horários
                 name: schedule
                 widget: string
+              - label: Horários (Inglês)
+                name: scheduleEn
+                widget: string
+                required: false
               - label: Observações
                 name: notes
+                widget: string
+                required: false
+              - label: Observações (Inglês)
+                name: notesEn
                 widget: string
                 required: false
           - label: CNPJ

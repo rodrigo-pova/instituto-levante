@@ -6,26 +6,28 @@ Site institucional bilíngue (**Português `pt-BR`** e **Inglês `en-US`**) do *
 
 ## Sumário
 
-1. [Arquitetura e Stack Tecnológica](#1-arquitetura-e-stack-tecnológica)
-2. [Mapa de Rotas Bilíngues](#2-mapa-de-rotas-bilíngues)
-3. [Identidade Visual e Acessibilidade (WCAG AA/AAA)](#3-identidade-visual-e-acessibilidade-wcag-aaaaa)
-4. [Estrutura de Pastas e Modelo de Conteúdo](#4-estrutura-de-pastas-e-modelo-de-conteúdo)
-5. [Comandos de Desenvolvimento e Testes](#5-comandos-de-desenvolvimento-e-testes)
-6. [Checklist de Pré-Lançamento](#6-checklist-de-pré-lançamento)
-7. [Documentação Complementar](#7-documentação-complementar)
+- [Instituto Levante — Site Institucional (`institutolevante.org.br`)](#instituto-levante--site-institucional-institutolevanteorgbr)
+  - [Sumário](#sumário)
+  - [1. Arquitetura e Stack Tecnológica](#1-arquitetura-e-stack-tecnológica)
+  - [2. Mapa de Rotas Bilíngues](#2-mapa-de-rotas-bilíngues)
+  - [3. Identidade Visual e Acessibilidade (WCAG AA/AAA)](#3-identidade-visual-e-acessibilidade-wcag-aaaaa)
+  - [4. Estrutura de Pastas e Modelo de Conteúdo](#4-estrutura-de-pastas-e-modelo-de-conteúdo)
+  - [5. Comandos de Desenvolvimento e Testes](#5-comandos-de-desenvolvimento-e-testes)
+  - [6. Checklist de Pré-Lançamento](#6-checklist-de-pré-lançamento)
+  - [7. Documentação Complementar](#7-documentação-complementar)
 
 ---
 
 ## 1. Arquitetura e Stack Tecnológica
 
-| Camada                      | Tecnologia                                                              | Motivo da Escolha                                                                                                              |
-| --------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| **Gerador Estático (SSG)**  | [Astro 7](https://astro.build/) + TypeScript                            | HTML estático puro (zero JS desnecessário no cliente), Content Collections tipadas com Zod e i18n nativo                       |
-| **Estilização**             | [Tailwind CSS v4](https://tailwindcss.com/) + `@tailwindcss/typography` | Design system customizado via `@theme` com contraste verificado                                                                |
-| **CMS (Painel de Edição)**  | [Sveltia CMS](https://github.com/sveltia/sveltia-cms) em `/admin`       | Suporte nativo a i18n lado a lado (`multiple_folders`) e escrita direta no GitHub via OAuth                                    |
-| **Hospedagem e Serverless** | [Cloudflare Pages](https://pages.cloudflare.com/) + Pages Functions     | CDN global gratuita, bandwidth ilimitado, funções serverless integradas para OAuth (`/oauth/*`) e formulários (`/api/forms/*`) |
-| **Doação PIX**              | Gerador BR Code EMV estático (`src/lib/pix.ts`) + `qrcode`              | Gera o QR Code `<svg>` e o código _PIX Copia e Cola_ (CRC16-CCITT) em tempo de build, sem depender de APIs externas            |
-| **Testes Automatizados**    | [Vitest](https://vitest.dev/)                                           | 35 testes cobrindo rotas i18n, payload PIX, paridade de conteúdo PT/EN, Pages Functions e integridade do build `dist/`         |
+| Camada                      | Tecnologia                                                              | Motivo da Escolha                                                                                                                    |
+| --------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **Gerador Estático (SSG)**  | [Astro 7](https://astro.build/) + TypeScript                            | HTML estático puro (zero JS desnecessário no cliente), Content Collections tipadas com Zod e i18n nativo                             |
+| **Estilização**             | [Tailwind CSS v4](https://tailwindcss.com/) + `@tailwindcss/typography` | Design system customizado via `@theme` com contraste verificado                                                                      |
+| **CMS (Painel de Edição)**  | [Sveltia CMS](https://github.com/sveltia/sveltia-cms) em `/admin`       | Suporte nativo a i18n lado a lado (`multiple_folders`) e escrita direta no GitHub via Sveltia CMS Additions (`auth_type: additions`) |
+| **Hospedagem e Serverless** | [Cloudflare Pages](https://pages.cloudflare.com/) + Pages Functions     | CDN global gratuita, bandwidth ilimitado e função serverless integrada para formulários (`/api/forms/*`)                             |
+| **Doação PIX**              | Gerador BR Code EMV estático (`src/lib/pix.ts`) + `qrcode`              | Gera o QR Code `<svg>` e o código _PIX Copia e Cola_ (CRC16-CCITT) em tempo de build, sem depender de APIs externas                  |
+| **Testes Automatizados**    | [Vitest](https://vitest.dev/)                                           | 35 testes cobrindo rotas i18n, payload PIX, paridade de conteúdo PT/EN, Pages Functions e integridade do build `dist/`               |
 
 ---
 
@@ -65,8 +67,7 @@ A paleta oficial do Instituto Levante foi combinada com **Deep Charcoal (`#1E242
 
 ```text
 ├── functions/
-│   ├── api/forms/[form].ts       # Handler POST para /api/forms/contato e /api/forms/parcerias
-│   └── oauth/                    # Handler GitHub OAuth para login no Sveltia CMS (/oauth/authorize, /oauth/redirect)
+│   └── api/forms/[form].ts       # Handler POST para /api/forms/contato e /api/forms/parcerias
 ├── public/
 │   ├── _headers                  # Headers de segurança e X-Robots-Tag noindex para /admin/*
 │   ├── _redirects                # Redirecionamentos Cloudflare Pages
@@ -134,7 +135,7 @@ Antes de apontar o domínio definitivo `institutolevante.org.br`, revise os segu
   - Substituir os logos demonstrativos em `public/uploads/logos/` pelos logos oficiais dos patrocinadores e parceiros culturais.
   - Substituir os PDFs demonstrativos em `public/uploads/docs/` pelo Estatuto Social, relatórios anuais, certidões e Mídia Kit oficiais.
 - [ ] **Infraestrutura Cloudflare Pages (`docs/setup-cloudflare.md`):**
-  - Configurar `GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET` no Cloudflare Pages para liberar o login no `/admin`.
+  - Configurar o worker do **Sveltia CMS Additions** (`auth_type: additions` + `base_url` em `public/admin/config.yml`) para liberar o login no `/admin`.
   - Configurar `RESEND_API_KEY`, `NOTIFICATION_EMAIL` e `FROM_EMAIL` para envio por e-mail dos formulários de contato e parceria.
 
 ---
@@ -142,4 +143,4 @@ Antes de apontar o domínio definitivo `institutolevante.org.br`, revise os segu
 ## 7. Documentação Complementar
 
 - **[Guia do Editor (`docs/guia-do-editor.md`)](docs/guia-do-editor.md):** Manual passo a passo em português para a equipe do Instituto Levante editar textos, gerenciar a página de equipe/ex-alunos, publicar notícias no blog e atualizar documentos pelo painel `/admin`.
-- **[Guia de Implantação no Cloudflare Pages (`docs/setup-cloudflare.md`)](docs/setup-cloudflare.md):** Passo a passo técnico para criar a conta institucional compartilhada no GitHub, configurar o GitHub OAuth App, publicar no Cloudflare Pages, ativar o Resend e apontar o domínio `institutolevante.org.br`.
+- **[Guia de Implantação no Cloudflare Pages (`docs/setup-cloudflare.md`)](docs/setup-cloudflare.md):** Passo a passo técnico para configurar o Sveltia CMS Additions, publicar no Cloudflare Pages, ativar o Resend e apontar o domínio `institutolevante.org.br`.

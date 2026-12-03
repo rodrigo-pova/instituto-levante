@@ -41,9 +41,10 @@ describe('Production Build Verification (dist/)', () => {
     expect(existsSync(en404)).toBe(true);
   });
 
-  it('has built Sveltia CMS admin files with noindex and synced base_url', () => {
+  it('has built Sveltia CMS admin files with noindex and preserved Additions config', () => {
     const adminHtml = resolve(distDir, 'admin', 'index.html');
     const adminConfig = resolve(distDir, 'admin', 'config.yml');
+    const sourceAdminConfig = resolve(rootDir, 'public', 'admin', 'config.yml');
     const robotsTxt = resolve(distDir, 'robots.txt');
 
     expect(existsSync(adminHtml)).toBe(true);
@@ -54,12 +55,14 @@ describe('Production Build Verification (dist/)', () => {
     expect(htmlContent).toContain('noindex');
     expect(htmlContent).toContain('@sveltia/cms');
 
+    const configContent = readFileSync(adminConfig, 'utf-8');
+    const sourceConfigContent = readFileSync(sourceAdminConfig, 'utf-8');
+    expect(configContent).toBe(sourceConfigContent);
+    expect(configContent).toContain('auth_type: additions');
+
     const expectedSite = (
       process.env.SITE_URL || 'https://instituto-levante.pages.dev'
     ).replace(/\/+$/, '');
-    const configContent = readFileSync(adminConfig, 'utf-8');
-    expect(configContent).toContain(`base_url: ${expectedSite}`);
-
     const robotsContent = readFileSync(robotsTxt, 'utf-8');
     expect(robotsContent).toContain(
       `Sitemap: ${expectedSite}/sitemap-index.xml`,

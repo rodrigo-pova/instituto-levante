@@ -1,6 +1,6 @@
-# Guia de Implantação — Cloudflare Pages, GitHub OAuth e Domínio (`institutolevante.org.br`)
+# Guia de Implantação — Cloudflare Pages, Sveltia CMS Additions e Domínio (`institutolevante.org.br`)
 
-Este documento descreve o passo a passo completo para colocar o site institucional do **Instituto Levante** em produção usando **Cloudflare Pages** (plano gratuito com largura de banda ilimitada), **Sveltia CMS** autenticado via GitHub OAuth e **Resend** para entrega de formulários por e-mail.
+Este documento descreve o passo a passo completo para colocar o site institucional do **Instituto Levante** em produção usando **Cloudflare Pages** (plano gratuito com largura de banda ilimitada), **Sveltia CMS** autenticado via **Sveltia CMS Additions** (Cloudflare Worker externo) e **Resend** para entrega de formulários por e-mail.
 
 ---
 
@@ -12,53 +12,33 @@ Este documento descreve o passo a passo completo para colocar o site institucion
        ▼
 [Cloudflare DNS + CDN (institutolevante.org.br)]
        ├── Páginas Estáticas (dist/*) ────────────► Astro 7 SSG (PT-BR & EN-US)
-       ├── Painel CMS (/admin/*) ─────────────────► Sveltia CMS (CDN)
-       ├── Login OAuth (/oauth/authorize, /redirect) ► Cloudflare Pages Function ──► GitHub API
+       ├── Painel CMS (/admin/*) ─────────────────► Sveltia CMS ──► Sveltia CMS Additions Worker ──► GitHub API
        └── Formulários (/api/forms/contato, /parcerias) ► Cloudflare Pages Function ──► Resend API
 ```
 
-- **Custo mensal recorrente de hospedagem:** **R$ 0,00** (Cloudflare Pages Free + GitHub Free + Resend Free até 3.000 e-mails/mês).
-- **Manutenção:** Zero servidores para atualizar e **sem tokens PAT anuais** — o login do painel usa um **GitHub OAuth App** oficial integrado às Cloudflare Pages Functions do próprio repositório (`functions/oauth/*`).
+- **Custo mensal recorrente de hospedagem:** **R$ 0,00** (Cloudflare Pages/Workers Free + GitHub Free + Resend Free até 3.000 e-mails/mês).
+- **Manutenção:** Zero servidores para atualizar — a autenticação do `/admin` é gerenciada pelo worker do **Sveltia CMS Additions** configurado em `public/admin/config.yml`.
 
 ---
 
-## Passo 1 — Criar a Conta Institucional Compartilhada no GitHub
+## Passo 1 — Configurar o Sveltia CMS Additions (para o `/admin`)
 
-Para que os editores do Instituto Levante acessem `/admin` de forma simples e sem manutenção anual de tokens:
+O painel em `/admin` usa o worker externo do **Sveltia CMS Additions** (`auth_type: additions`), sem depender de funções OAuth neste repositório:
 
-1. Crie uma conta gratuita no GitHub usando o e-mail institucional, por exemplo:
-   - **Usuário:** `instituto-levante-editor` (ou `institutolevante`)
-   - **E-mail:** `contato@institutolevante.org.br`
-2. Ative a autenticação de dois fatores (2FA) e compartilhe o acesso com os responsáveis do instituto via gerenciador de senhas compartilhado (ex.: Bitwarden / 1Password).
-3. No repositório principal do site (`rodrigo-pova/instituto-levante` ou organização oficial), vá em **Settings → Collaborators** e adicione a conta institucional com permissão **Write** (escrita).
-4. Verifique em `public/admin/config.yml` se o campo `backend.repo` corresponde ao nome exato do repositório:
+1. Faça o deploy do worker **Sveltia CMS Additions** na Cloudflare e cadastre os editores autorizados e o acesso ao repositório `rodrigo-pova/instituto-levante`.
+2. Verifique em `public/admin/config.yml` se os campos `backend.repo`, `backend.auth_type` e `backend.base_url` apontam para o repositório e para a URL do seu worker:
    ```yaml
    backend:
      name: github
      repo: rodrigo-pova/instituto-levante
      branch: main
-     base_url: https://institutolevante.org.br
-     auth_endpoint: oauth/authorize
+     auth_type: additions
+     base_url: https://sveltia-cms-additions.rodrigopova94.workers.dev
    ```
 
 ---
 
-## Passo 2 — Criar o GitHub OAuth App (para o `/admin`)
-
-O Sveltia CMS usa as rotas `/oauth/authorize` e `/oauth/redirect` (já incluídas na pasta `functions/oauth/`) para autenticar no GitHub:
-
-1. Acesse no GitHub: **Settings → Developer settings → OAuth Apps → New OAuth App** (pode ser criado na sua conta ou na conta institucional).
-2. Preencha os campos:
-   - **Application name:** `Instituto Levante CMS`
-   - **Homepage URL:** `https://institutolevante.org.br`
-   - **Authorization callback URL:** `https://institutolevante.org.br/oauth/redirect`
-3. Clique em **Register application**.
-4. Copie o **Client ID** gerado.
-5. Clique em **Generate a new client secret** e copie imediatamente o **Client Secret** (você usará ambos no Passo 4).
-
----
-
-## Passo 3 — Criar o Projeto no Cloudflare Pages
+## Passo 2 — Criar o Projeto no Cloudflare Pages
 
 1. Acesse o painel da [Cloudflare](https://dash.cloudflare.com/) e vá em **Compute (Workers & Pages) → Create → Pages → Connect to Git**.
 2. Autorize o GitHub e selecione o repositório `instituto-levante`.
@@ -73,24 +53,22 @@ O Sveltia CMS usa as rotas `/oauth/authorize` e `/oauth/redirect` (já incluída
 
 ---
 
-## Passo 4 — Configurar as Variáveis de Ambiente (Runtime / Functions)
+## Passo 3 — Configurar as Variáveis de Ambiente (Runtime / Functions)
 
 No painel do projeto dentro do Cloudflare Pages, acesse **Settings → Environment variables** e adicione as seguintes variáveis (tanto para **Production** quanto para **Preview**):
 
-| Variável               | Tipo                   | Descrição / Exemplo                                                                                                        |
-| ---------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `GITHUB_CLIENT_ID`     | Texto                  | Client ID do GitHub OAuth App criado no Passo 2                                                                            |
-| `GITHUB_CLIENT_SECRET` | Secret (Criptografado) | Client Secret do GitHub OAuth App criado no Passo 2                                                                        |
-| `GITHUB_SCOPE`         | Texto (Opcional)       | Padrão: `public_repo` (use `repo` caso o repositório seja privado)                                                         |
-| `RESEND_API_KEY`       | Secret (Criptografado) | Chave de API do Resend (`re_...`) para envio de e-mails dos formulários                                                    |
-| `NOTIFICATION_EMAIL`   | Texto (Opcional)       | E-mail de destino dos alertas (padrão automático: `contato@institutolevante.org.br` e `parcerias@institutolevante.org.br`) |
-| `FROM_EMAIL`           | Texto (Opcional)       | Remetente verificado no Resend (padrão: `Instituto Levante <notificacoes@institutolevante.org.br>`)                        |
+| Variável             | Tipo                   | Descrição / Exemplo                                                                                                        |
+| -------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `SITE_URL`           | Texto (Build)          | URL pública definitiva do site (ex.: `https://institutolevante.org.br`) para canonical URLs, sitemap, RSS e `robots.txt`   |
+| `RESEND_API_KEY`     | Secret (Criptografado) | Chave de API do Resend (`re_...`) para envio de e-mails dos formulários                                                    |
+| `NOTIFICATION_EMAIL` | Texto (Opcional)       | E-mail de destino dos alertas (padrão automático: `contato@institutolevante.org.br` e `parcerias@institutolevante.org.br`) |
+| `FROM_EMAIL`         | Texto (Opcional)       | Remetente verificado no Resend (padrão: `Instituto Levante <notificacoes@institutolevante.org.br>`)                        |
 
 > Após salvar as variáveis de ambiente, faça um novo deploy (**Deployments → Retry deployment**) para que as Pages Functions carreguem os valores.
 
 ---
 
-## Passo 5 — Configurar o Resend para os Formulários
+## Passo 4 — Configurar o Resend para os Formulários
 
 Os formulários de **Contato** (`/api/forms/contato`) e **Parcerias** (`/api/forms/parcerias`) contam com proteção anti-spam via campo _honeypot_ (`bot-field`) e redirecionam imediatamente o visitante para as páginas de agradecimento (`/contato/obrigado/`, `/parceiros/obrigado/` e equivalentes em inglês).
 
@@ -98,11 +76,11 @@ Para receber os dados preenchidos por e-mail:
 
 1. Crie uma conta gratuita em [resend.com](https://resend.com/).
 2. Em **Domains → Add Domain**, adicione `institutolevante.org.br` e crie os registros DNS (`DKIM` / `SPF`) no painel de DNS da Cloudflare.
-3. Em **API Keys → Create API Key**, gere uma chave com permissão de envio (`Sending access`) e salve-a na variável `RESEND_API_KEY` do Cloudflare Pages (Passo 4).
+3. Em **API Keys → Create API Key**, gere uma chave com permissão de envio (`Sending access`) e salve-a na variável `RESEND_API_KEY` do Cloudflare Pages (Passo 3).
 
 ---
 
-## Passo 6 — Apontar o Domínio `institutolevante.org.br` e Ativar Analytics
+## Passo 5 — Apontar o Domínio `institutolevante.org.br` e Ativar Analytics
 
 1. No projeto do Cloudflare Pages, vá em **Custom domains → Set up a custom domain**.
 2. Digite `institutolevante.org.br` (e opcionalmente `www.institutolevante.org.br`).
