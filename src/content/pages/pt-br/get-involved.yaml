@@ -3,12 +3,12 @@ intro: 'O Instituto Levante é feito de mãos dadas entre famílias, voluntário
 
 ways:
   - title: 'Matrículas para Crianças e Jovens (6 a 17 anos)'
-    description: 'Aulas 100% gratuitas com lanche ao final, na Praia do Leblon (ter e qui, 17h30–19h30) e no Polo Guararapes, no Cosme Velho (seg e qua, 16h30–18h00 — Rua Conselheiro Lampréia, 581). Recebemos jovens da Rocinha, Vidigal, Cruzada São Sebastião, Pavão-Pavãozinho e Ladeira dos Guararapes.'
+    description: 'Aulas 100% gratuitas com lanche ao final, na Praia do Leblon (ter e qui, 17h30–19h30) e no Polo Guararapes, no Cosme Velho (seg e qua, 16h30–18h00 — Rua Conselheiro Lampréia, 581).'
     cta:
       label: 'Consultar Vagas e Inscrições'
       href: '/contato/'
   - title: 'Seja Voluntário(a)'
-    description: 'Voluntários fortalecem nossa rotina na Praia do Leblon e no Polo Guararapes — apoiando lanches, Biblioteca Levante, oficinas pedagógicas, comunicação e educação ambiental. Na Ladeira dos Guararapes, onde ainda há grande carência de ações sociais, toda ajuda faz ainda mais diferença.'
+    description: 'Voluntários fortalecem nossa rotina apoiando os treinos, Biblioteca Levante, oficinas pedagógicas, comunicação e educação ambiental. Na Ladeira dos Guararapes, onde ainda há grande carência de ações sociais, toda ajuda faz ainda mais diferença.'
     cta:
       label: 'Quero ser Voluntário(a)'
       href: '/contato/'
