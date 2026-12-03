@@ -38,12 +38,7 @@ const cardVariants = [
     stats.map((stat, idx) => {
       const theme = cardVariants[idx % cardVariants.length];
       return (
-        <div
-          class:list={[
-            'scrap-card scrap-card-interactive p-6 sm:p-7',
-            theme.card,
-          ]}
-        >
+        <div class:list={['scrap-card p-6 sm:p-7', theme.card]}>
           <span class="scrap-bg" aria-hidden="true" />
           <p
             class:list={[

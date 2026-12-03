@@ -56,8 +56,7 @@ const photoFrameClass = photoFrames[index % photoFrames.length];
     cover && (
       <div class:list={['scrap-photo mb-2', photoFrameClass]}>
         <span class="scrap-photo-bg" aria-hidden="true" />
-        <a
-          href={href}
+        <div
           class="bg-surface-warm block overflow-hidden"
           style="clip-path: var(--poly-photo-1);"
         >
@@ -70,7 +69,7 @@ const photoFrameClass = photoFrames[index % photoFrames.length];
             decoding="async"
             class="aspect-16/10 w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
-        </a>
+        </div>
       </div>
     )
   }
@@ -94,7 +93,12 @@ const photoFrameClass = photoFrames[index % photoFrames.length];
       <h3
         class="text-ink group-hover:text-coral-600 mt-3 text-xl font-black tracking-tight transition-colors"
       >
-        <a href={href}>{title}</a>
+        <a
+          href={href}
+          class="after:absolute after:inset-0 focus-visible:outline-none"
+        >
+          {title}
+        </a>
       </h3>
       <p
         class="text-ink-muted mt-2.5 line-clamp-3 text-sm leading-relaxed font-medium"
@@ -104,16 +108,13 @@ const photoFrameClass = photoFrames[index % photoFrames.length];
     </div>
 
     <div class="border-ink/15 mt-5 border-t-2 pt-3.5">
-      <a
-        href={href}
+      <span
+        aria-hidden="true"
         class="text-coral-600 group-hover:text-coral-700 inline-flex items-center gap-1.5 text-sm font-black tracking-wide uppercase"
       >
         <span>{t('action.readMore')}</span>
-        <span
-          aria-hidden="true"
-          class="transition-transform group-hover:translate-x-1">→</span
-        >
-      </a>
+        <span class="transition-transform group-hover:translate-x-1">→</span>
+      </span>
     </div>
   </div>
 </article>

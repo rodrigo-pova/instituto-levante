@@ -267,7 +267,6 @@
     position: relative;
     isolation: isolate;
     z-index: 0;
-    transition: transform 200ms ease;
   }
 
   .scrap-card > .scrap-bg {
@@ -288,12 +287,24 @@
     transition: background-color 200ms ease;
   }
 
-  .scrap-card-interactive:hover {
+  .scrap-card-interactive {
+    cursor: pointer;
+    transition: transform 200ms ease;
+  }
+
+  .scrap-card-interactive:hover,
+  .scrap-card-interactive:focus-within {
     transform: translateY(-2px);
   }
 
-  .scrap-card-interactive:hover > .scrap-bg {
+  .scrap-card-interactive:hover > .scrap-bg,
+  .scrap-card-interactive:focus-within > .scrap-bg {
     filter: drop-shadow(0 12px 20px rgba(30, 36, 40, 0.22));
+  }
+
+  .scrap-card-interactive:has(:focus-visible) {
+    outline: 3px solid var(--color-coral-600);
+    outline-offset: 4px;
   }
 
   /* Opt-in colored cut-paper backing ONLY for flagship LIE callout (Slide 7) — strictly downward +y */

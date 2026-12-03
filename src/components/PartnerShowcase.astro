@@ -80,8 +80,9 @@ const cardShapes = [
           </div>
           <div class="flex flex-wrap justify-center gap-6">
             {items.map((org, idx) => {
-              const Tag = org.url ? 'a' : 'div';
-              const linkProps = org.url
+              const isLink = Boolean(org.url);
+              const Tag = isLink ? 'a' : 'div';
+              const linkProps = isLink
                 ? {
                     href: org.url,
                     target: '_blank',
@@ -92,7 +93,8 @@ const cardShapes = [
                 <Tag
                   {...linkProps}
                   class:list={[
-                    'group scrap-card scrap-card-paper scrap-card-interactive flex w-44 flex-col items-center justify-center p-5 text-center sm:w-56',
+                    'scrap-card scrap-card-paper flex w-44 flex-col items-center justify-center p-5 text-center sm:w-56',
+                    isLink && 'group scrap-card-interactive',
                     cardShapes[idx % cardShapes.length],
                   ]}
                 >
@@ -109,7 +111,10 @@ const cardShapes = [
                     height={60}
                     loading="lazy"
                     decoding="async"
-                    class="h-14 w-auto max-w-full object-contain transition-transform group-hover:scale-105"
+                    class:list={[
+                      'h-14 w-auto max-w-full object-contain',
+                      isLink && 'transition-transform group-hover:scale-105',
+                    ]}
                   />
                   <span class="text-ink mt-2.5 text-xs font-extrabold">
                     {org.name}

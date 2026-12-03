@@ -35,12 +35,12 @@ const gridColsClass =
       photos.map((photo, idx) => {
         const theme = photoThemes[idx % photoThemes.length];
         return (
-          <figure class="group flex flex-col">
+          <figure class="flex flex-col">
             <a
               href={instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class:list={['scrap-photo block', theme.frame]}
+              class:list={['group scrap-photo block', theme.frame]}
             >
               <span class="scrap-photo-bg" aria-hidden="true" />
               <CmsImage
